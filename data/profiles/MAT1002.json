@@ -1,0 +1,59 @@
+{
+  "code": "MAT1002",
+  "summary": "Continuation of Calculus I: sequences and series, then multivariable calculus: partial derivatives, gradients, multiple integrals, and vector calculus basics. Gradients are what ML optimisation is built on.",
+  "topics": [
+    "calculus"
+  ],
+  "prereqs": [
+    {
+      "code": "MAT1001",
+      "kind": "inferred",
+      "note": "one of MAT1001 / MAT1011"
+    },
+    {
+      "code": "MAT1011",
+      "kind": "inferred",
+      "note": "one of MAT1001 / MAT1011"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "MAT1001",
+      "MAT1011"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 0,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Be fluent with single-variable derivatives and integrals",
+      "Review vectors and the dot product"
+    ],
+    "resources": [
+      {
+        "title": "MIT OCW 18.02SC Multivariable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+      },
+      {
+        "title": "3Blue1Brown: Essence of Calculus",
+        "url": "https://www.3blue1brown.com/topics/calculus"
+      },
+      {
+        "title": "Paul's Online Math Notes",
+        "url": "https://tutorial.math.lamar.edu/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

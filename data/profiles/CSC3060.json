@@ -1,0 +1,46 @@
+{
+  "code": "CSC3060",
+  "summary": "Introduction to computer systems: data representation, machine-level code, memory, linking, processes and system-level I/O (CS:APP style).",
+  "topics": [
+    "systems",
+    "architecture",
+    "programming"
+  ],
+  "prereqs": [
+    {
+      "code": "CSC3200",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 2,
+    "coding": 4,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Learn C and pointers"
+    ],
+    "resources": [
+      {
+        "title": "CS:APP (Computer Systems: A Programmer's Perspective) site",
+        "url": "https://csapp.cs.cmu.edu/"
+      },
+      {
+        "title": "MIT: The Missing Semester (shell, git, tools)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

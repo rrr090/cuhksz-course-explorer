@@ -1,0 +1,64 @@
+{
+  "format": 1,
+  "id": "cmed",
+  "programme": "Clinical Medicine",
+  "school": "MED",
+  "kind": "professional",
+  "cohort": "2023-24 and thereafter",
+  "updated": "2025-01-20",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-06/study_scheme_clinical_medicine_2023-24_and_thereafter_1st2025_250120_2.pdf",
+  "variant_label": null,
+  "variants": [
+    {
+      "id": "default",
+      "label": "Clinical Medicine",
+      "total_units": 222,
+      "blocks": [
+        {
+          "id": "year1", "label": "First Year of Attendance", "units": 22, "rule": "all",
+          "courses": [["MED1001"], ["MED1002"], ["MED1011"], ["MED1012"], ["MED1021"], ["MED1022"],
+                      ["MED1031"], ["MED1032"], ["MED1100"], ["MED1200"]]
+        },
+        {
+          "id": "year2", "label": "Second Year of Attendance", "units": 21, "rule": "all",
+          "courses": [["MED2001"], ["MED2002"], ["MED2011"], ["MED2012"], ["MED2030"], ["MED2040"],
+                      ["MED2050"], ["MED2060"], ["MED2100"]]
+        },
+        {
+          "id": "year3", "label": "Third Year of Attendance", "units": 39, "rule": "all",
+          "courses": [["MED3020"], ["MED3021"], ["MED3001"], ["MED3002"], ["MED3003"], ["MED3011"],
+                      ["MED3031"], ["MED3100"], ["MED3200"], ["MED3300"]]
+        },
+        {
+          "id": "year4", "label": "Fourth Year of Attendance", "units": 43, "rule": "all",
+          "courses": [["MED4010"], ["MED4011"], ["MED4012"], ["MED4013"], ["MED4014"], ["MED4015"],
+                      ["MED4016"], ["MED4100"], ["MED4200"]]
+        },
+        {
+          "id": "year5", "label": "Fifth Year of Attendance", "units": 47, "rule": "all",
+          "courses": [["MED4020"], ["MED4021"], ["MED4030"], ["MED4031"], ["MED4032"], ["MED4033"],
+                      ["MED4034"], ["MED4035"], ["MED4036"], ["MED4110"], ["MED4210"]]
+        },
+        {
+          "id": "year6", "label": "Sixth Year of Attendance", "units": 50, "rule": "all",
+          "note": "MED4400 (Clinical Elective in Specialties) or MED4500 (Medical Research)",
+          "courses": [["MED4120"], ["MED4220"], ["MED4230"], ["MED4400", "MED4500"]]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {},
+  "units": {},
+  "notes": [
+    "Six-year professional curriculum with a fixed year-by-year course arrangement and few electives.",
+    "There is no School Package for the Clinical Medicine programme.",
+    "Completing Bioethics and Professionalism I-VI, Communication Skills I-II and Doctor & Patient counts as completion of GEB, GEC and GED.",
+    "In the sixth year students choose either MED4400 or MED4500.",
+    "University Core Requirements (36 units) are taken alongside; this scheme lists them with 1 unit of IT rather than Digital and AI Literacy."
+  ],
+  "review": [
+    "The PDF gives no term-by-term Recommended Course Pattern, only the year of attendance for each course, so 'pattern' is empty; the year blocks carry the timing.",
+    "Note 3 says 'Communication Skills I-II' although the curriculum lists Communication Skills I-IV (MED3200, MED4200, MED4210, MED4220); kept as printed."
+  ]
+}

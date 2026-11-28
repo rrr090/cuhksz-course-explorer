@@ -1,0 +1,71 @@
+{
+  "code": "AIE3005",
+  "summary": "Signal analysis and representation: Fourier and wavelet transforms, sampling, filtering, and sparse and learned representations of signals. Required for the Embodied stream.",
+  "topics": [
+    "signals",
+    "linear-algebra"
+  ],
+  "prereqs": [
+    {
+      "code": "MAT1002",
+      "kind": "inferred",
+      "note": "one of MAT1002 / MAT1012"
+    },
+    {
+      "code": "MAT1012",
+      "kind": "inferred",
+      "note": "one of MAT1002 / MAT1012"
+    },
+    {
+      "code": "MAT2040",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2041",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2042",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "MAT1002",
+      "MAT1012"
+    ],
+    [
+      "MAT2040",
+      "MAT2041",
+      "MAT2042"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 2,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Complex numbers, series and integrals"
+    ],
+    "resources": [
+      {
+        "title": "MIT OCW 6.003 Signals and Systems",
+        "url": "https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

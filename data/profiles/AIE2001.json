@@ -1,0 +1,33 @@
+{
+  "code": "AIE2001",
+  "summary": "Introduction to cognitive science: how minds perceive, learn, reason and use language, and how this relates to AI models.",
+  "topics": [
+    "cognition",
+    "neuroscience"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 2,
+    "coding": 1,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "Probabilistic Models of Cognition (free)",
+        "url": "https://probmods.org/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

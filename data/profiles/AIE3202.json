@@ -1,0 +1,54 @@
+{
+  "code": "AIE3202",
+  "summary": "Embodied planning and control: motion planning, feedback control, optimal control and learning-based control for robots. Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "control",
+    "robotics",
+    "reinforcement-learning",
+    "optimization"
+  ],
+  "prereqs": [
+    {
+      "code": "ECE3060",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "AIE3201",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "ECE3060"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 4,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "Tedrake: Underactuated Robotics (MIT, free)",
+        "url": "https://underactuated.mit.edu/"
+      },
+      {
+        "title": "Lynch & Park: Modern Robotics (free book + videos)",
+        "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

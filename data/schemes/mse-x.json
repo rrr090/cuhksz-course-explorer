@@ -1,0 +1,1870 @@
+{
+ "format": 1,
+ "id": "mse-x",
+ "programme": "Materials Science and Engineering & X / X & Materials Science and Engineering Double Major Programme",
+ "school": "X",
+ "kind": "x-double",
+ "cohort": "2026-27 and thereafter",
+ "updated": "2026-09-24",
+ "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-09/xmase_study_scheme_2026-27_and_thereafter_circular_ab2026_c043_0.pdf",
+ "variant_label": "1st Major",
+ "variants": [
+  {
+   "id": "chm",
+   "label": "Chemistry",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "CSC1005"
+      ],
+      [
+       "MAT1001"
+      ],
+      [
+       "PHY1001"
+      ]
+     ]
+    },
+    {
+     "id": "required",
+     "label": "1st Major (Chemistry): Required Courses",
+     "units": 33,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "CHM1001",
+       "CHM1011"
+      ],
+      [
+       "CHM2002"
+      ],
+      [
+       "CHM2110"
+      ],
+      [
+       "CHM2118E"
+      ],
+      [
+       "CHM2210"
+      ],
+      [
+       "CHM2228E"
+      ],
+      [
+       "CHM2310"
+      ],
+      [
+       "CHM2320"
+      ],
+      [
+       "CHM3418E"
+      ],
+      [
+       "PHY1010",
+       "PHY2020"
+      ],
+      [
+       "STA2001"
+      ]
+     ]
+    },
+    {
+     "id": "research",
+     "label": "1st Major (Chemistry): Research Component",
+     "units": 4,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "CHM4510"
+      ],
+      [
+       "CHM4530"
+      ]
+     ]
+    },
+    {
+     "id": "electives",
+     "label": "1st Major (Chemistry): Elective Courses",
+     "units": 11,
+     "rule": "units",
+     "group": "1st major",
+     "courses": [
+      [
+       "CHM2338"
+      ],
+      [
+       "CHM3110"
+      ],
+      [
+       "CHM3130"
+      ],
+      [
+       "CHM3210"
+      ],
+      [
+       "CHM3310"
+      ],
+      [
+       "CHM3320"
+      ],
+      [
+       "CHM3420"
+      ],
+      [
+       "CHM4210"
+      ],
+      [
+       "CHM4328"
+      ],
+      [
+       "CHM4330"
+      ],
+      [
+       "CHM4340"
+      ],
+      [
+       "CHM4410"
+      ],
+      [
+       "CHM4422"
+      ],
+      [
+       "CHM4630"
+      ],
+      [
+       "CHM4901"
+      ],
+      [
+       "MAT1002"
+      ],
+      [
+       "MAT2001"
+      ],
+      [
+       "MAT2040"
+      ],
+      [
+       "MSE3023"
+      ],
+      [
+       "PHY1002"
+      ]
+     ]
+    },
+    {
+     "id": "mase-required",
+     "label": "2nd Major (MASE, CUHK): Required Courses",
+     "units": 19,
+     "rule": "all",
+     "group": "2nd major",
+     "courses": [
+      [
+       "ELEG3301"
+      ],
+      [
+       "MASE1001"
+      ],
+      [
+       "MASE1002"
+      ],
+      [
+       "MASE1801"
+      ],
+      [
+       "MASE2002"
+      ],
+      [
+       "MASE2202"
+      ],
+      [
+       "MASE2601"
+      ]
+     ]
+    },
+    {
+     "id": "mase-electives",
+     "label": "2nd Major (MASE, CUHK): Elective Courses",
+     "units": 14,
+     "rule": "units",
+     "group": "2nd major",
+     "note": "14 units, at least 3 units at 4000 level",
+     "courses": [
+      [
+       "CHEM4303"
+      ],
+      [
+       "MASE3002"
+      ],
+      [
+       "MASE3102"
+      ],
+      [
+       "MASE3202"
+      ],
+      [
+       "MASE4102"
+      ],
+      [
+       "MASE4202"
+      ],
+      [
+       "MASE4204"
+      ],
+      [
+       "MASE4206"
+      ],
+      [
+       "MASE4208"
+      ],
+      [
+       "MASE4302"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nese",
+   "label": "New Energy Science and Engineering",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "CSC1005"
+      ],
+      [
+       "MAT1001"
+      ],
+      [
+       "PHY1001"
+      ]
+     ]
+    },
+    {
+     "id": "required",
+     "label": "1st Major (New Energy Science and Engineering): Required Courses",
+     "units": 33,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "CHM1001",
+       "CHM1011"
+      ],
+      [
+       "CHM1002"
+      ],
+      [
+       "ECE2001"
+      ],
+      [
+       "ENE3002"
+      ],
+      [
+       "ENE3003"
+      ],
+      [
+       "ENE3004"
+      ],
+      [
+       "ENE3005"
+      ],
+      [
+       "ENE4003"
+      ],
+      [
+       "MAT1002"
+      ],
+      [
+       "MAT2040"
+      ],
+      [
+       "PHY1010"
+      ],
+      [
+       "STA2001"
+      ]
+     ]
+    },
+    {
+     "id": "research",
+     "label": "1st Major (New Energy Science and Engineering): Research Component",
+     "units": 3,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "ERG4902"
+      ]
+     ]
+    },
+    {
+     "id": "electives",
+     "label": "1st Major (New Energy Science and Engineering): Elective Courses",
+     "units": 12,
+     "rule": "units",
+     "group": "1st major",
+     "courses": [
+      [
+       "CHM2002"
+      ],
+      [
+       "CHM2110"
+      ],
+      [
+       "CHM2210"
+      ],
+      [
+       "CHM2310"
+      ],
+      [
+       "ECE4010"
+      ],
+      [
+       "ENE3050"
+      ],
+      [
+       "ENE4001"
+      ],
+      [
+       "ENE4005"
+      ],
+      [
+       "ENE4007"
+      ],
+      [
+       "ENE4008"
+      ],
+      [
+       "ENE4009"
+      ],
+      [
+       "ENE4011"
+      ],
+      [
+       "ENE4012"
+      ],
+      [
+       "ENE4013"
+      ],
+      [
+       "MAT2002"
+      ],
+      [
+       "MAT3007"
+      ],
+      [
+       "PHY1002"
+      ]
+     ]
+    },
+    {
+     "id": "mase-required",
+     "label": "2nd Major (MASE, CUHK): Required Courses",
+     "units": 19,
+     "rule": "all",
+     "group": "2nd major",
+     "courses": [
+      [
+       "ELEG3301"
+      ],
+      [
+       "MASE1001"
+      ],
+      [
+       "MASE1002"
+      ],
+      [
+       "MASE1801"
+      ],
+      [
+       "MASE2002"
+      ],
+      [
+       "MASE2202"
+      ],
+      [
+       "MASE2601"
+      ]
+     ]
+    },
+    {
+     "id": "mase-electives",
+     "label": "2nd Major (MASE, CUHK): Elective Courses",
+     "units": 14,
+     "rule": "units",
+     "group": "2nd major",
+     "note": "14 units, at least 3 units at 4000 level",
+     "courses": [
+      [
+       "CHEM4303"
+      ],
+      [
+       "MASE3002"
+      ],
+      [
+       "MASE3102"
+      ],
+      [
+       "MASE3202"
+      ],
+      [
+       "MASE4102"
+      ],
+      [
+       "MASE4202"
+      ],
+      [
+       "MASE4204"
+      ],
+      [
+       "MASE4206"
+      ],
+      [
+       "MASE4208"
+      ],
+      [
+       "MASE4302"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phy",
+   "label": "Physics",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "CSC1005"
+      ],
+      [
+       "MAT1001"
+      ],
+      [
+       "PHY1001"
+      ]
+     ]
+    },
+    {
+     "id": "required",
+     "label": "1st Major (Physics): Required Courses",
+     "units": 30,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "CHM1001",
+       "CHM1011"
+      ],
+      [
+       "MAT1002"
+      ],
+      [
+       "PHY1010"
+      ],
+      [
+       "PHY2002"
+      ],
+      [
+       "PHY2020"
+      ],
+      [
+       "PHY2610"
+      ],
+      [
+       "PHY3110"
+      ],
+      [
+       "PHY3310"
+      ],
+      [
+       "PHY3410"
+      ],
+      [
+       "STA2001"
+      ]
+     ]
+    },
+    {
+     "id": "research",
+     "label": "1st Major (Physics): Research Component",
+     "units": 3,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "PHY4270"
+      ]
+     ]
+    },
+    {
+     "id": "electives",
+     "label": "1st Major (Physics): Elective Courses",
+     "units": 15,
+     "rule": "units",
+     "group": "1st major",
+     "courses": [
+      [
+       "CSC3002"
+      ],
+      [
+       "ECE4010"
+      ],
+      [
+       "MAT2040"
+      ],
+      [
+       "MAT3007"
+      ],
+      [
+       "PHY1910"
+      ],
+      [
+       "PHY1920"
+      ],
+      [
+       "PHY2650"
+      ],
+      [
+       "PHY2910"
+      ],
+      [
+       "PHY3210"
+      ],
+      [
+       "PHY3230"
+      ],
+      [
+       "PHY3320",
+       "PHY4002"
+      ],
+      [
+       "PHY3421"
+      ],
+      [
+       "PHY3610"
+      ],
+      [
+       "PHY3650"
+      ],
+      [
+       "PHY4001"
+      ],
+      [
+       "PHY4720"
+      ],
+      [
+       "STA4001"
+      ]
+     ]
+    },
+    {
+     "id": "mase-required",
+     "label": "2nd Major (MASE, CUHK): Required Courses",
+     "units": 19,
+     "rule": "all",
+     "group": "2nd major",
+     "courses": [
+      [
+       "ELEG3301"
+      ],
+      [
+       "MASE1001"
+      ],
+      [
+       "MASE1002"
+      ],
+      [
+       "MASE1801"
+      ],
+      [
+       "MASE2002"
+      ],
+      [
+       "MASE2202"
+      ],
+      [
+       "MASE2601"
+      ]
+     ]
+    },
+    {
+     "id": "mase-electives",
+     "label": "2nd Major (MASE, CUHK): Elective Courses",
+     "units": 14,
+     "rule": "units",
+     "group": "2nd major",
+     "note": "14 units, at least 3 units at 4000 level",
+     "courses": [
+      [
+       "CHEM4303"
+      ],
+      [
+       "MASE3002"
+      ],
+      [
+       "MASE3102"
+      ],
+      [
+       "MASE3202"
+      ],
+      [
+       "MASE4102"
+      ],
+      [
+       "MASE4202"
+      ],
+      [
+       "MASE4204"
+      ],
+      [
+       "MASE4206"
+      ],
+      [
+       "MASE4208"
+      ],
+      [
+       "MASE4302"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bse",
+   "label": "Biomedical Science and Engineering",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "CSC1005"
+      ],
+      [
+       "MAT1001"
+      ],
+      [
+       "PHY1001"
+      ]
+     ]
+    },
+    {
+     "id": "required",
+     "label": "1st Major (Biomedical Science and Engineering): Required Courses",
+     "units": 34,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "BIO1001",
+       "BIO1008"
+      ],
+      [
+       "BIO2002"
+      ],
+      [
+       "BIO2101"
+      ],
+      [
+       "BME2001"
+      ],
+      [
+       "BME3200"
+      ],
+      [
+       "BME3201"
+      ],
+      [
+       "BME4009"
+      ],
+      [
+       "CHM1001",
+       "CHM1011"
+      ],
+      [
+       "MAT1002"
+      ],
+      [
+       "PHY1010"
+      ],
+      [
+       "STA2001"
+      ]
+     ]
+    },
+    {
+     "id": "research",
+     "label": "1st Major (Biomedical Science and Engineering): Research Component",
+     "units": 3,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "BME4010"
+      ]
+     ]
+    },
+    {
+     "id": "electives",
+     "label": "1st Major (Biomedical Science and Engineering): Elective Courses",
+     "units": 11,
+     "rule": "units",
+     "group": "1st major",
+     "courses": [
+      [
+       "BIM3001"
+      ],
+      [
+       "BIM3006"
+      ],
+      [
+       "BIM3008"
+      ],
+      [
+       "BIO2004"
+      ],
+      [
+       "BIO3213"
+      ],
+      [
+       "BIO3214"
+      ],
+      [
+       "BIO4203"
+      ],
+      [
+       "BME3001"
+      ],
+      [
+       "BME4001"
+      ],
+      [
+       "BME4003"
+      ],
+      [
+       "BME4007"
+      ],
+      [
+       "BME4008"
+      ],
+      [
+       "BME4011"
+      ],
+      [
+       "CHM1002"
+      ],
+      [
+       "CHM2317"
+      ],
+      [
+       "CSC1002",
+       "CSC1004",
+       "CSC1006"
+      ],
+      [
+       "MED1032"
+      ],
+      [
+       "PHY1002"
+      ]
+     ],
+     "note": "11 units, no more than 2 units at 1000 level",
+     "limits": [
+      {
+       "label": "1000 level",
+       "max_units": 2,
+       "patterns": [
+        "^[A-Z]+1\\d{3}"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mase-required",
+     "label": "2nd Major (MASE, CUHK): Required Courses",
+     "units": 19,
+     "rule": "all",
+     "group": "2nd major",
+     "courses": [
+      [
+       "ELEG3301"
+      ],
+      [
+       "MASE1001"
+      ],
+      [
+       "MASE1002"
+      ],
+      [
+       "MASE1801"
+      ],
+      [
+       "MASE2002"
+      ],
+      [
+       "MASE2202"
+      ],
+      [
+       "MASE2601"
+      ]
+     ]
+    },
+    {
+     "id": "mase-electives",
+     "label": "2nd Major (MASE, CUHK): Elective Courses",
+     "units": 14,
+     "rule": "units",
+     "group": "2nd major",
+     "note": "14 units, at least 3 units at 4000 level",
+     "courses": [
+      [
+       "CHEM4303"
+      ],
+      [
+       "MASE3002"
+      ],
+      [
+       "MASE3102"
+      ],
+      [
+       "MASE3202"
+      ],
+      [
+       "MASE4102"
+      ],
+      [
+       "MASE4202"
+      ],
+      [
+       "MASE4204"
+      ],
+      [
+       "MASE4206"
+      ],
+      [
+       "MASE4208"
+      ],
+      [
+       "MASE4302"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "specializations": [],
+ "pattern": {
+  "chm": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "CSC1005"
+       ],
+       [
+        "MAT1001"
+       ]
+      ]
+     },
+     {
+      "block": "required",
+      "courses": [
+       [
+        "CHM1001",
+        "CHM1011"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "PHY1001"
+       ]
+      ]
+     },
+     {
+      "block": "required",
+      "courses": [
+       [
+        "STA2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "CHM2228E"
+       ],
+       [
+        "CHM2310"
+       ],
+       [
+        "PHY1010",
+        "PHY2020"
+       ]
+      ]
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "CHM2002"
+       ],
+       [
+        "CHM2110"
+       ],
+       [
+        "CHM2118E"
+       ]
+      ]
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE1002"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "CHM2210"
+       ],
+       [
+        "CHM3418E"
+       ]
+      ]
+     },
+     {
+      "block": "electives",
+      "count": 1,
+      "units": 2,
+      "note": "1 course from item 2(a)(iii) of the study scheme"
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE2002"
+       ]
+      ]
+     },
+     {
+      "block": "mase-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b) of the study scheme"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "CHM2320"
+       ]
+      ]
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE1801"
+       ],
+       [
+        "MASE2601"
+       ]
+      ]
+     },
+     {
+      "block": "mase-electives",
+      "count": 2,
+      "units": 5,
+      "note": "2 courses from item 3(b) of the study scheme"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(a)(iii) of the study scheme"
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "ELEG3301"
+       ],
+       [
+        "MASE2202"
+       ]
+      ]
+     },
+     {
+      "block": "mase-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b) of the study scheme"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "research",
+      "courses": [
+       [
+        "CHM4510"
+       ],
+       [
+        "CHM4530"
+       ]
+      ]
+     },
+     {
+      "block": "electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(a)(iii) of the study scheme"
+     },
+     {
+      "block": "mase-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b) of the study scheme"
+     }
+    ]
+   }
+  ],
+  "nese": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "CSC1005"
+       ],
+       [
+        "MAT1001"
+       ]
+      ]
+     },
+     {
+      "block": "required",
+      "courses": [
+       [
+        "CHM1001",
+        "CHM1011"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "PHY1001"
+       ]
+      ]
+     },
+     {
+      "block": "required",
+      "courses": [
+       [
+        "MAT1002"
+       ],
+       [
+        "MAT2040"
+       ],
+       [
+        "STA2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "CHM1002"
+       ],
+       [
+        "ECE2001"
+       ],
+       [
+        "PHY1010"
+       ]
+      ]
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(b)(iii) of the study scheme"
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE1002"
+       ]
+      ]
+     },
+     {
+      "block": "mase-electives",
+      "count": 1,
+      "units": 2,
+      "note": "1 course from item 3(b) of the study scheme"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "ENE3003"
+       ],
+       [
+        "ENE3004"
+       ]
+      ]
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE2002"
+       ]
+      ]
+     },
+     {
+      "block": "mase-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b) of the study scheme"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "ENE3002"
+       ],
+       [
+        "ENE3005"
+       ]
+      ]
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE1801"
+       ],
+       [
+        "MASE2601"
+       ]
+      ]
+     },
+     {
+      "block": "mase-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b) of the study scheme"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "ENE4003"
+       ]
+      ]
+     },
+     {
+      "block": "electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(b)(iii) of the study scheme"
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "ELEG3301"
+       ],
+       [
+        "MASE2202"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "research",
+      "courses": [
+       [
+        "ERG4902"
+       ]
+      ]
+     },
+     {
+      "block": "electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(b)(iii) of the study scheme"
+     },
+     {
+      "block": "mase-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 3(b) of the study scheme"
+     }
+    ]
+   }
+  ],
+  "phy": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "CSC1005"
+       ],
+       [
+        "MAT1001"
+       ]
+      ]
+     },
+     {
+      "block": "required",
+      "courses": [
+       [
+        "CHM1001",
+        "CHM1011"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "PHY1001"
+       ]
+      ]
+     },
+     {
+      "block": "required",
+      "courses": [
+       [
+        "MAT1002"
+       ],
+       [
+        "PHY1010"
+       ],
+       [
+        "STA2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "PHY2002"
+       ],
+       [
+        "PHY2610"
+       ]
+      ]
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "PHY2020"
+       ],
+       [
+        "PHY3110"
+       ]
+      ]
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE1002"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "PHY3410"
+       ]
+      ]
+     },
+     {
+      "block": "electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(c)(iii) of the study scheme"
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE2002"
+       ]
+      ]
+     },
+     {
+      "block": "mase-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b) of the study scheme"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "PHY3310"
+       ]
+      ]
+     },
+     {
+      "block": "electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(c)(iii) of the study scheme"
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE1801"
+       ],
+       [
+        "MASE2601"
+       ]
+      ]
+     },
+     {
+      "block": "mase-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b) of the study scheme"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(c)(iii) of the study scheme"
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "ELEG3301"
+       ],
+       [
+        "MASE2202"
+       ]
+      ]
+     },
+     {
+      "block": "mase-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b) of the study scheme"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "research",
+      "courses": [
+       [
+        "PHY4270"
+       ]
+      ]
+     },
+     {
+      "block": "electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(c)(iii) of the study scheme"
+     },
+     {
+      "block": "mase-electives",
+      "count": 2,
+      "units": 5,
+      "note": "2 courses from item 3(b) of the study scheme"
+     }
+    ]
+   }
+  ],
+  "bse": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "CSC1005"
+       ],
+       [
+        "MAT1001"
+       ]
+      ]
+     },
+     {
+      "block": "required",
+      "courses": [
+       [
+        "BIO1001",
+        "BIO1008"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "PHY1001"
+       ]
+      ]
+     },
+     {
+      "block": "required",
+      "courses": [
+       [
+        "MAT1002"
+       ],
+       [
+        "STA2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "CHM1001",
+        "CHM1011"
+       ]
+      ]
+     },
+     {
+      "block": "electives",
+      "count": 1,
+      "units": 2,
+      "note": "1 course from item 2(d)(iii) of the study scheme"
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "BIO2002"
+       ],
+       [
+        "PHY1010"
+       ]
+      ]
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE1002"
+       ]
+      ]
+     },
+     {
+      "block": "mase-electives",
+      "count": 1,
+      "units": 2,
+      "note": "1 course from item 3(b) of the study scheme"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "BME2001"
+       ],
+       [
+        "BME3201"
+       ]
+      ]
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE2002"
+       ]
+      ]
+     },
+     {
+      "block": "mase-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b) of the study scheme"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "BIO2101"
+       ],
+       [
+        "BME3200"
+       ]
+      ]
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "MASE1801"
+       ],
+       [
+        "MASE2601"
+       ]
+      ]
+     },
+     {
+      "block": "mase-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b) of the study scheme"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "BME4009"
+       ]
+      ]
+     },
+     {
+      "block": "electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(d)(iii) of the study scheme"
+     },
+     {
+      "block": "mase-required",
+      "courses": [
+       [
+        "ELEG3301"
+       ],
+       [
+        "MASE2202"
+       ]
+      ]
+     },
+     {
+      "block": "mase-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b) of the study scheme"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "research",
+      "courses": [
+       [
+        "BME4010"
+       ]
+      ]
+     },
+     {
+      "block": "electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(d)(iii) of the study scheme"
+     },
+     {
+      "block": "mase-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b) of the study scheme"
+     }
+    ]
+   }
+  ]
+ },
+ "units": {
+  "CHM2118E": 3,
+  "CHM2228E": 3,
+  "CHM3418E": 3,
+  "CHM4410": 3,
+  "CHM4901": 3,
+  "ELEG3301": 3,
+  "MASE1001": 3,
+  "MASE1002": 3,
+  "MASE1801": 2,
+  "MASE2002": 3,
+  "MASE2202": 3,
+  "MASE2601": 2,
+  "CHEM4303": 2,
+  "MASE3002": 3,
+  "MASE3102": 3,
+  "MASE3202": 3,
+  "MASE4102": 3,
+  "MASE4202": 3,
+  "MASE4204": 3,
+  "MASE4206": 3,
+  "MASE4208": 3,
+  "MASE4302": 3
+ },
+ "notes": [
+  "Students are admitted to one CUHK(SZ) 1st Major (Chemistry, New Energy Science and Engineering, Physics or Biomedical Science and Engineering) and take Materials Science and Engineering at CUHK as the 2nd Major.",
+  "Students normally spend four regular terms at CUHK during the four years (at least three if they join a term-time exchange); in Years 1-2 term 2 and in Years 3-4 term 1 are at CUHK.",
+  "Substitute/equivalent/alternative courses may be taken at CUHK or CUHK(SZ) (list at mase.erg.cuhk.edu.hk/programme-information); taking a course and its substitute counts only once.",
+  "Courses used for the 1st Major cannot count toward the 2nd Major, and vice versa.",
+  "Chemistry: Major Required (except PHY1010), Research Component and 2000+ Major Electives of the 1st Major, plus ELEG3301, MASE2002, 2202 and 2601, count toward the Major GPA.",
+  "New Energy Science and Engineering: Major Required (except CHM1002), Research Component and 2000+ Major Electives of the 1st Major, plus ELEG3301 and MASE2002, count toward the Major GPA.",
+  "Physics: School Package MAT1001 and PHY1001, Major Required (except CHM1001/1011 and PHY1010), Research Component and 2000+ Major Electives of the 1st Major, plus ELEG3301 and MASE2002, count toward the Major GPA.",
+  "Biomedical Science and Engineering: Major Required and 2000+ Elective courses and the Research Component of the 1st Major, plus ELEG3301, MASE2002, 2202 and 2601, count toward the Major GPA.",
+  "Students may take 19 units in Term 1 and/or Term 2 of Year 1 (approved by the Registry).",
+  "In very special circumstances students may irrevocably opt out to the CUHK(SZ) 1st Major as a single major, which may delay graduation."
+ ],
+ "review": [
+  "2nd-major codes (ELEG3301, MASE*, CHEM4303) are CUHK Hong Kong courses not in SIS; their units are recorded in 'units' from the CUHK course list printed in the PDF.",
+  "CHM2118E, CHM2228E, CHM3418E, CHM4410 and CHM4901 are not in SIS; units taken from the PDF's CUHK(SZ) course list.",
+  "The CUHK/CUHK(SZ) substitute/equivalent/alternative course mapping is published separately (link in the notes) and is not encoded; a CUHK course taken as a substitute will not match these blocks.",
+  "The generic 'X & MASE' recommended pattern (counts only) is omitted; the four 1st-Major-specific patterns are encoded instead. University Core items in the patterns are left out."
+ ]
+}

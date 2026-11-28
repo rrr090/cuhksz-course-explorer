@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cuhksz-course-explorer"
+version = "0.1.0"
+description = "Collect CUHK-Shenzhen AI-programme course data and explore, compare and plan courses in a local web app."
+requires-python = ">=3.11"
+dependencies = [
+    "requests>=2.32",
+    "beautifulsoup4>=4.12",
+    "pdfplumber>=0.11.10",
+    "python-pptx>=1.0.2",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "httpx>=0.29.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+]
+sis = ["playwright>=1.44"]
+
+[project.scripts]
+cuhksz-courses = "cuhksz_courses.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cuhksz_courses"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

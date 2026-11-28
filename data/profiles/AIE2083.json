@@ -1,0 +1,27 @@
+{
+  "code": "AIE2083",
+  "summary": "Independent study III (# course).",
+  "topics": [
+    "research-project"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 2,
+    "coding": 3,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": []
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

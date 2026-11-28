@@ -1,0 +1,59 @@
+{
+  "code": "AIE3004",
+  "summary": "Computational social science: using data, networks, text analysis and simulation to study social behaviour. Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "social-science",
+    "statistics",
+    "machine-learning"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE2040",
+      "kind": "inferred",
+      "note": "one of AIE2040 / STA2001H"
+    },
+    {
+      "code": "STA2001H",
+      "kind": "inferred",
+      "note": "one of AIE2040 / STA2001H"
+    },
+    {
+      "code": "AIE3007",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE2040",
+      "STA2001H"
+    ]
+  ],
+  "intensity": {
+    "math": 2,
+    "coding": 3,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "Salganik: Bit by Bit, social research in the digital age (free)",
+        "url": "https://www.bitbybitbook.com/"
+      },
+      {
+        "title": "Mesa: agent-based modelling in Python",
+        "url": "https://mesa.readthedocs.io/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

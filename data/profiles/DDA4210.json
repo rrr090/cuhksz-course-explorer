@@ -1,0 +1,50 @@
+{
+  "code": "DDA4210",
+  "summary": "Advanced machine learning: ensemble methods, learning theory, recommender systems, nonlinear dimension reduction, spectral clustering and generative models (VAE, GAN).",
+  "topics": [
+    "machine-learning",
+    "generative-models",
+    "statistics"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "inferred",
+      "note": ""
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE3007"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 4,
+    "theory": 4
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Solid ML basics"
+    ],
+    "resources": [
+      {
+        "title": "Murphy: Probabilistic Machine Learning (free drafts)",
+        "url": "https://probml.github.io/pml-book/"
+      },
+      {
+        "title": "Stanford CS229 Machine Learning notes",
+        "url": "https://cs229.stanford.edu/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

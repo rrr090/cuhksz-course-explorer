@@ -1,0 +1,42 @@
+{
+  "code": "CHM2210",
+  "summary": "Scheme title: Analytical Chemistry. The library guide for this code describes Inorganic Chemistry (main-group and transition-metal chemistry), so check the current syllabus.",
+  "topics": [
+    "chemistry"
+  ],
+  "prereqs": [
+    {
+      "code": "CHM1001",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 2,
+    "coding": 0,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "Harvey: Analytical Chemistry 2.1 (LibreTexts)",
+        "url": "https://chem.libretexts.org/Bookshelves/Analytical_Chemistry/Analytical_Chemistry_2.1_(Harvey)"
+      },
+      {
+        "title": "OpenStax Chemistry 2e",
+        "url": "https://openstax.org/details/books/chemistry-2e"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

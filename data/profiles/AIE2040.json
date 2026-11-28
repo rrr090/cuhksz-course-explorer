@@ -1,0 +1,65 @@
+{
+  "code": "AIE2040",
+  "summary": "Probability and statistics for AI: random variables, distributions, expectation, limit theorems, estimation, hypothesis testing and regression, with an eye on machine learning use.",
+  "topics": [
+    "probability",
+    "statistics"
+  ],
+  "prereqs": [
+    {
+      "code": "MAT1002",
+      "kind": "inferred",
+      "note": "one of MAT1002 / MAT1012"
+    },
+    {
+      "code": "MAT1012",
+      "kind": "inferred",
+      "note": "one of MAT1002 / MAT1012"
+    },
+    {
+      "code": "MAT2040",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "MAT1002",
+      "MAT1012"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 2,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Review multivariable integration and summations",
+      "Do the first units of Stat 110"
+    ],
+    "resources": [
+      {
+        "title": "Harvard Stat 110 Probability (Blitzstein)",
+        "url": "https://projects.iq.harvard.edu/stat110"
+      },
+      {
+        "title": "Seeing Theory (visual probability and statistics)",
+        "url": "https://seeing-theory.brown.edu/"
+      },
+      {
+        "title": "An Introduction to Statistical Learning (with Python), free",
+        "url": "https://www.statlearning.com/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

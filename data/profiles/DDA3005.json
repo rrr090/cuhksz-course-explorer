@@ -1,0 +1,71 @@
+{
+  "code": "DDA3005",
+  "summary": "Numerical methods: linear systems and factorisations, conditioning and errors, least squares, eigenvalues, interpolation, root finding and ODE solvers.",
+  "topics": [
+    "numerical-methods",
+    "linear-algebra"
+  ],
+  "prereqs": [
+    {
+      "code": "MAT2040",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2041",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2042",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT1002",
+      "kind": "inferred",
+      "note": "one of MAT1002 / MAT1012"
+    },
+    {
+      "code": "MAT1012",
+      "kind": "inferred",
+      "note": "one of MAT1002 / MAT1012"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "MAT2040",
+      "MAT2041",
+      "MAT2042"
+    ],
+    [
+      "MAT1002",
+      "MAT1012"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 3,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Python/NumPy, linear algebra"
+    ],
+    "resources": [
+      {
+        "title": "MIT OCW 18.065 Matrix Methods in Data Analysis and ML",
+        "url": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

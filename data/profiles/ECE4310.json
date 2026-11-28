@@ -1,0 +1,42 @@
+{
+  "code": "ECE4310",
+  "summary": "Programming for robotics: ROS, robot software architecture, simulation and real robot programming.",
+  "topics": [
+    "robotics",
+    "programming",
+    "software-engineering"
+  ],
+  "prereqs": [
+    {
+      "code": "ECE3060",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 2,
+    "coding": 5,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Linux and Python/C++"
+    ],
+    "resources": [
+      {
+        "title": "ROS 2 tutorials",
+        "url": "https://docs.ros.org/en/rolling/Tutorials.html"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

@@ -1,0 +1,39 @@
+{
+  "code": "MSE2001",
+  "summary": "Chemical foundation for materials: organic chemistry concepts (bonding, structure, reactivity) tailored for materials science.",
+  "topics": [
+    "chemistry",
+    "materials"
+  ],
+  "prereqs": [
+    {
+      "code": "CHM1001",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 0,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "OpenStax Organic Chemistry",
+        "url": "https://openstax.org/details/books/organic-chemistry"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

@@ -1,0 +1,28 @@
+{
+  "code": "BMA3011",
+  "summary": "Introduction to system analysis and design: requirements, modelling (UML), and designing information systems for organisations. Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "software-engineering",
+    "business"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 2,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": []
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

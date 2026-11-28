@@ -1,0 +1,56 @@
+{
+  "code": "STA2001H",
+  "summary": "Honours probability and statistics I: rigorous probability models, random variables and distributions, expectation, limit theorems; the base for STA2002H.",
+  "topics": [
+    "probability",
+    "statistics"
+  ],
+  "prereqs": [
+    {
+      "code": "MAT1002",
+      "kind": "inferred",
+      "note": "one of MAT1002 / MAT1012"
+    },
+    {
+      "code": "MAT1012",
+      "kind": "inferred",
+      "note": "one of MAT1002 / MAT1012"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "MAT1002",
+      "MAT1012"
+    ]
+  ],
+  "intensity": {
+    "math": 5,
+    "coding": 1,
+    "theory": 4
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Counting and combinatorics practice",
+      "Multivariable integration"
+    ],
+    "resources": [
+      {
+        "title": "Harvard Stat 110 Probability (Blitzstein)",
+        "url": "https://projects.iq.harvard.edu/stat110"
+      },
+      {
+        "title": "Seeing Theory (visual probability and statistics)",
+        "url": "https://seeing-theory.brown.edu/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

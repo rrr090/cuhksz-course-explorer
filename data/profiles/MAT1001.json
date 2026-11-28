@@ -1,0 +1,45 @@
+{
+  "code": "MAT1001",
+  "summary": "One-variable calculus with an emphasis on understanding and computation: limits, continuity, derivatives and their applications, optimisation, integrals and the fundamental theorem, techniques of integration.",
+  "topics": [
+    "calculus"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 4,
+    "coding": 0,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [
+    "Thomas' Calculus, 14th ed. in SI Units (Thomas, Weir, Hass)"
+  ],
+  "prep": {
+    "before": [
+      "Review functions, trigonometry, exponentials and logarithms",
+      "Practise algebraic manipulation; most lost marks are algebra slips"
+    ],
+    "resources": [
+      {
+        "title": "3Blue1Brown: Essence of Calculus",
+        "url": "https://www.3blue1brown.com/topics/calculus"
+      },
+      {
+        "title": "MIT OCW 18.01SC Single Variable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+      },
+      {
+        "title": "Paul's Online Math Notes",
+        "url": "https://tutorial.math.lamar.edu/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "high",
+  "reviewed": false
+}

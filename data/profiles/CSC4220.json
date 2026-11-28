@@ -1,0 +1,57 @@
+{
+  "code": "CSC4220",
+  "summary": "Matrix computation: hands-on numerical linear algebra (LU, QR, SVD, eigenvalue and iterative methods) for ML, optimisation and statistics.",
+  "topics": [
+    "numerical-methods",
+    "linear-algebra"
+  ],
+  "prereqs": [
+    {
+      "code": "MAT2040",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2041",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2042",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "MAT2040",
+      "MAT2041",
+      "MAT2042"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 3,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "NumPy; review linear algebra"
+    ],
+    "resources": [
+      {
+        "title": "MIT OCW 18.065 Matrix Methods in Data Analysis and ML",
+        "url": "https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

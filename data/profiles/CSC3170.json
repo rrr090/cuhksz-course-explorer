@@ -1,0 +1,41 @@
+{
+  "code": "CSC3170",
+  "summary": "Database systems: relational model, SQL, ER modelling, normalisation, indexing, transactions, data warehousing and analytics.",
+  "topics": [
+    "databases",
+    "systems"
+  ],
+  "prereqs": [
+    {
+      "code": "CSC3200",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 2,
+    "coding": 3,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Try some SQL (SQLite) on a small dataset"
+    ],
+    "resources": [
+      {
+        "title": "CMU 15-445 Database Systems",
+        "url": "https://15445.courses.cs.cmu.edu/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

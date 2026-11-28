@@ -1,0 +1,67 @@
+{
+  "code": "PHY3410",
+  "summary": "Quantum mechanics I: wavefunctions and the Schrödinger equation, 1D problems, the harmonic oscillator, 3D problems, spin and angular momentum.",
+  "topics": [
+    "physics",
+    "quantum",
+    "linear-algebra"
+  ],
+  "prereqs": [
+    {
+      "code": "MAT2040",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2041",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2042",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "PHY2020",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "MAT2040",
+      "MAT2041",
+      "MAT2042"
+    ]
+  ],
+  "intensity": {
+    "math": 5,
+    "coding": 0,
+    "theory": 5
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Linear algebra and differential equations"
+    ],
+    "resources": [
+      {
+        "title": "David Tong: Quantum Mechanics lecture notes",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/qm.html"
+      },
+      {
+        "title": "MIT OCW 8.04 Quantum Physics I",
+        "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

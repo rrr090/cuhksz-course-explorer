@@ -1,0 +1,61 @@
+{
+  "code": "AIE3012",
+  "summary": "Probabilistic inference and decision making: Bayesian networks, graphical models, sampling and variational inference, and decisions under uncertainty (MDPs, utility). Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "probability",
+    "machine-learning",
+    "reinforcement-learning"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE2040",
+      "kind": "inferred",
+      "note": "one of AIE2040 / STA2001H"
+    },
+    {
+      "code": "STA2001H",
+      "kind": "inferred",
+      "note": "one of AIE2040 / STA2001H"
+    },
+    {
+      "code": "AIE3007",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE2040",
+      "STA2001H"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 3,
+    "theory": 4
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Strong probability (conditional, Bayes' rule)"
+    ],
+    "resources": [
+      {
+        "title": "Murphy: Probabilistic Machine Learning (free drafts)",
+        "url": "https://probml.github.io/pml-book/"
+      },
+      {
+        "title": "Probabilistic Models of Cognition (free)",
+        "url": "https://probmods.org/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

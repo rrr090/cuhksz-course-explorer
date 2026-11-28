@@ -1,0 +1,94 @@
+{
+  "code": "AIE3007",
+  "summary": "Core machine learning: supervised learning (linear/logistic regression, SVM, trees, ensembles), unsupervised learning, model selection and an introduction to neural networks, with Python practice.",
+  "topics": [
+    "machine-learning",
+    "statistics",
+    "optimization"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE1001",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "MAT2040",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2041",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2042",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "AIE2040",
+      "kind": "inferred",
+      "note": "one of AIE2040 / STA2001H"
+    },
+    {
+      "code": "STA2001H",
+      "kind": "inferred",
+      "note": "one of AIE2040 / STA2001H"
+    },
+    {
+      "code": "MAT1002",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE1001"
+    ],
+    [
+      "MAT2040",
+      "MAT2041",
+      "MAT2042"
+    ],
+    [
+      "AIE2040",
+      "STA2001H"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 4,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Linear algebra (matrix calculus basics) and probability",
+      "NumPy and pandas"
+    ],
+    "resources": [
+      {
+        "title": "An Introduction to Statistical Learning (with Python), free",
+        "url": "https://www.statlearning.com/"
+      },
+      {
+        "title": "Stanford CS229 Machine Learning notes",
+        "url": "https://cs229.stanford.edu/"
+      },
+      {
+        "title": "Mathematics for Machine Learning (free book)",
+        "url": "https://mml-book.github.io/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

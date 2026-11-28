@@ -1,0 +1,33 @@
+{
+  "code": "ACT2111",
+  "summary": "Introductory financial accounting: recording transactions, the accounting cycle and preparing and reading financial statements.",
+  "topics": [
+    "accounting",
+    "business"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 0,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "OpenStax Principles of Accounting vol. 1 (Financial)",
+        "url": "https://openstax.org/details/books/principles-financial-accounting"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

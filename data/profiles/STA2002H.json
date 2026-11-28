@@ -1,0 +1,55 @@
+{
+  "code": "STA2002H",
+  "summary": "Honours probability and statistics II: estimation theory, sufficiency, likelihood, hypothesis testing, confidence intervals and linear models. Officially it follows STA2001H; the AI theory pattern also allows AIE2040 before it.",
+  "topics": [
+    "statistics",
+    "probability"
+  ],
+  "prereqs": [
+    {
+      "code": "STA2001H",
+      "kind": "inferred",
+      "note": "one of STA2001H / AIE2040"
+    },
+    {
+      "code": "AIE2040",
+      "kind": "inferred",
+      "note": "one of STA2001H / AIE2040"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "STA2001H",
+      "AIE2040"
+    ]
+  ],
+  "intensity": {
+    "math": 5,
+    "coding": 1,
+    "theory": 5
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Review STA2001H / AIE2040 distributions and limit theorems"
+    ],
+    "resources": [
+      {
+        "title": "MIT OCW 18.650 Statistics for Applications",
+        "url": "https://ocw.mit.edu/courses/18-650-statistics-for-applications-fall-2016/"
+      },
+      {
+        "title": "Harvard Stat 110 Probability (Blitzstein)",
+        "url": "https://projects.iq.harvard.edu/stat110"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

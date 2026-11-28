@@ -1,0 +1,28 @@
+{
+  "code": "CSC3185",
+  "summary": "Multimedia systems: representation and compression of images, audio and video (JPEG, MPEG) and multimedia communication.",
+  "topics": [
+    "signals",
+    "systems"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 3,
+    "coding": 3,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": []
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

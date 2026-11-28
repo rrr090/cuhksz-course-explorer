@@ -1,0 +1,2086 @@
+{
+ "format": 1,
+ "id": "ai",
+ "programme": "Artificial Intelligence",
+ "school": "SAI",
+ "kind": "single",
+ "cohort": "2025-26 and thereafter",
+ "updated": "2026-07-20",
+ "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-08/study_scheme_-_ai_2025-26_and_thereafter_3rd2026_20260720_0.pdf",
+ "variant_label": "Stream",
+ "variants": [
+  {
+   "id": "none",
+   "label": "No Stream",
+   "total_units": 72,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 22,
+     "rule": "all",
+     "courses": [
+      [
+       "AIE1001"
+      ],
+      [
+       "AIE1901"
+      ],
+      [
+       "AIE1902"
+      ],
+      [
+       "MAT1001",
+       "MAT1011"
+      ],
+      [
+       "MAT1002",
+       "MAT1012"
+      ],
+      [
+       "MAT2040",
+       "MAT2041",
+       "MAT2042"
+      ],
+      [
+       "AIE2040",
+       "STA2001H"
+      ],
+      [
+       "CHM1001",
+       "MGT2020",
+       "PHY1001"
+      ]
+     ]
+    },
+    {
+     "id": "required",
+     "label": "Major Required Courses",
+     "units": 29,
+     "rule": "all",
+     "courses": [
+      [
+       "AIE1003"
+      ],
+      [
+       "AIE1004"
+      ],
+      [
+       "AIE1903"
+      ],
+      [
+       "AIE1904"
+      ],
+      [
+       "AIE2001"
+      ],
+      [
+       "AIE3007"
+      ],
+      [
+       "AIE3901"
+      ],
+      [
+       "AIE3902"
+      ],
+      [
+       "AIE4901"
+      ],
+      [
+       "AIE4902"
+      ],
+      [
+       "CSC3200"
+      ],
+      [
+       "ECE3300"
+      ]
+     ]
+    },
+    {
+     "id": "electives",
+     "label": "Major Elective Courses",
+     "units": 21,
+     "rule": "units",
+     "note": "21 units; at least 12 from AIE3010, 3012, 3015, 3100, 3206; the rest from AIE2081#, 2082#, 2083#, 3905#, 4100 and all other courses listed under the four streams; # courses at most 6 units",
+     "courses": [
+      [
+       "AIE3010"
+      ],
+      [
+       "AIE3012"
+      ],
+      [
+       "AIE3015"
+      ],
+      [
+       "AIE3100"
+      ],
+      [
+       "AIE3206"
+      ],
+      [
+       "AIE2081"
+      ],
+      [
+       "AIE2082"
+      ],
+      [
+       "AIE2083"
+      ],
+      [
+       "AIE3905"
+      ],
+      [
+       "AIE4100"
+      ],
+      [
+       "DDA4220"
+      ],
+      [
+       "DDA4230"
+      ],
+      [
+       "MAT3007"
+      ],
+      [
+       "STA2002H"
+      ],
+      [
+       "AIE3002"
+      ],
+      [
+       "AIE3003"
+      ],
+      [
+       "AIE3004"
+      ],
+      [
+       "AIE3005"
+      ],
+      [
+       "AIE3006"
+      ],
+      [
+       "CSC3001"
+      ],
+      [
+       "CSC3050"
+      ],
+      [
+       "CSC3060"
+      ],
+      [
+       "CSC3150"
+      ],
+      [
+       "CSC3160"
+      ],
+      [
+       "CSC3170"
+      ],
+      [
+       "CSC3185"
+      ],
+      [
+       "CSC4001"
+      ],
+      [
+       "CSC4005"
+      ],
+      [
+       "CSC4012"
+      ],
+      [
+       "CSC4100"
+      ],
+      [
+       "CSC4107"
+      ],
+      [
+       "CSC4120"
+      ],
+      [
+       "CSC4130"
+      ],
+      [
+       "CSC4140"
+      ],
+      [
+       "CSC4160"
+      ],
+      [
+       "CSC4220"
+      ],
+      [
+       "CSC4240"
+      ],
+      [
+       "DDA3005"
+      ],
+      [
+       "DDA4210"
+      ],
+      [
+       "DDA4250"
+      ],
+      [
+       "ECE3060"
+      ],
+      [
+       "ECE3080"
+      ],
+      [
+       "ECE4011"
+      ],
+      [
+       "ECE4513"
+      ],
+      [
+       "STA4001"
+      ],
+      [
+       "AIE3201"
+      ],
+      [
+       "AIE3202"
+      ],
+      [
+       "AIE3001"
+      ],
+      [
+       "AIE3203"
+      ],
+      [
+       "ECE4310"
+      ],
+      [
+       "ECE4320"
+      ],
+      [
+       "ECE4520"
+      ],
+      [
+       "CHM2310"
+      ],
+      [
+       "MSE2001"
+      ],
+      [
+       "MSE2002"
+      ],
+      [
+       "PHY1010"
+      ],
+      [
+       "PHY2020"
+      ],
+      [
+       "CHM2210"
+      ],
+      [
+       "CHM4342"
+      ],
+      [
+       "PHY3002"
+      ],
+      [
+       "PHY3110"
+      ],
+      [
+       "PHY3260"
+      ],
+      [
+       "PHY3410"
+      ],
+      [
+       "ACT2111"
+      ],
+      [
+       "BMA3001"
+      ],
+      [
+       "ECO3080"
+      ],
+      [
+       "FIN2010"
+      ],
+      [
+       "MKT3310"
+      ],
+      [
+       "ACT4244"
+      ],
+      [
+       "BMA3011"
+      ],
+      [
+       "ECO3090"
+      ],
+      [
+       "FIN3090"
+      ],
+      [
+       "MGT4230"
+      ],
+      [
+       "MKT4180"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "(i) AIE3010, 3012, 3015, 3100, 3206",
+       "min_units": 12,
+       "courses": [
+        "AIE3010",
+        "AIE3012",
+        "AIE3015",
+        "AIE3100",
+        "AIE3206"
+       ]
+      },
+      {
+       "label": "# courses (AIE2081, 2082, 2083, 3905)",
+       "max_units": 6,
+       "courses": [
+        "AIE2081",
+        "AIE2082",
+        "AIE2083",
+        "AIE3905"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "theory",
+   "label": "AI Theory and Technology Stream",
+   "total_units": 72,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 22,
+     "rule": "all",
+     "courses": [
+      [
+       "AIE1001"
+      ],
+      [
+       "AIE1901"
+      ],
+      [
+       "AIE1902"
+      ],
+      [
+       "MAT1001",
+       "MAT1011"
+      ],
+      [
+       "MAT1002",
+       "MAT1012"
+      ],
+      [
+       "MAT2040",
+       "MAT2041",
+       "MAT2042"
+      ],
+      [
+       "AIE2040",
+       "STA2001H"
+      ],
+      [
+       "CHM1001",
+       "MGT2020",
+       "PHY1001"
+      ]
+     ]
+    },
+    {
+     "id": "required",
+     "label": "Major Required Courses",
+     "units": 29,
+     "rule": "all",
+     "courses": [
+      [
+       "AIE1003"
+      ],
+      [
+       "AIE1004"
+      ],
+      [
+       "AIE1903"
+      ],
+      [
+       "AIE1904"
+      ],
+      [
+       "AIE2001"
+      ],
+      [
+       "AIE3007"
+      ],
+      [
+       "AIE3901"
+      ],
+      [
+       "AIE3902"
+      ],
+      [
+       "AIE4901"
+      ],
+      [
+       "AIE4902"
+      ],
+      [
+       "CSC3200"
+      ],
+      [
+       "ECE3300"
+      ]
+     ]
+    },
+    {
+     "id": "stream-required",
+     "label": "AI Theory and Technology Stream: Required Courses",
+     "units": 12,
+     "rule": "all",
+     "courses": [
+      [
+       "DDA4220"
+      ],
+      [
+       "DDA4230"
+      ],
+      [
+       "MAT3007"
+      ],
+      [
+       "STA2002H"
+      ]
+     ]
+    },
+    {
+     "id": "stream-electives",
+     "label": "AI Theory and Technology Stream: Elective Courses",
+     "units": 9,
+     "rule": "units",
+     "note": "9 units from the stream elective list; # courses at most 6 units",
+     "courses": [
+      [
+       "AIE2081"
+      ],
+      [
+       "AIE2082"
+      ],
+      [
+       "AIE2083"
+      ],
+      [
+       "AIE3002"
+      ],
+      [
+       "AIE3003"
+      ],
+      [
+       "AIE3004"
+      ],
+      [
+       "AIE3005"
+      ],
+      [
+       "AIE3006"
+      ],
+      [
+       "AIE3905"
+      ],
+      [
+       "AIE4100"
+      ],
+      [
+       "CSC3001"
+      ],
+      [
+       "CSC3050"
+      ],
+      [
+       "CSC3060"
+      ],
+      [
+       "CSC3150"
+      ],
+      [
+       "CSC3160"
+      ],
+      [
+       "CSC3170"
+      ],
+      [
+       "CSC3185"
+      ],
+      [
+       "CSC4001"
+      ],
+      [
+       "CSC4005"
+      ],
+      [
+       "CSC4012"
+      ],
+      [
+       "CSC4100"
+      ],
+      [
+       "CSC4107"
+      ],
+      [
+       "CSC4120"
+      ],
+      [
+       "CSC4130"
+      ],
+      [
+       "CSC4140"
+      ],
+      [
+       "CSC4160"
+      ],
+      [
+       "CSC4220"
+      ],
+      [
+       "CSC4240"
+      ],
+      [
+       "DDA3005"
+      ],
+      [
+       "DDA4210"
+      ],
+      [
+       "DDA4250"
+      ],
+      [
+       "ECE3060"
+      ],
+      [
+       "ECE3080"
+      ],
+      [
+       "ECE4011"
+      ],
+      [
+       "ECE4513"
+      ],
+      [
+       "STA4001"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "# courses (AIE2081, 2082, 2083, 3905)",
+       "max_units": 6,
+       "courses": [
+        "AIE2081",
+        "AIE2082",
+        "AIE2083",
+        "AIE3905"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "embodied",
+   "label": "Embodied AI Stream",
+   "total_units": 72,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 22,
+     "rule": "all",
+     "courses": [
+      [
+       "AIE1001"
+      ],
+      [
+       "AIE1901"
+      ],
+      [
+       "AIE1902"
+      ],
+      [
+       "MAT1001",
+       "MAT1011"
+      ],
+      [
+       "MAT1002",
+       "MAT1012"
+      ],
+      [
+       "MAT2040",
+       "MAT2041",
+       "MAT2042"
+      ],
+      [
+       "AIE2040",
+       "STA2001H"
+      ],
+      [
+       "CHM1001",
+       "MGT2020",
+       "PHY1001"
+      ]
+     ]
+    },
+    {
+     "id": "required",
+     "label": "Major Required Courses",
+     "units": 29,
+     "rule": "all",
+     "courses": [
+      [
+       "AIE1003"
+      ],
+      [
+       "AIE1004"
+      ],
+      [
+       "AIE1903"
+      ],
+      [
+       "AIE1904"
+      ],
+      [
+       "AIE2001"
+      ],
+      [
+       "AIE3007"
+      ],
+      [
+       "AIE3901"
+      ],
+      [
+       "AIE3902"
+      ],
+      [
+       "AIE4901"
+      ],
+      [
+       "AIE4902"
+      ],
+      [
+       "CSC3200"
+      ],
+      [
+       "ECE3300"
+      ]
+     ]
+    },
+    {
+     "id": "stream-required",
+     "label": "Embodied AI Stream: Required Courses",
+     "units": 12,
+     "rule": "all",
+     "courses": [
+      [
+       "AIE3005"
+      ],
+      [
+       "AIE3201"
+      ],
+      [
+       "AIE3202"
+      ],
+      [
+       "ECE3060"
+      ]
+     ]
+    },
+    {
+     "id": "stream-electives",
+     "label": "Embodied AI Stream: Elective Courses",
+     "units": 9,
+     "rule": "units",
+     "note": "9 units from the stream elective list; # courses at most 6 units",
+     "courses": [
+      [
+       "AIE2081"
+      ],
+      [
+       "AIE2082"
+      ],
+      [
+       "AIE2083"
+      ],
+      [
+       "AIE3001"
+      ],
+      [
+       "AIE3203"
+      ],
+      [
+       "AIE3905"
+      ],
+      [
+       "AIE4100"
+      ],
+      [
+       "CSC4100"
+      ],
+      [
+       "DDA4220"
+      ],
+      [
+       "DDA4230"
+      ],
+      [
+       "ECE4011"
+      ],
+      [
+       "ECE4310"
+      ],
+      [
+       "ECE4320"
+      ],
+      [
+       "ECE4513"
+      ],
+      [
+       "ECE4520"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "# courses (AIE2081, 2082, 2083, 3905)",
+       "max_units": 6,
+       "courses": [
+        "AIE2081",
+        "AIE2082",
+        "AIE2083",
+        "AIE3905"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "science",
+   "label": "AI for Science Stream",
+   "total_units": 72,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 22,
+     "rule": "all",
+     "courses": [
+      [
+       "AIE1001"
+      ],
+      [
+       "AIE1901"
+      ],
+      [
+       "AIE1902"
+      ],
+      [
+       "MAT1001",
+       "MAT1011"
+      ],
+      [
+       "MAT1002",
+       "MAT1012"
+      ],
+      [
+       "MAT2040",
+       "MAT2041",
+       "MAT2042"
+      ],
+      [
+       "AIE2040",
+       "STA2001H"
+      ],
+      [
+       "CHM1001",
+       "MGT2020",
+       "PHY1001"
+      ]
+     ]
+    },
+    {
+     "id": "required",
+     "label": "Major Required Courses",
+     "units": 29,
+     "rule": "all",
+     "courses": [
+      [
+       "AIE1003"
+      ],
+      [
+       "AIE1004"
+      ],
+      [
+       "AIE1903"
+      ],
+      [
+       "AIE1904"
+      ],
+      [
+       "AIE2001"
+      ],
+      [
+       "AIE3007"
+      ],
+      [
+       "AIE3901"
+      ],
+      [
+       "AIE3902"
+      ],
+      [
+       "AIE4901"
+      ],
+      [
+       "AIE4902"
+      ],
+      [
+       "CSC3200"
+      ],
+      [
+       "ECE3300"
+      ]
+     ]
+    },
+    {
+     "id": "stream-required",
+     "label": "AI for Science Stream: Required Courses",
+     "units": 9,
+     "rule": "all",
+     "courses": [
+      [
+       "CHM2310",
+       "MSE2001"
+      ],
+      [
+       "MSE2002",
+       "PHY1010"
+      ],
+      [
+       "PHY2020"
+      ]
+     ]
+    },
+    {
+     "id": "stream-electives",
+     "label": "AI for Science Stream: Elective Courses",
+     "units": 12,
+     "rule": "units",
+     "note": "12 units from the stream elective list; # courses at most 6 units",
+     "courses": [
+      [
+       "AIE2081"
+      ],
+      [
+       "AIE2082"
+      ],
+      [
+       "AIE2083"
+      ],
+      [
+       "AIE3905"
+      ],
+      [
+       "AIE4100"
+      ],
+      [
+       "CHM2210"
+      ],
+      [
+       "CHM4342"
+      ],
+      [
+       "PHY3002"
+      ],
+      [
+       "PHY3110"
+      ],
+      [
+       "PHY3260"
+      ],
+      [
+       "PHY3410"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "# courses (AIE2081, 2082, 2083, 3905)",
+       "max_units": 6,
+       "courses": [
+        "AIE2081",
+        "AIE2082",
+        "AIE2083",
+        "AIE3905"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "business",
+   "label": "AI for Business Stream",
+   "total_units": 72,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 22,
+     "rule": "all",
+     "courses": [
+      [
+       "AIE1001"
+      ],
+      [
+       "AIE1901"
+      ],
+      [
+       "AIE1902"
+      ],
+      [
+       "MAT1001",
+       "MAT1011"
+      ],
+      [
+       "MAT1002",
+       "MAT1012"
+      ],
+      [
+       "MAT2040",
+       "MAT2041",
+       "MAT2042"
+      ],
+      [
+       "AIE2040",
+       "STA2001H"
+      ],
+      [
+       "CHM1001",
+       "MGT2020",
+       "PHY1001"
+      ]
+     ]
+    },
+    {
+     "id": "required",
+     "label": "Major Required Courses",
+     "units": 29,
+     "rule": "all",
+     "courses": [
+      [
+       "AIE1003"
+      ],
+      [
+       "AIE1004"
+      ],
+      [
+       "AIE1903"
+      ],
+      [
+       "AIE1904"
+      ],
+      [
+       "AIE2001"
+      ],
+      [
+       "AIE3007"
+      ],
+      [
+       "AIE3901"
+      ],
+      [
+       "AIE3902"
+      ],
+      [
+       "AIE4901"
+      ],
+      [
+       "AIE4902"
+      ],
+      [
+       "CSC3200"
+      ],
+      [
+       "ECE3300"
+      ]
+     ]
+    },
+    {
+     "id": "stream-required",
+     "label": "AI for Business Stream: Required Courses",
+     "units": 15,
+     "rule": "all",
+     "courses": [
+      [
+       "ACT2111"
+      ],
+      [
+       "BMA3001"
+      ],
+      [
+       "ECO3080"
+      ],
+      [
+       "FIN2010"
+      ],
+      [
+       "MKT3310"
+      ]
+     ]
+    },
+    {
+     "id": "stream-electives",
+     "label": "AI for Business Stream: Elective Courses",
+     "units": 6,
+     "rule": "units",
+     "note": "6 units from the stream elective list; # courses at most 6 units",
+     "courses": [
+      [
+       "ACT4244"
+      ],
+      [
+       "AIE2081"
+      ],
+      [
+       "AIE2082"
+      ],
+      [
+       "AIE2083"
+      ],
+      [
+       "AIE3905"
+      ],
+      [
+       "AIE4100"
+      ],
+      [
+       "BMA3011"
+      ],
+      [
+       "ECO3090"
+      ],
+      [
+       "FIN3090"
+      ],
+      [
+       "MGT4230"
+      ],
+      [
+       "MKT4180"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "# courses (AIE2081, 2082, 2083, 3905)",
+       "max_units": 6,
+       "courses": [
+        "AIE2081",
+        "AIE2082",
+        "AIE2083",
+        "AIE3905"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "specializations": [],
+ "pattern": {
+  "none": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE1001"
+       ],
+       [
+        "AIE1901"
+       ],
+       [
+        "MAT1001",
+        "MAT1011"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE1902"
+       ],
+       [
+        "MAT1002",
+        "MAT1012"
+       ],
+       [
+        "MAT2040",
+        "MAT2041",
+        "MAT2042"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE2040",
+        "STA2001H"
+       ],
+       [
+        "PHY1001",
+        "CHM1001",
+        "MGT2020"
+       ]
+      ]
+     },
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1903"
+       ],
+       [
+        "AIE2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1904"
+       ],
+       [
+        "AIE3007"
+       ],
+       [
+        "CSC3200"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE3901"
+       ],
+       [
+        "ECE3300"
+       ]
+      ]
+     },
+     {
+      "block": "electives",
+      "count": 2,
+      "units": 6,
+      "note": "Two courses from AIE3010, 3012, 3015, 3100, 3206"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1003"
+       ],
+       [
+        "AIE3902"
+       ]
+      ]
+     },
+     {
+      "block": "electives",
+      "count": 2,
+      "units": 6,
+      "note": "One course from AIE3010, 3012, 3015, 3100, 3206 and one course from other Major Electives"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1004"
+       ],
+       [
+        "AIE4901"
+       ]
+      ]
+     },
+     {
+      "block": "electives",
+      "count": 2,
+      "units": 6,
+      "note": "One course from AIE3010, 3012, 3015, 3100, 3206 and one course from other Major Electives"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE4902"
+       ]
+      ]
+     },
+     {
+      "block": "electives",
+      "count": 1,
+      "units": 3,
+      "note": "One course from Major Electives"
+     }
+    ]
+   }
+  ],
+  "theory": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE1001"
+       ],
+       [
+        "AIE1901"
+       ],
+       [
+        "MAT1001",
+        "MAT1011"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE1902"
+       ],
+       [
+        "MAT1002",
+        "MAT1012"
+       ],
+       [
+        "MAT2040",
+        "MAT2041",
+        "MAT2042"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE2040",
+        "STA2001H"
+       ],
+       [
+        "PHY1001",
+        "CHM1001",
+        "MGT2020"
+       ]
+      ]
+     },
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1903"
+       ],
+       [
+        "AIE2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1904"
+       ],
+       [
+        "AIE3007"
+       ],
+       [
+        "CSC3200"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE3901"
+       ],
+       [
+        "ECE3300"
+       ]
+      ]
+     },
+     {
+      "block": "stream-required",
+      "courses": [
+       [
+        "STA2002H"
+       ],
+       [
+        "MAT3007"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1003"
+       ],
+       [
+        "AIE3902"
+       ]
+      ]
+     },
+     {
+      "block": "stream-required",
+      "courses": [
+       [
+        "DDA4230"
+       ]
+      ]
+     },
+     {
+      "block": "stream-electives",
+      "count": 1,
+      "units": 3,
+      "note": "One course from Stream Elective"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1004"
+       ],
+       [
+        "AIE4901"
+       ]
+      ]
+     },
+     {
+      "block": "stream-required",
+      "courses": [
+       [
+        "DDA4220"
+       ]
+      ]
+     },
+     {
+      "block": "stream-electives",
+      "count": 1,
+      "units": 3,
+      "note": "One course from Stream Elective"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE4902"
+       ]
+      ]
+     },
+     {
+      "block": "stream-electives",
+      "count": 1,
+      "units": 3,
+      "note": "One course from Stream Elective"
+     }
+    ]
+   }
+  ],
+  "embodied": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE1001"
+       ],
+       [
+        "AIE1901"
+       ],
+       [
+        "MAT1001",
+        "MAT1011"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE1902"
+       ],
+       [
+        "MAT1002",
+        "MAT1012"
+       ],
+       [
+        "MAT2040",
+        "MAT2041",
+        "MAT2042"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE2040",
+        "STA2001H"
+       ],
+       [
+        "PHY1001",
+        "CHM1001",
+        "MGT2020"
+       ]
+      ]
+     },
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1903"
+       ],
+       [
+        "AIE2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1904"
+       ],
+       [
+        "AIE3007"
+       ],
+       [
+        "CSC3200"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE3901"
+       ],
+       [
+        "ECE3300"
+       ]
+      ]
+     },
+     {
+      "block": "stream-required",
+      "courses": [
+       [
+        "AIE3005"
+       ],
+       [
+        "ECE3060"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1003"
+       ],
+       [
+        "AIE3902"
+       ]
+      ]
+     },
+     {
+      "block": "stream-required",
+      "courses": [
+       [
+        "AIE3201"
+       ]
+      ]
+     },
+     {
+      "block": "stream-electives",
+      "count": 1,
+      "units": 3,
+      "note": "One course from Stream Elective"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1004"
+       ],
+       [
+        "AIE4901"
+       ]
+      ]
+     },
+     {
+      "block": "stream-required",
+      "courses": [
+       [
+        "AIE3202"
+       ]
+      ]
+     },
+     {
+      "block": "stream-electives",
+      "count": 1,
+      "units": 3,
+      "note": "One course from Stream Elective"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE4902"
+       ]
+      ]
+     },
+     {
+      "block": "stream-electives",
+      "count": 1,
+      "units": 3,
+      "note": "One course from Stream Elective"
+     }
+    ]
+   }
+  ],
+  "science": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE1001"
+       ],
+       [
+        "AIE1901"
+       ],
+       [
+        "MAT1001",
+        "MAT1011"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE1902"
+       ],
+       [
+        "MAT1002",
+        "MAT1012"
+       ],
+       [
+        "MAT2040",
+        "MAT2041",
+        "MAT2042"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE2040",
+        "STA2001H"
+       ],
+       [
+        "PHY1001",
+        "CHM1001",
+        "MGT2020"
+       ]
+      ]
+     },
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1903"
+       ],
+       [
+        "AIE2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1904"
+       ],
+       [
+        "AIE3007"
+       ],
+       [
+        "CSC3200"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE3901"
+       ],
+       [
+        "ECE3300"
+       ]
+      ]
+     },
+     {
+      "block": "stream-required",
+      "courses": [
+       [
+        "CHM2310",
+        "MSE2001"
+       ],
+       [
+        "PHY1010",
+        "MSE2002"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1003"
+       ],
+       [
+        "AIE3902"
+       ]
+      ]
+     },
+     {
+      "block": "stream-required",
+      "courses": [
+       [
+        "PHY2020"
+       ]
+      ]
+     },
+     {
+      "block": "stream-electives",
+      "count": 1,
+      "units": 3,
+      "note": "One course from Stream Elective"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1004"
+       ],
+       [
+        "AIE4901"
+       ]
+      ]
+     },
+     {
+      "block": "stream-electives",
+      "count": 2,
+      "units": 6,
+      "note": "Two courses from Stream Elective"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE4902"
+       ]
+      ]
+     },
+     {
+      "block": "stream-electives",
+      "count": 1,
+      "units": 3,
+      "note": "One course from Stream Elective"
+     }
+    ]
+   }
+  ],
+  "business": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE1001"
+       ],
+       [
+        "AIE1901"
+       ],
+       [
+        "MAT1001",
+        "MAT1011"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE1902"
+       ],
+       [
+        "MAT1002",
+        "MAT1012"
+       ],
+       [
+        "MAT2040",
+        "MAT2041",
+        "MAT2042"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "AIE2040",
+        "STA2001H"
+       ],
+       [
+        "PHY1001",
+        "CHM1001",
+        "MGT2020"
+       ]
+      ]
+     },
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1903"
+       ],
+       [
+        "AIE2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1904"
+       ],
+       [
+        "AIE3007"
+       ],
+       [
+        "CSC3200"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE3901"
+       ],
+       [
+        "ECE3300"
+       ]
+      ]
+     },
+     {
+      "block": "stream-required",
+      "courses": [
+       [
+        "ACT2111"
+       ],
+       [
+        "FIN2010"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1003"
+       ],
+       [
+        "AIE3902"
+       ]
+      ]
+     },
+     {
+      "block": "stream-required",
+      "courses": [
+       [
+        "BMA3001"
+       ],
+       [
+        "MKT3310"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE1004"
+       ],
+       [
+        "AIE4901"
+       ]
+      ]
+     },
+     {
+      "block": "stream-required",
+      "courses": [
+       [
+        "ECO3080"
+       ]
+      ]
+     },
+     {
+      "block": "stream-electives",
+      "count": 1,
+      "units": 3,
+      "note": "One course from Stream Elective"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "required",
+      "courses": [
+       [
+        "AIE4902"
+       ]
+      ]
+     },
+     {
+      "block": "stream-electives",
+      "count": 1,
+      "units": 3,
+      "note": "One course from Stream Elective"
+     }
+    ]
+   }
+  ]
+ },
+ "units": {
+  "AIE1003": 2,
+  "AIE1004": 2,
+  "AIE3202": 3
+ },
+ "notes": [
+  "By the end of Year 2 students either declare one of the four streams or declare no stream; a stream replaces the general Major Elective requirement with the stream's required and elective courses.",
+  "AIE2081, 2082, 2083 and 3905 (marked #) may count for no more than 6 units in total toward the Elective Courses category, with or without a stream.",
+  "All major/stream required and stream elective courses at 2000 level and above count toward the Major GPA."
+ ],
+ "review": [
+  "AIE1003, AIE1004 (2 units each) and AIE3202 (3 units) are not in SIS; units inferred from the recommended pattern rows (AIE1003+3902 = 4, AIE1004+4901 = 4, AIE3202 + one elective = 6) and consistent with the 29- and 12-unit block totals.",
+  "Elective codes AIE2081, AIE2082, AIE2083, AIE3002, AIE3003, AIE3006, AIE3010, AIE3015, AIE3100, AIE3206, AIE4100, BMA3011 and ECE4320 are not in SIS (probably new courses); kept as printed, units unknown, so checker warns.",
+  "No-stream electives: 'all other courses listed under the following four streams' is read as both the required and the elective courses of every stream.",
+  "The AI for Business pattern (Y4 T1) prints 'ECON3080'; read as ECO3080, the stream required course."
+ ]
+}

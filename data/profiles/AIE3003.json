@@ -1,0 +1,45 @@
+{
+  "code": "AIE3003",
+  "summary": "Computational neurotechnology: neural signals (EEG/spikes), brain-computer interfaces and ML for neural data. Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "neuroscience",
+    "signals",
+    "machine-learning"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    },
+    {
+      "code": "AIE2001",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 3,
+    "coding": 3,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "Neuromatch Academy: Computational Neuroscience",
+        "url": "https://compneuro.neuromatch.io/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

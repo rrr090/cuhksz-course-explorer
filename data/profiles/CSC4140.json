@@ -1,0 +1,65 @@
+{
+  "code": "CSC4140",
+  "summary": "Computer graphics: transformations, rasterisation, shading, texture mapping, geometry and meshes, ray tracing and animation.",
+  "topics": [
+    "graphics",
+    "linear-algebra"
+  ],
+  "prereqs": [
+    {
+      "code": "CSC3200",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "MAT2040",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2041",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2042",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "CSC3200"
+    ],
+    [
+      "MAT2040",
+      "MAT2041",
+      "MAT2042"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 4,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Linear algebra (transformations) and C++"
+    ],
+    "resources": [
+      {
+        "title": "GAMES101: Modern Computer Graphics (Lingqi Yan)",
+        "url": "https://sites.cs.ucsb.edu/~lingqi/teaching/games101.html"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

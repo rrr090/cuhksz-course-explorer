@@ -1,0 +1,61 @@
+{
+  "code": "DDA4220",
+  "summary": "Deep learning: MLPs, backpropagation, CNNs, RNNs, attention and transformers, training tricks and applications, with PyTorch projects.",
+  "topics": [
+    "deep-learning",
+    "machine-learning",
+    "computer-vision",
+    "nlp"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "MAT2040",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE3007"
+    ]
+  ],
+  "intensity": {
+    "math": 3,
+    "coding": 5,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Learn PyTorch basics",
+      "Matrix calculus (gradients of vector functions)"
+    ],
+    "resources": [
+      {
+        "title": "Dive into Deep Learning (free, with code)",
+        "url": "https://d2l.ai/"
+      },
+      {
+        "title": "Karpathy: Neural Networks Zero to Hero",
+        "url": "https://karpathy.ai/zero-to-hero.html"
+      },
+      {
+        "title": "Stanford CS231n notes (CNNs for vision)",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

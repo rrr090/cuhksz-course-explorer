@@ -1,0 +1,53 @@
+{
+  "code": "CSC4107",
+  "summary": "High-performance computing: performance analysis, parallel algorithms and running large computations on clusters and accelerators.",
+  "topics": [
+    "parallel-computing",
+    "systems",
+    "numerical-methods"
+  ],
+  "prereqs": [
+    {
+      "code": "CSC3200",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "CSC4005",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "CSC3200"
+    ]
+  ],
+  "intensity": {
+    "math": 3,
+    "coding": 4,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "LLNL: Introduction to Parallel Computing",
+        "url": "https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial"
+      },
+      {
+        "title": "NVIDIA CUDA C++ Programming Guide",
+        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

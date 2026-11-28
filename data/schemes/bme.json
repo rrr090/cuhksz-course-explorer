@@ -1,0 +1,118 @@
+{
+  "format": 1,
+  "id": "bme",
+  "programme": "Biomedical Science and Engineering",
+  "school": "MED",
+  "kind": "single",
+  "cohort": "2023-24 and thereafter",
+  "updated": "2026-01-21",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-02/Study%20Scheme%20-%20BME_2023-24%20and%20thereafter_1st%282026%29_260121_1.pdf",
+  "variant_label": null,
+  "variants": [
+    {
+      "id": "default",
+      "label": "Biomedical Science and Engineering",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 22,
+          "rule": "all",
+          "courses": [["BIO1001"], ["CHM1001"], ["CSC1001"], ["CSC1002"], ["MAT1001"], ["MAT2040"], ["PHY1001"], ["STA2001"]]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 34,
+          "rule": "all",
+          "courses": [
+            ["BIO2002"], ["BIO2101"], ["BME2001"], ["BME3001"], ["BME3006"], ["BME4012"], ["BME4013"], ["BME3200"],
+            ["CHM1002"], ["CHM2317"], ["ECE1810"], ["ECE2001"], ["PHY1002"]
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 16,
+          "rule": "units",
+          "note": "16 units from the list",
+          "courses": [
+            ["BIM3001"], ["BIM3006"], ["BIM3008"], ["BIM4001"], ["BIM4003"], ["BIO3213"], ["BIO3214"], ["BIO3901"],
+            ["BIO3902"], ["BIO3903"], ["BIO3904"], ["BIO4203", "BSC6015"], ["BME3002"], ["BME3003"], ["BME3201"],
+            ["BME3320"], ["BME4001"], ["BME4003"], ["BME4004"], ["BME4006"], ["BME4007"], ["BME4008"], ["BME4009"],
+            ["BME4010"], ["BME4011"], ["BME4014"], ["BME4015"], ["BME4201", "BSC6029"], ["CSC3150"], ["CSC4001"],
+            ["DME3004"], ["DME3006"], ["DME3007"], ["DME4004"], ["DME4006"], ["ECE4300"], ["ERG2001"], ["ERG3001"],
+            ["ERG4001"], ["MAT1002"], ["MAT3007"], ["MAT3220"], ["MSE3004"], ["MSE3007"], ["MSE4005"], ["PHY2001"],
+            ["PHY2002"], ["PHY3002"], ["PHY4002"], ["STA4001"]
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "default": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CHM1001"], ["CSC1001"], ["MAT1001"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["BIO1001"], ["CSC1002"], ["PHY1001"]]}]},
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["MAT2040"]],
+            "note": "Not fixed; complete within the first two years"
+          },
+          {"block": "required", "courses": [["CHM1002"], ["CHM2317"], ["ECE1810"], ["ECE2001"], ["PHY1002"]]}
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {"block": "school-package", "courses": [["STA2001"]]},
+          {"block": "required", "courses": [["BME2001"], ["BME3200"]]}
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {"block": "required", "courses": [["BIO2002"], ["BIO2101"], ["BME3001"], ["BME4012"]]},
+          {"block": "electives", "count": 1, "units": 3, "note": "Any one elective course"}
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {"block": "required", "courses": [["BME3006"], ["BME4013"]]},
+          {"block": "electives", "count": 1, "units": 3, "note": "Any one elective course"}
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {"block": "electives", "count": 2, "units": 6, "note": "Any two elective courses (5-6 units)"}
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {"block": "electives", "count": 2, "units": 6, "note": "Any two elective courses (5-6 units)"}
+        ]
+      }
+    ]
+  },
+  "units": {
+    "BSC6015": 3,
+    "BSC6029": 3
+  },
+  "notes": [
+    "All Major Required and Major Elective courses at 2000 level and above count toward the major GPA.",
+    "MAT2040 should be completed within the first two academic years.",
+    "BME3200 replaces ECE3001 as a required course.",
+    "BIO4203 and BME4201 are equivalent with postgraduate BSC6015 and BSC6029 (listed as alternatives).",
+    "ECE1810 and ECE2001 were coded EIE1810 and EIE2001 before 2023-24 term 1."
+  ],
+  "review": [
+    "BSC6015 and BSC6029 (postgraduate equivalents of BIO4203, BME4201) are not in SIS; units taken from their BIO/BME equivalents (3 each)."
+  ]
+}

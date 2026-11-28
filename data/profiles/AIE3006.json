@@ -1,0 +1,40 @@
+{
+  "code": "AIE3006",
+  "summary": "Introduction to embodied AI: robots and agents that perceive and act in the physical world, simulation and learning-based control. Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "robotics",
+    "reinforcement-learning",
+    "computer-vision"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 3,
+    "coding": 3,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "Tedrake: Robotic Manipulation (MIT, free)",
+        "url": "https://manipulation.mit.edu/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

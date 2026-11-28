@@ -1,0 +1,389 @@
+{
+  "format": 1,
+  "id": "apsy",
+  "programme": "Applied Psychology",
+  "school": "HSS",
+  "kind": "single",
+  "cohort": "2025-26 and thereafter",
+  "updated": "2025-07-14",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2025-08/Study%20Scheme%20-%20APSY_2025-26%20and%20thereafter_3rd%282025%29_20250714_1.pdf",
+  "variant_label": "Concentration",
+  "variants": [
+    {
+      "id": "ed",
+      "label": "Education and Development Concentration",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 6,
+          "rule": "all",
+          "courses": [["HSS1004"], ["HSS1011"]]
+        },
+        {
+          "id": "school-package-choose",
+          "label": "School Package: two of",
+          "units": 6,
+          "rule": "choose",
+          "courses": [["HSS1006"], ["HSS1008", "ECO1020"], ["HSS1010"]],
+          "count": 2
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 24,
+          "rule": "all",
+          "courses": [["PSY1010", "HSS1005"], ["PSY1020"], ["PSY2010"], ["PSY2020"], ["PSY2030"], ["PSY3010"], ["PSY4020"], ["PSY4030"]]
+        },
+        {
+          "id": "concentration-electives",
+          "label": "Concentration Electives",
+          "units": 18,
+          "rule": "choose",
+          "note": "6 courses from the concentration list",
+          "courses": [["PSY2110"], ["PSY2120"], ["PSY3110"], ["PSY3120"], ["PSY4140"], ["PSY4150"], ["PSY4190"]],
+          "count": 6
+        },
+        {
+          "id": "major-electives",
+          "label": "Major Electives",
+          "units": 18,
+          "rule": "choose",
+          "note": "6 courses from the 'either concentration' list and this concentration's list",
+          "courses": [["PSY2040"], ["PSY2130"], ["PSY3020"], ["PSY3030"], ["PSY3130"], ["PSY3140"], ["PSY3150"], ["PSY3160"], ["PSY4010"], ["PSY4120"], ["PSY4130"], ["PSY4160"], ["PSY4170"], ["PSY4180"]],
+          "count": 6
+        }
+      ]
+    },
+    {
+      "id": "io",
+      "label": "Industry/Organization Concentration",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 6,
+          "rule": "all",
+          "courses": [["HSS1004"], ["HSS1011"]]
+        },
+        {
+          "id": "school-package-choose",
+          "label": "School Package: two of",
+          "units": 6,
+          "rule": "choose",
+          "courses": [["HSS1006"], ["HSS1008", "ECO1020"], ["HSS1010"]],
+          "count": 2
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 24,
+          "rule": "all",
+          "courses": [["PSY1010", "HSS1005"], ["PSY1020"], ["PSY2010"], ["PSY2020"], ["PSY2030"], ["PSY3010"], ["PSY4020"], ["PSY4030"]]
+        },
+        {
+          "id": "concentration-electives",
+          "label": "Concentration Electives",
+          "units": 18,
+          "rule": "choose",
+          "note": "6 courses from the concentration list",
+          "courses": [["PSY2130"], ["PSY3120"], ["PSY3130"], ["PSY3140"], ["PSY4120"], ["PSY4130"]],
+          "count": 6
+        },
+        {
+          "id": "major-electives",
+          "label": "Major Electives",
+          "units": 18,
+          "rule": "choose",
+          "note": "6 courses from the 'either concentration' list and this concentration's list",
+          "courses": [["PSY2040"], ["PSY2110"], ["PSY2120"], ["PSY3020"], ["PSY3030"], ["PSY3110"], ["PSY3150"], ["PSY3160"], ["PSY4010"], ["PSY4140"], ["PSY4150"], ["PSY4160"], ["PSY4170"], ["PSY4180"], ["PSY4190"]],
+          "count": 6
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "ed": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["HSS1011"]]
+          },
+          {
+            "block": "school-package-choose",
+            "courses": [["HSS1006", "HSS1010"]],
+            "note": "One or two of HSS1006, HSS1010 (6 or 9 units this term)"
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package-choose",
+            "courses": [["HSS1008"]],
+            "note": "HSS1008, or none if two were taken in Y1 T1"
+          },
+          {
+            "block": "required",
+            "courses": [["PSY1010"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["PSY1020"], ["PSY2020"], ["PSY2030"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["PSY2010"]]
+          },
+          {
+            "block": "major-electives",
+            "count": 2,
+            "units": 6,
+            "note": "Two major electives"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["HSS1004"]]
+          },
+          {
+            "block": "required",
+            "courses": [["PSY3010"]]
+          },
+          {
+            "block": "concentration-electives",
+            "count": 2,
+            "units": 6,
+            "note": "Two concentration electives"
+          },
+          {
+            "block": "major-electives",
+            "count": 1,
+            "units": 3,
+            "note": "One major elective"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["PSY4020"]]
+          },
+          {
+            "block": "concentration-electives",
+            "count": 2,
+            "units": 6,
+            "note": "Two concentration electives"
+          },
+          {
+            "block": "major-electives",
+            "count": 1,
+            "units": 3,
+            "note": "One major elective"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["PSY4030"]]
+          },
+          {
+            "block": "concentration-electives",
+            "count": 1,
+            "units": 3,
+            "note": "One concentration elective"
+          },
+          {
+            "block": "major-electives",
+            "count": 1,
+            "units": 3,
+            "note": "One major elective"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "concentration-electives",
+            "count": 1,
+            "units": 3,
+            "note": "One concentration elective"
+          },
+          {
+            "block": "major-electives",
+            "count": 1,
+            "units": 3,
+            "note": "One major elective"
+          }
+        ]
+      }
+    ],
+    "io": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["HSS1011"]]
+          },
+          {
+            "block": "school-package-choose",
+            "courses": [["HSS1006", "HSS1010"]],
+            "note": "One or two of HSS1006, HSS1010 (6 or 9 units this term)"
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package-choose",
+            "courses": [["HSS1008"]],
+            "note": "HSS1008, or none if two were taken in Y1 T1"
+          },
+          {
+            "block": "required",
+            "courses": [["PSY1010"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["PSY1020"], ["PSY2020"], ["PSY2030"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["PSY2010"]]
+          },
+          {
+            "block": "major-electives",
+            "count": 2,
+            "units": 6,
+            "note": "Two major electives"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["HSS1004"]]
+          },
+          {
+            "block": "required",
+            "courses": [["PSY3010"]]
+          },
+          {
+            "block": "concentration-electives",
+            "count": 2,
+            "units": 6,
+            "note": "Two concentration electives"
+          },
+          {
+            "block": "major-electives",
+            "count": 1,
+            "units": 3,
+            "note": "One major elective"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["PSY4020"]]
+          },
+          {
+            "block": "concentration-electives",
+            "count": 2,
+            "units": 6,
+            "note": "Two concentration electives"
+          },
+          {
+            "block": "major-electives",
+            "count": 1,
+            "units": 3,
+            "note": "One major elective"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["PSY4030"]]
+          },
+          {
+            "block": "concentration-electives",
+            "count": 1,
+            "units": 3,
+            "note": "One concentration elective"
+          },
+          {
+            "block": "major-electives",
+            "count": 1,
+            "units": 3,
+            "note": "One major elective"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "concentration-electives",
+            "count": 1,
+            "units": 3,
+            "note": "One concentration elective"
+          },
+          {
+            "block": "major-electives",
+            "count": 1,
+            "units": 3,
+            "note": "One major elective"
+          }
+        ]
+      }
+    ]
+  },
+  "units": {},
+  "notes": ["Students must choose one of the two applied concentrations and take its prescribed courses.", "HSS1005 taken in Year 1 can substitute for PSY1010.", "Students who completed ECO1020 are exempt from HSS1008.", "PSY courses at 2000 level and above count toward the major GPA."],
+  "review": ["Exemptions are encoded as alternative options in the entry (PSY1010/HSS1005, HSS1008/ECO1020); the PDF does not say whether exempted units must be made up elsewhere.", "Pattern Y1: 'one or two of HSS1006, 1010' in T1 and 'HSS1008 or none' in T2 are given as course items with notes."]
+}

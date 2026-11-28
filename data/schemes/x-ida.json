@@ -1,0 +1,3611 @@
+{
+ "format": 1,
+ "id": "x-ida",
+ "programme": "X & Interdisciplinary Data Analytics Double Major Programme",
+ "school": "X",
+ "kind": "x-double",
+ "cohort": "2026-27 and thereafter",
+ "updated": "2026-09-24",
+ "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-09/x_ida_study_scheme_revision_sz_2026-27_and_thereafter_circular_ab2026_c043_0.pdf",
+ "variant_label": "1st Major",
+ "variants": [
+  {
+   "id": "fe",
+   "label": "Financial Engineering & Interdisciplinary Data Analytics",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "courses": [
+      [
+       "CSC1001"
+      ],
+      [
+       "ECO2011"
+      ],
+      [
+       "MAT1001",
+       "MAT1011"
+      ]
+     ]
+    },
+    {
+     "id": "1-required",
+     "label": "1st Major: Required Courses",
+     "group": "1st major",
+     "units": 21,
+     "rule": "all",
+     "courses": [
+      [
+       "DDA3020"
+      ],
+      [
+       "ECO3121"
+      ],
+      [
+       "FIN3080"
+      ],
+      [
+       "FIN3210"
+      ],
+      [
+       "MAT1002"
+      ],
+      [
+       "MAT3007"
+      ],
+      [
+       "STA2002"
+      ]
+     ]
+    },
+    {
+     "id": "1-research",
+     "label": "1st Major: Research Component",
+     "group": "1st major",
+     "units": 3,
+     "rule": "all",
+     "courses": [
+      [
+       "STA4050",
+       "DDA4080"
+      ]
+     ]
+    },
+    {
+     "id": "1-electives",
+     "label": "1st Major: Elective Courses",
+     "group": "1st major",
+     "units": 24,
+     "rule": "units",
+     "courses": [
+      [
+       "CSC3001"
+      ],
+      [
+       "CSC3002"
+      ],
+      [
+       "CSC3100"
+      ],
+      [
+       "CSC3150"
+      ],
+      [
+       "CSC3170"
+      ],
+      [
+       "CSC3180"
+      ],
+      [
+       "CSC4008"
+      ],
+      [
+       "DDA4100"
+      ],
+      [
+       "DDA4210"
+      ],
+      [
+       "DMS3002"
+      ],
+      [
+       "ECO3160"
+      ],
+      [
+       "ECE4007"
+      ],
+      [
+       "ERG3020"
+      ],
+      [
+       "FIN2010"
+      ],
+      [
+       "FIN4060"
+      ],
+      [
+       "FIN4080"
+      ],
+      [
+       "FIN4110"
+      ],
+      [
+       "FIN4120"
+      ],
+      [
+       "FIN4210"
+      ],
+      [
+       "FIN4231"
+      ],
+      [
+       "FMA4200"
+      ],
+      [
+       "FMA4800"
+      ],
+      [
+       "FTE2001"
+      ],
+      [
+       "FTE4003"
+      ],
+      [
+       "MAT2001",
+       "MAT2002"
+      ],
+      [
+       "MAT3280"
+      ],
+      [
+       "MAT3300"
+      ],
+      [
+       "MAT4500"
+      ],
+      [
+       "MKT4220"
+      ],
+      [
+       "RMS4060"
+      ],
+      [
+       "STA4001"
+      ],
+      [
+       "STA4003"
+      ]
+     ]
+    },
+    {
+     "id": "2-required",
+     "label": "2nd Major: Required Courses",
+     "group": "2nd major",
+     "units": 21,
+     "rule": "all",
+     "note": "DOTE1040, ENGG2440, MATH1030, MGNT1020, SEEM2460, STAT2001 and field trips COOP1001, COOP2001 (CUHK courses)",
+     "courses": [
+      [
+       "DOTE1040"
+      ],
+      [
+       "ENGG2440"
+      ],
+      [
+       "MATH1030"
+      ],
+      [
+       "MGNT1020"
+      ],
+      [
+       "SEEM2460"
+      ],
+      [
+       "STAT2001"
+      ],
+      [
+       "COOP1001"
+      ],
+      [
+       "COOP2001"
+      ]
+     ]
+    },
+    {
+     "id": "2-electives",
+     "label": "2nd Major: Elective Courses",
+     "group": "2nd major",
+     "units": 12,
+     "rule": "units",
+     "note": "12 units from area 3(b)(i) (Financial Engineering): the CUHK(SZ) courses or the CUHK courses listed; at least 6 units at 3000 level or above, including at least 3 units at 4000 level",
+     "courses": [
+      [
+       "CSC3050"
+      ],
+      [
+       "CSC4001"
+      ],
+      [
+       "CSC4120"
+      ],
+      [
+       "DDA4230"
+      ],
+      [
+       "ECE2050"
+      ],
+      [
+       "ECE3001"
+      ],
+      [
+       "ECE3050"
+      ],
+      [
+       "ECE4010"
+      ],
+      [
+       "ECE4011"
+      ],
+      [
+       "MAT4001"
+      ],
+      [
+       "MAT4240"
+      ],
+      [
+       "MKT3020"
+      ],
+      [
+       "MKT3030"
+      ],
+      [
+       "MKT4030"
+      ],
+      [
+       "MKT4040"
+      ],
+      [
+       "MKT4120"
+      ],
+      [
+       "STA3001"
+      ],
+      [
+       "STA3005"
+      ],
+      [
+       "STA3020"
+      ],
+      [
+       "STA3042"
+      ],
+      [
+       "IERG3050"
+      ],
+      [
+       "IERG3280"
+      ],
+      [
+       "IERG3320"
+      ],
+      [
+       "IERG4004"
+      ],
+      [
+       "IERG4210"
+      ],
+      [
+       "IERG4230"
+      ],
+      [
+       "IERG4300"
+      ],
+      [
+       "IERG4330"
+      ],
+      [
+       "MATH3330"
+      ],
+      [
+       "MATH4250"
+      ],
+      [
+       "MATH4280"
+      ],
+      [
+       "RMSC4003"
+      ],
+      [
+       "SEEM3490"
+      ],
+      [
+       "SEEM3620"
+      ],
+      [
+       "SEEM4540"
+      ],
+      [
+       "SEEM4570"
+      ],
+      [
+       "SEEM4750"
+      ],
+      [
+       "SEEM4760"
+      ],
+      [
+       "STAT3005"
+      ],
+      [
+       "STAT4005"
+      ],
+      [
+       "STAT4006"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "3000 level or above",
+       "min_units": 6,
+       "patterns": [
+        "^[A-Z]+[3-9]\\d{3}"
+       ]
+      },
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mc",
+   "label": "Marketing and Communication & Interdisciplinary Data Analytics",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "courses": [
+      [
+       "CSC1001"
+      ],
+      [
+       "ECO2011"
+      ],
+      [
+       "MAT1001",
+       "MAT1011"
+      ]
+     ]
+    },
+    {
+     "id": "1-required",
+     "label": "1st Major: Required Courses",
+     "group": "1st major",
+     "units": 15,
+     "rule": "all",
+     "courses": [
+      [
+       "MKT2010"
+      ],
+      [
+       "MKT3020"
+      ],
+      [
+       "MKT3030"
+      ],
+      [
+       "MKT4040"
+      ],
+      [
+       "MKT4120"
+      ]
+     ]
+    },
+    {
+     "id": "1-research",
+     "label": "1st Major: Research Component",
+     "group": "1st major",
+     "units": 3,
+     "rule": "all",
+     "courses": [
+      [
+       "MKT4312"
+      ]
+     ]
+    },
+    {
+     "id": "1-electives",
+     "label": "1st Major: Elective Courses",
+     "group": "1st major",
+     "units": 30,
+     "rule": "units",
+     "courses": [
+      [
+       "ACT2111"
+      ],
+      [
+       "ACT4253"
+      ],
+      [
+       "DMS2030"
+      ],
+      [
+       "FIN2010"
+      ],
+      [
+       "MGT3010"
+      ],
+      [
+       "MGT3250"
+      ],
+      [
+       "MGT4030"
+      ],
+      [
+       "MGT4187"
+      ],
+      [
+       "MGT4210"
+      ],
+      [
+       "MGT4230"
+      ],
+      [
+       "MKT3050"
+      ],
+      [
+       "MKT3080"
+      ],
+      [
+       "MKT3310"
+      ],
+      [
+       "MKT4020"
+      ],
+      [
+       "MKT4030"
+      ],
+      [
+       "MKT4080"
+      ],
+      [
+       "MKT4110"
+      ],
+      [
+       "MKT4150"
+      ],
+      [
+       "MKT4220"
+      ],
+      [
+       "MKT4230"
+      ],
+      [
+       "MKT4930"
+      ]
+     ]
+    },
+    {
+     "id": "2-required",
+     "label": "2nd Major: Required Courses",
+     "group": "2nd major",
+     "units": 21,
+     "rule": "all",
+     "note": "DOTE1040, ENGG2440, MATH1030, MGNT1020, SEEM2460, STAT2001 and field trips COOP1001, COOP2001 (CUHK courses)",
+     "courses": [
+      [
+       "DOTE1040"
+      ],
+      [
+       "ENGG2440"
+      ],
+      [
+       "MATH1030"
+      ],
+      [
+       "MGNT1020"
+      ],
+      [
+       "SEEM2460"
+      ],
+      [
+       "STAT2001"
+      ],
+      [
+       "COOP1001"
+      ],
+      [
+       "COOP2001"
+      ]
+     ]
+    },
+    {
+     "id": "2-electives",
+     "label": "2nd Major: Elective Courses",
+     "group": "2nd major",
+     "units": 12,
+     "rule": "units",
+     "note": "12 units from area 3(b)(ii) (Marketing and Communication): the CUHK(SZ) courses or the CUHK courses listed; at least 6 units at 3000 level or above, including at least 3 units at 4000 level",
+     "courses": [
+      [
+       "CSC3050"
+      ],
+      [
+       "CSC3100"
+      ],
+      [
+       "CSC4001"
+      ],
+      [
+       "CSC4120"
+      ],
+      [
+       "DDA3020"
+      ],
+      [
+       "DDA4210"
+      ],
+      [
+       "DDA4230"
+      ],
+      [
+       "ECE2050"
+      ],
+      [
+       "ECE3001"
+      ],
+      [
+       "ECE3050"
+      ],
+      [
+       "ECE4010"
+      ],
+      [
+       "ECE4011"
+      ],
+      [
+       "ECE4016"
+      ],
+      [
+       "ECO3121"
+      ],
+      [
+       "FIN3080"
+      ],
+      [
+       "FIN3210"
+      ],
+      [
+       "FIN4110"
+      ],
+      [
+       "MAT1002"
+      ],
+      [
+       "MAT2001"
+      ],
+      [
+       "MAT3007"
+      ],
+      [
+       "MAT3280"
+      ],
+      [
+       "MAT3300"
+      ],
+      [
+       "MAT4001"
+      ],
+      [
+       "MAT4240"
+      ],
+      [
+       "STA2002H"
+      ],
+      [
+       "STA3001"
+      ],
+      [
+       "STA3005"
+      ],
+      [
+       "STA3020"
+      ],
+      [
+       "STA4001"
+      ],
+      [
+       "IERG3050"
+      ],
+      [
+       "IERG3280"
+      ],
+      [
+       "IERG3320"
+      ],
+      [
+       "IERG4004"
+      ],
+      [
+       "IERG4210"
+      ],
+      [
+       "IERG4230"
+      ],
+      [
+       "IERG4300"
+      ],
+      [
+       "IERG4330"
+      ],
+      [
+       "MATH3330"
+      ],
+      [
+       "MATH4250"
+      ],
+      [
+       "MATH4280"
+      ],
+      [
+       "RMSC4003"
+      ],
+      [
+       "SEEM3490"
+      ],
+      [
+       "SEEM3580"
+      ],
+      [
+       "SEEM3620"
+      ],
+      [
+       "SEEM4540"
+      ],
+      [
+       "SEEM4570"
+      ],
+      [
+       "SEEM4630"
+      ],
+      [
+       "SEEM4730"
+      ],
+      [
+       "SEEM4750"
+      ],
+      [
+       "SEEM4760"
+      ],
+      [
+       "STAT3005"
+      ],
+      [
+       "STAT4005"
+      ],
+      [
+       "STAT4006"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "3000 level or above",
+       "min_units": 6,
+       "patterns": [
+        "^[A-Z]+[3-9]\\d{3}"
+       ]
+      },
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cse",
+   "label": "Computer Science and Engineering & Interdisciplinary Data Analytics",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "courses": [
+      [
+       "CSC1001"
+      ],
+      [
+       "ECO2011"
+      ],
+      [
+       "MAT1001",
+       "MAT1011"
+      ]
+     ]
+    },
+    {
+     "id": "1-required",
+     "label": "1st Major: Required Courses",
+     "group": "1st major",
+     "units": 17,
+     "rule": "all",
+     "courses": [
+      [
+       "CSC3060"
+      ],
+      [
+       "CSC3200"
+      ],
+      [
+       "CSC3150"
+      ],
+      [
+       "CSC4120"
+      ],
+      [
+       "DDA3020"
+      ]
+     ]
+    },
+    {
+     "id": "1-research",
+     "label": "1st Major: Research Component",
+     "group": "1st major",
+     "units": 3,
+     "rule": "all",
+     "courses": [
+      [
+       "CSC4051",
+       "DDA4080"
+      ]
+     ]
+    },
+    {
+     "id": "1-electives",
+     "label": "1st Major: Elective Courses",
+     "group": "1st major",
+     "units": 28,
+     "rule": "units",
+     "courses": [
+      [
+       "CSC1002",
+       "CSC1004"
+      ],
+      [
+       "CSC2003"
+      ],
+      [
+       "CSC3120"
+      ],
+      [
+       "CSC3160"
+      ],
+      [
+       "CSC3170"
+      ],
+      [
+       "CSC3180"
+      ],
+      [
+       "CSC3185"
+      ],
+      [
+       "CSC4001"
+      ],
+      [
+       "CSC4005"
+      ],
+      [
+       "CSC4008"
+      ],
+      [
+       "CSC4010"
+      ],
+      [
+       "CSC4100"
+      ],
+      [
+       "CSC4107"
+      ],
+      [
+       "CSC4130"
+      ],
+      [
+       "CSC4140"
+      ],
+      [
+       "CSC4150"
+      ],
+      [
+       "CSC4160"
+      ],
+      [
+       "CSC4180"
+      ],
+      [
+       "CSC4190"
+      ],
+      [
+       "CSC4220"
+      ],
+      [
+       "CSC4303"
+      ],
+      [
+       "DDA3003"
+      ],
+      [
+       "DDA3005"
+      ],
+      [
+       "DDA4210"
+      ],
+      [
+       "DDA4220"
+      ],
+      [
+       "DDA4230"
+      ],
+      [
+       "DDA4310"
+      ],
+      [
+       "ECE3080"
+      ],
+      [
+       "ECE4016"
+      ],
+      [
+       "ECE4310"
+      ],
+      [
+       "ECE4513"
+      ],
+      [
+       "MAT1002"
+      ],
+      [
+       "MAT3007"
+      ]
+     ]
+    },
+    {
+     "id": "2-required",
+     "label": "2nd Major: Required Courses",
+     "group": "2nd major",
+     "units": 21,
+     "rule": "all",
+     "note": "DOTE1040, ENGG2440, MATH1030, MGNT1020, SEEM2460, STAT2001 and field trips COOP1001, COOP2001 (CUHK courses)",
+     "courses": [
+      [
+       "DOTE1040"
+      ],
+      [
+       "ENGG2440"
+      ],
+      [
+       "MATH1030"
+      ],
+      [
+       "MGNT1020"
+      ],
+      [
+       "SEEM2460"
+      ],
+      [
+       "STAT2001"
+      ],
+      [
+       "COOP1001"
+      ],
+      [
+       "COOP2001"
+      ]
+     ]
+    },
+    {
+     "id": "2-electives",
+     "label": "2nd Major: Elective Courses",
+     "group": "2nd major",
+     "units": 12,
+     "rule": "units",
+     "note": "12 units from area 3(b)(iii) (Computer Science and Engineering): the CUHK(SZ) courses or the CUHK courses listed; at least 6 units at 3000 level or above, including at least 3 units at 4000 level",
+     "courses": [
+      [
+       "ECO3121"
+      ],
+      [
+       "FIN3080"
+      ],
+      [
+       "FIN3210"
+      ],
+      [
+       "FIN4110"
+      ],
+      [
+       "MAT1002"
+      ],
+      [
+       "MAT2001"
+      ],
+      [
+       "MAT3280"
+      ],
+      [
+       "MAT3300"
+      ],
+      [
+       "MAT4001"
+      ],
+      [
+       "MAT4240"
+      ],
+      [
+       "MKT3020"
+      ],
+      [
+       "MKT3030"
+      ],
+      [
+       "MKT4030"
+      ],
+      [
+       "MKT4040"
+      ],
+      [
+       "MKT4120"
+      ],
+      [
+       "MKT4220"
+      ],
+      [
+       "STA2002"
+      ],
+      [
+       "STA3001"
+      ],
+      [
+       "STA3020"
+      ],
+      [
+       "DOTE4280"
+      ],
+      [
+       "FINA4120"
+      ],
+      [
+       "IERG3050"
+      ],
+      [
+       "IERG3280"
+      ],
+      [
+       "IERG3320"
+      ],
+      [
+       "IERG4004"
+      ],
+      [
+       "IERG4210"
+      ],
+      [
+       "IERG4230"
+      ],
+      [
+       "IERG4300"
+      ],
+      [
+       "IERG4330"
+      ],
+      [
+       "MATH3320"
+      ],
+      [
+       "MATH3330"
+      ],
+      [
+       "MATH4250"
+      ],
+      [
+       "MATH4280"
+      ],
+      [
+       "MGNT3010"
+      ],
+      [
+       "RMSC4003"
+      ],
+      [
+       "SEEM3490"
+      ],
+      [
+       "SEEM3580"
+      ],
+      [
+       "SEEM3620"
+      ],
+      [
+       "SEEM4540"
+      ],
+      [
+       "SEEM4570"
+      ],
+      [
+       "SEEM4630"
+      ],
+      [
+       "SEEM4730"
+      ],
+      [
+       "SEEM4750"
+      ],
+      [
+       "SEEM4760"
+      ],
+      [
+       "STAT3005"
+      ],
+      [
+       "STAT4005"
+      ],
+      [
+       "STAT4006"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "3000 level or above",
+       "min_units": 6,
+       "patterns": [
+        "^[A-Z]+[3-9]\\d{3}"
+       ]
+      },
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ece",
+   "label": "Electrical and Computer Engineering & Interdisciplinary Data Analytics",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "courses": [
+      [
+       "CSC1001"
+      ],
+      [
+       "ECO2011"
+      ],
+      [
+       "MAT1001",
+       "MAT1011"
+      ]
+     ]
+    },
+    {
+     "id": "1-required",
+     "label": "1st Major: Required Courses",
+     "group": "1st major",
+     "units": 18,
+     "rule": "all",
+     "courses": [
+      [
+       "CSC3100"
+      ],
+      [
+       "ECE2001"
+      ],
+      [
+       "ECE2050"
+      ],
+      [
+       "ECE3001"
+      ],
+      [
+       "ECE3050"
+      ],
+      [
+       "MAT1002"
+      ]
+     ]
+    },
+    {
+     "id": "1-research",
+     "label": "1st Major: Research Component",
+     "group": "1st major",
+     "units": 3,
+     "rule": "all",
+     "courses": [
+      [
+       "ERG4902"
+      ]
+     ]
+    },
+    {
+     "id": "1-electives",
+     "label": "1st Major: Elective Courses",
+     "group": "1st major",
+     "units": 27,
+     "rule": "units",
+     "courses": [
+      [
+       "CSC1002"
+      ],
+      [
+       "CSC3002"
+      ],
+      [
+       "CSC3050"
+      ],
+      [
+       "CSC3150"
+      ],
+      [
+       "CSC3180"
+      ],
+      [
+       "CSC4001"
+      ],
+      [
+       "CSC4005"
+      ],
+      [
+       "CSC4008"
+      ],
+      [
+       "DDA3020"
+      ],
+      [
+       "ECE1810"
+      ],
+      [
+       "ECE2810"
+      ],
+      [
+       "ECE3060"
+      ],
+      [
+       "ECE3080"
+      ],
+      [
+       "ECE3201"
+      ],
+      [
+       "ECE3202"
+      ],
+      [
+       "ECE3280"
+      ],
+      [
+       "ECE3510"
+      ],
+      [
+       "ECE3810"
+      ],
+      [
+       "ECE4002"
+      ],
+      [
+       "ECE4003"
+      ],
+      [
+       "ECE4006"
+      ],
+      [
+       "ECE4007"
+      ],
+      [
+       "ECE4010"
+      ],
+      [
+       "ECE4011"
+      ],
+      [
+       "ECE4016"
+      ],
+      [
+       "ECE4050"
+      ],
+      [
+       "ECE4102"
+      ],
+      [
+       "ECE4152"
+      ],
+      [
+       "ECE4213"
+      ],
+      [
+       "ECE4300"
+      ],
+      [
+       "ECE4512"
+      ],
+      [
+       "ECE4513"
+      ],
+      [
+       "ECE4520"
+      ],
+      [
+       "ERG2081"
+      ],
+      [
+       "ERG2082"
+      ],
+      [
+       "ERG2083"
+      ],
+      [
+       "MAT3007"
+      ],
+      [
+       "MAT3350"
+      ],
+      [
+       "MAT4006"
+      ],
+      [
+       "MAT4007"
+      ],
+      [
+       "MAT4220"
+      ],
+      [
+       "PHY1001",
+       "PHY1011"
+      ],
+      [
+       "STA4001"
+      ]
+     ]
+    },
+    {
+     "id": "2-required",
+     "label": "2nd Major: Required Courses",
+     "group": "2nd major",
+     "units": 21,
+     "rule": "all",
+     "note": "DOTE1040, ENGG2440, MATH1030, MGNT1020, SEEM2460, STAT2001 and field trips COOP1001, COOP2001 (CUHK courses)",
+     "courses": [
+      [
+       "DOTE1040"
+      ],
+      [
+       "ENGG2440"
+      ],
+      [
+       "MATH1030"
+      ],
+      [
+       "MGNT1020"
+      ],
+      [
+       "SEEM2460"
+      ],
+      [
+       "STAT2001"
+      ],
+      [
+       "COOP1001"
+      ],
+      [
+       "COOP2001"
+      ]
+     ]
+    },
+    {
+     "id": "2-electives",
+     "label": "2nd Major: Elective Courses",
+     "group": "2nd major",
+     "units": 12,
+     "rule": "units",
+     "note": "12 units from area 3(b)(iv) (Electrical and Computer Engineering): the CUHK(SZ) courses or the CUHK courses listed; at least 6 units at 3000 level or above, including at least 3 units at 4000 level",
+     "courses": [
+      [
+       "CSC4001"
+      ],
+      [
+       "DDA4210"
+      ],
+      [
+       "FIN3080"
+      ],
+      [
+       "FIN4110"
+      ],
+      [
+       "MAT2001"
+      ],
+      [
+       "MAT3280"
+      ],
+      [
+       "MAT3300"
+      ],
+      [
+       "MAT4001"
+      ],
+      [
+       "MAT4240"
+      ],
+      [
+       "MKT3020"
+      ],
+      [
+       "MKT3030"
+      ],
+      [
+       "MKT4030"
+      ],
+      [
+       "MKT4040"
+      ],
+      [
+       "MKT4120"
+      ],
+      [
+       "MKT4220"
+      ],
+      [
+       "STA2002H"
+      ],
+      [
+       "STA3001"
+      ],
+      [
+       "STA3005"
+      ],
+      [
+       "STA3020"
+      ],
+      [
+       "STA4001"
+      ],
+      [
+       "DOTE4280"
+      ],
+      [
+       "FINA4120"
+      ],
+      [
+       "IERG4004"
+      ],
+      [
+       "IERG4210"
+      ],
+      [
+       "IERG4230"
+      ],
+      [
+       "IERG4300"
+      ],
+      [
+       "IERG4330"
+      ],
+      [
+       "MATH3320"
+      ],
+      [
+       "MATH3330"
+      ],
+      [
+       "MATH4250"
+      ],
+      [
+       "MATH4280"
+      ],
+      [
+       "MGNT3010"
+      ],
+      [
+       "RMSC4003"
+      ],
+      [
+       "SEEM3490"
+      ],
+      [
+       "SEEM3580"
+      ],
+      [
+       "SEEM3620"
+      ],
+      [
+       "SEEM4540"
+      ],
+      [
+       "SEEM4570"
+      ],
+      [
+       "SEEM4630"
+      ],
+      [
+       "SEEM4730"
+      ],
+      [
+       "SEEM4750"
+      ],
+      [
+       "SEEM4760"
+      ],
+      [
+       "STAT3005"
+      ],
+      [
+       "STAT4005"
+      ],
+      [
+       "STAT4006"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "3000 level or above",
+       "min_units": 6,
+       "patterns": [
+        "^[A-Z]+[3-9]\\d{3}"
+       ]
+      },
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "math",
+   "label": "Mathematics and Applied Mathematics & Interdisciplinary Data Analytics",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "courses": [
+      [
+       "CSC1001"
+      ],
+      [
+       "ECO2011"
+      ],
+      [
+       "MAT1001",
+       "MAT1011"
+      ]
+     ]
+    },
+    {
+     "id": "1-required",
+     "label": "1st Major: Required Courses",
+     "group": "1st major",
+     "units": 24,
+     "rule": "all",
+     "courses": [
+      [
+       "MAT1002",
+       "MAT1012"
+      ],
+      [
+       "MAT2001"
+      ],
+      [
+       "MAT2050"
+      ],
+      [
+       "MAT3007"
+      ],
+      [
+       "MAT3040",
+       "MAT3042"
+      ],
+      [
+       "MAT3300"
+      ],
+      [
+       "MAT4001"
+      ],
+      [
+       "MAT4220"
+      ]
+     ]
+    },
+    {
+     "id": "1-research",
+     "label": "1st Major: Research Component",
+     "group": "1st major",
+     "units": 3,
+     "rule": "all",
+     "courses": [
+      [
+       "MAT4400"
+      ]
+     ]
+    },
+    {
+     "id": "1-electives",
+     "label": "1st Major: Elective Courses",
+     "group": "1st major",
+     "units": 21,
+     "rule": "units",
+     "courses": [
+      [
+       "FMA4800"
+      ],
+      [
+       "ERG2081"
+      ],
+      [
+       "ERG2082"
+      ],
+      [
+       "ERG2083"
+      ],
+      [
+       "MAT3006"
+      ],
+      [
+       "MAT3220"
+      ],
+      [
+       "MAT3253"
+      ],
+      [
+       "MAT3280"
+      ],
+      [
+       "MAT4002"
+      ],
+      [
+       "MAT4004"
+      ],
+      [
+       "MAT4010"
+      ],
+      [
+       "MAT4033"
+      ],
+      [
+       "MAT4240"
+      ],
+      [
+       "RMS4050"
+      ],
+      [
+       "STA4001"
+      ]
+     ]
+    },
+    {
+     "id": "2-required",
+     "label": "2nd Major: Required Courses",
+     "group": "2nd major",
+     "units": 21,
+     "rule": "all",
+     "note": "DOTE1040, ENGG2440, MATH1030, MGNT1020, SEEM2460, STAT2001 and field trips COOP1001, COOP2001 (CUHK courses)",
+     "courses": [
+      [
+       "DOTE1040"
+      ],
+      [
+       "ENGG2440"
+      ],
+      [
+       "MATH1030"
+      ],
+      [
+       "MGNT1020"
+      ],
+      [
+       "SEEM2460"
+      ],
+      [
+       "STAT2001"
+      ],
+      [
+       "COOP1001"
+      ],
+      [
+       "COOP2001"
+      ]
+     ]
+    },
+    {
+     "id": "2-electives",
+     "label": "2nd Major: Elective Courses",
+     "group": "2nd major",
+     "units": 12,
+     "rule": "units",
+     "note": "12 units from area 3(b)(v) (Mathematics and Applied Mathematics): the CUHK(SZ) courses or the CUHK courses listed; at least 6 units at 3000 level or above, including at least 3 units at 4000 level",
+     "courses": [
+      [
+       "CSC3050"
+      ],
+      [
+       "CSC3100"
+      ],
+      [
+       "CSC4120"
+      ],
+      [
+       "ECE2050"
+      ],
+      [
+       "ECE3001"
+      ],
+      [
+       "ECE3050"
+      ],
+      [
+       "ECE4010"
+      ],
+      [
+       "ECE4011"
+      ],
+      [
+       "ECE4016"
+      ],
+      [
+       "ECO3121"
+      ],
+      [
+       "FIN3080"
+      ],
+      [
+       "FIN3210"
+      ],
+      [
+       "FIN4110"
+      ],
+      [
+       "MKT3020"
+      ],
+      [
+       "MKT3030"
+      ],
+      [
+       "MKT4030"
+      ],
+      [
+       "MKT4040"
+      ],
+      [
+       "MKT4120"
+      ],
+      [
+       "MKT4220"
+      ],
+      [
+       "DOTE4280"
+      ],
+      [
+       "FINA4120"
+      ],
+      [
+       "IERG3050"
+      ],
+      [
+       "IERG3280"
+      ],
+      [
+       "IERG3320"
+      ],
+      [
+       "IERG4004"
+      ],
+      [
+       "IERG4210"
+      ],
+      [
+       "IERG4230"
+      ],
+      [
+       "IERG4300"
+      ],
+      [
+       "IERG4330"
+      ],
+      [
+       "MATH4210"
+      ],
+      [
+       "MATH4250"
+      ],
+      [
+       "MGNT3010"
+      ],
+      [
+       "RMSC4003"
+      ],
+      [
+       "SEEM3430"
+      ],
+      [
+       "SEEM3490"
+      ],
+      [
+       "SEEM3500"
+      ],
+      [
+       "SEEM3580"
+      ],
+      [
+       "SEEM3620"
+      ],
+      [
+       "SEEM4540"
+      ],
+      [
+       "SEEM4570"
+      ],
+      [
+       "SEEM4630"
+      ],
+      [
+       "SEEM4730"
+      ],
+      [
+       "SEEM4750"
+      ],
+      [
+       "SEEM4760"
+      ],
+      [
+       "STAT2006"
+      ],
+      [
+       "STAT3005"
+      ],
+      [
+       "STAT3008"
+      ],
+      [
+       "STAT4001"
+      ],
+      [
+       "STAT4005"
+      ],
+      [
+       "STAT4006"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "3000 level or above",
+       "min_units": 6,
+       "patterns": [
+        "^[A-Z]+[3-9]\\d{3}"
+       ]
+      },
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stat",
+   "label": "Statistics & Interdisciplinary Data Analytics",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "courses": [
+      [
+       "CSC1001"
+      ],
+      [
+       "ECO2011"
+      ],
+      [
+       "MAT1001",
+       "MAT1011"
+      ]
+     ]
+    },
+    {
+     "id": "1-required",
+     "label": "1st Major: Required Courses",
+     "group": "1st major",
+     "units": 21,
+     "rule": "all",
+     "courses": [
+      [
+       "MAT1002"
+      ],
+      [
+       "MAT2050"
+      ],
+      [
+       "MAT3007"
+      ],
+      [
+       "STA2002H"
+      ],
+      [
+       "STA3005"
+      ],
+      [
+       "STA3020"
+      ],
+      [
+       "STA3042"
+      ]
+     ]
+    },
+    {
+     "id": "1-research",
+     "label": "1st Major: Research Component",
+     "group": "1st major",
+     "units": 3,
+     "rule": "all",
+     "courses": [
+      [
+       "STA4050",
+       "DDA4080"
+      ]
+     ]
+    },
+    {
+     "id": "1-electives",
+     "label": "1st Major: Elective Courses",
+     "group": "1st major",
+     "units": 24,
+     "rule": "units",
+     "courses": [
+      [
+       "CSC3002"
+      ],
+      [
+       "CSC3100"
+      ],
+      [
+       "CSC3170"
+      ],
+      [
+       "CSC4120"
+      ],
+      [
+       "DDA3005"
+      ],
+      [
+       "DDA3020"
+      ],
+      [
+       "DDA4002"
+      ],
+      [
+       "DDA4010"
+      ],
+      [
+       "DDA4210"
+      ],
+      [
+       "DDA4220"
+      ],
+      [
+       "DDA4230"
+      ],
+      [
+       "DDA4240"
+      ],
+      [
+       "DDA4250"
+      ],
+      [
+       "DDA4260"
+      ],
+      [
+       "ECE2050"
+      ],
+      [
+       "FMA4200"
+      ],
+      [
+       "FMA4800"
+      ],
+      [
+       "MAT2002"
+      ],
+      [
+       "MAT3006"
+      ],
+      [
+       "MAT3040"
+      ],
+      [
+       "MAT3220"
+      ],
+      [
+       "MAT3280"
+      ],
+      [
+       "RMS4001"
+      ],
+      [
+       "RMS4050"
+      ],
+      [
+       "RMS4060"
+      ],
+      [
+       "STA3006"
+      ],
+      [
+       "STA3007"
+      ],
+      [
+       "STA3030"
+      ],
+      [
+       "STA4001"
+      ],
+      [
+       "STA4002"
+      ],
+      [
+       "STA4003"
+      ],
+      [
+       "STA4005"
+      ],
+      [
+       "STA4010"
+      ],
+      [
+       "STA4011"
+      ],
+      [
+       "STA4020"
+      ],
+      [
+       "STA4030"
+      ],
+      [
+       "STA4100"
+      ],
+      [
+       "STA4102"
+      ]
+     ]
+    },
+    {
+     "id": "2-required",
+     "label": "2nd Major: Required Courses",
+     "group": "2nd major",
+     "units": 21,
+     "rule": "all",
+     "note": "DOTE1040, ENGG2440, MATH1030, MGNT1020, SEEM2460, STAT2001 and field trips COOP1001, COOP2001 (CUHK courses)",
+     "courses": [
+      [
+       "DOTE1040"
+      ],
+      [
+       "ENGG2440"
+      ],
+      [
+       "MATH1030"
+      ],
+      [
+       "MGNT1020"
+      ],
+      [
+       "SEEM2460"
+      ],
+      [
+       "STAT2001"
+      ],
+      [
+       "COOP1001"
+      ],
+      [
+       "COOP2001"
+      ]
+     ]
+    },
+    {
+     "id": "2-electives",
+     "label": "2nd Major: Elective Courses",
+     "group": "2nd major",
+     "units": 12,
+     "rule": "units",
+     "note": "12 units from area 3(b)(vi) (Statistics): the CUHK(SZ) courses or the CUHK courses listed; at least 6 units at 3000 level or above, including at least 3 units at 4000 level",
+     "courses": [
+      [
+       "CSC3050"
+      ],
+      [
+       "CSC3100"
+      ],
+      [
+       "CSC4001"
+      ],
+      [
+       "CSC4120"
+      ],
+      [
+       "DDA4210"
+      ],
+      [
+       "DDA4230"
+      ],
+      [
+       "ECE2050"
+      ],
+      [
+       "ECE3001"
+      ],
+      [
+       "ECE3050"
+      ],
+      [
+       "ECE4010"
+      ],
+      [
+       "ECE4011"
+      ],
+      [
+       "ECE4016"
+      ],
+      [
+       "ECO3121"
+      ],
+      [
+       "FIN3080"
+      ],
+      [
+       "FIN3210"
+      ],
+      [
+       "FIN4110"
+      ],
+      [
+       "MAT1002"
+      ],
+      [
+       "MAT2001"
+      ],
+      [
+       "MAT3280"
+      ],
+      [
+       "MAT3300"
+      ],
+      [
+       "MAT4001"
+      ],
+      [
+       "MAT4240"
+      ],
+      [
+       "MKT3020"
+      ],
+      [
+       "MKT3030"
+      ],
+      [
+       "MKT4030"
+      ],
+      [
+       "MKT4040"
+      ],
+      [
+       "MKT4120"
+      ],
+      [
+       "MKT4220"
+      ],
+      [
+       "DOTE4280"
+      ],
+      [
+       "FINA4120"
+      ],
+      [
+       "IERG3050"
+      ],
+      [
+       "IERG3280"
+      ],
+      [
+       "IERG3320"
+      ],
+      [
+       "IERG4004"
+      ],
+      [
+       "IERG4210"
+      ],
+      [
+       "IERG4230"
+      ],
+      [
+       "IERG4300"
+      ],
+      [
+       "IERG4330"
+      ],
+      [
+       "MATH3330"
+      ],
+      [
+       "MATH4250"
+      ],
+      [
+       "MATH4280"
+      ],
+      [
+       "MGNT3010"
+      ],
+      [
+       "SEEM3490"
+      ],
+      [
+       "SEEM3500"
+      ],
+      [
+       "SEEM3580"
+      ],
+      [
+       "SEEM3620"
+      ],
+      [
+       "SEEM4540"
+      ],
+      [
+       "SEEM4570"
+      ],
+      [
+       "SEEM4630"
+      ],
+      [
+       "SEEM4730"
+      ],
+      [
+       "SEEM4750"
+      ],
+      [
+       "SEEM4760"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "3000 level or above",
+       "min_units": 6,
+       "patterns": [
+        "^[A-Z]+[3-9]\\d{3}"
+       ]
+      },
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "specializations": [],
+ "pattern": {
+  "fe": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "CSC1001"
+       ],
+       [
+        "ECO2011"
+       ],
+       [
+        "MAT1001",
+        "MAT1011"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "MAT1002"
+       ]
+      ]
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "MATH1030"
+       ],
+       [
+        "STAT2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 Summer",
+    "items": [
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "COOP1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "ECO3121"
+       ],
+       [
+        "FIN3210"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(a)(iii)"
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "DOTE1040"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "FIN3080"
+       ],
+       [
+        "STA2002"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(a)(iii)"
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "MGNT1020"
+       ],
+       [
+        "SEEM2460"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 Summer",
+    "items": [
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "COOP2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "DDA3020"
+       ],
+       [
+        "MAT3007"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(a)(iii)"
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "ENGG2440"
+       ]
+      ]
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(i)"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "1-research",
+      "courses": [
+       [
+        "STA4050",
+        "DDA4080"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(a)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(i)"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "1-electives",
+      "count": 3,
+      "units": 9,
+      "note": "3 courses from item 2(a)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(i)"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "1-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(a)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(i)"
+     }
+    ]
+   }
+  ],
+  "mc": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "CSC1001"
+       ],
+       [
+        "ECO2011"
+       ],
+       [
+        "MAT1001",
+        "MAT1011"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "MKT2010"
+       ]
+      ]
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "MATH1030"
+       ],
+       [
+        "STAT2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 Summer",
+    "items": [
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "COOP1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "MKT3020"
+       ],
+       [
+        "MKT3030"
+       ]
+      ]
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "DOTE1040"
+       ],
+       [
+        "ENGG2440"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "MKT4120"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(b)(iii)"
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "MGNT1020"
+       ],
+       [
+        "SEEM2460"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 Summer",
+    "items": [
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "COOP2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "1-electives",
+      "count": 3,
+      "units": 9,
+      "note": "3 courses from item 2(b)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(ii)"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "MKT4040"
+       ]
+      ]
+     },
+     {
+      "block": "1-research",
+      "courses": [
+       [
+        "MKT4312"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(b)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(ii)"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "1-electives",
+      "count": 3,
+      "units": 9,
+      "note": "3 courses from item 2(b)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(ii)"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "1-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(b)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(ii)"
+     }
+    ]
+   }
+  ],
+  "cse": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "CSC1001"
+       ],
+       [
+        "ECO2011"
+       ],
+       [
+        "MAT1001",
+        "MAT1011"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "MATH1030"
+       ],
+       [
+        "SEEM2460"
+       ]
+      ]
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(iii)"
+     }
+    ]
+   },
+   {
+    "term": "Y1 Summer",
+    "items": [
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "COOP1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "CSC3200"
+       ]
+      ]
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "ENGG2440"
+       ],
+       [
+        "STAT2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "CSC3060"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(c)(iii)"
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "MGNT1020"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 Summer",
+    "items": [
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "COOP2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "CSC3150"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(c)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(iii)"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "DDA3020"
+       ]
+      ]
+     },
+     {
+      "block": "1-research",
+      "courses": [
+       [
+        "CSC4051",
+        "DDA4080"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(c)(iii)"
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "DOTE1040"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "CSC4120"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 3,
+      "units": 7,
+      "note": "3 courses from item 2(c)(iii) (7-9 units)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(iii)"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "1-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(c)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(iii)"
+     }
+    ]
+   }
+  ],
+  "ece": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "CSC1001"
+       ],
+       [
+        "MAT1001",
+        "MAT1011"
+       ]
+      ]
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "MATH1030"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "MAT1002"
+       ]
+      ]
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "MGNT1020"
+       ],
+       [
+        "SEEM2460"
+       ],
+       [
+        "STAT2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 Summer",
+    "items": [
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "COOP1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "ECO2011"
+       ]
+      ]
+     },
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "ECE2001"
+       ],
+       [
+        "ECE3001"
+       ]
+      ]
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "ENGG2440"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "ECE2050"
+       ],
+       [
+        "ECE3050"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(d)(iii)"
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "DOTE1040"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 Summer",
+    "items": [
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "COOP2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "CSC3100"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(d)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(iv)"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "1-research",
+      "courses": [
+       [
+        "ERG4902"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(d)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(iv)"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "1-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(d)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(iv)"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "1-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(d)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(iv)"
+     }
+    ]
+   }
+  ],
+  "math": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "CSC1001"
+       ],
+       [
+        "ECO2011"
+       ],
+       [
+        "MAT1001",
+        "MAT1011"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "MAT1002",
+        "MAT1012"
+       ]
+      ]
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "MATH1030"
+       ],
+       [
+        "SEEM2460"
+       ],
+       [
+        "STAT2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 Summer",
+    "items": [
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "COOP1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "MAT2001"
+       ],
+       [
+        "MAT2050"
+       ],
+       [
+        "MAT3040",
+        "MAT3042"
+       ]
+      ]
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "ENGG2440"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "MAT3007"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(e)(iii)"
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "DOTE1040"
+       ],
+       [
+        "MGNT1020"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 Summer",
+    "items": [
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "COOP2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "1-electives",
+      "count": 3,
+      "units": 9,
+      "note": "3 courses from item 2(e)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(v)"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "MAT3300"
+       ],
+       [
+        "MAT4001"
+       ],
+       [
+        "MAT4220"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(e)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(v)"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "1-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(e)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(v)"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "1-research",
+      "courses": [
+       [
+        "MAT4400"
+       ]
+      ]
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(v)"
+     }
+    ]
+   }
+  ],
+  "stat": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "CSC1001"
+       ],
+       [
+        "ECO2011"
+       ],
+       [
+        "MAT1001",
+        "MAT1011"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "MAT1002"
+       ]
+      ]
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "MATH1030"
+       ],
+       [
+        "SEEM2460"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 Summer",
+    "items": [
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "COOP1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "MAT2050"
+       ]
+      ]
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "DOTE1040"
+       ],
+       [
+        "ENGG2440"
+       ],
+       [
+        "STAT2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "STA2002H"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(f)(iii)"
+     },
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "MGNT1020"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 Summer",
+    "items": [
+     {
+      "block": "2-required",
+      "courses": [
+       [
+        "COOP2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "MAT3007"
+       ],
+       [
+        "STA3042"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(f)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(vi)"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "1-required",
+      "courses": [
+       [
+        "STA3005"
+       ],
+       [
+        "STA3020"
+       ]
+      ]
+     },
+     {
+      "block": "1-research",
+      "courses": [
+       [
+        "STA4050",
+        "DDA4080"
+       ]
+      ]
+     },
+     {
+      "block": "1-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(f)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(vi)"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "1-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 courses from item 2(f)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(vi)"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "1-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 2(f)(iii)"
+     },
+     {
+      "block": "2-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 course from item 3(b)(vi)"
+     }
+    ]
+   }
+  ]
+ },
+ "units": {
+  "DOTE1040": 3,
+  "ENGG2440": 3,
+  "MATH1030": 3,
+  "MGNT1020": 3,
+  "SEEM2460": 3,
+  "STAT2001": 3,
+  "COOP1001": 1,
+  "COOP2001": 2,
+  "STA3042": 3
+ },
+ "notes": [
+  "The 1st Major is taken at CUHK(SZ); the 2nd Major, Interdisciplinary Data Analytics, is offered by CUHK (Hong Kong).",
+  "Students normally spend four regular terms at CUHK (pattern: Y1 T2, Y2 T2, Y3 T1, Y4 T1); at least three if they join Co-op or a term-time exchange.",
+  "Courses taken for the 1st Major cannot count toward the 2nd Major, and vice versa.",
+  "Equivalent/substitute courses may be taken at CUHK or CUHK(SZ) (list at https://www.idadm.cdmp.cuhk.edu.hk/curriculum.html); a course and its equivalent count only once.",
+  "Optional Co-op@CUHK (5 units) from Year 2: COOP4001 (1 unit) in Y3 Summer and Y4 T1, during full-time placement terms.",
+  "Year 1 students may take 19 units in Term 1 and/or Term 2 (approved overload).",
+  "Major GPA (Financial Engineering): all 1st-major Required, Research Component and Elective courses plus ENGG2440, MATH1030, SEEM2460, STAT2001.",
+  "Major GPA (Marketing and Communication): 1st-major Required and Research Component courses plus MGNT1020.",
+  "Major GPA (CSE): all 1st-major Required, Research Component and Elective courses plus CSC1001.",
+  "Major GPA (ECE): 1st-major Required, Research Component and 2000+ level Elective courses plus MGNT1020 and SEEM2460.",
+  "Major GPA (Mathematics): 1st-major Required, Research Component and 2000+ level Elective courses plus MAT1001/1011 and MAT1002/1012.",
+  "Major GPA (Statistics): School Package, 1st-major Required, Research Component and Elective courses plus ENGG2440, SEEM2460, STAT2001.",
+  "Under very special circumstances and with approval, students may irrevocably opt out to the 1st Major only and then follow its single-major scheme."
+ ],
+ "review": [
+  "CUHK (Hong Kong) courses are not in SIS: units of the eight 2nd-major required courses (3 each; COOP1001 1, COOP2001 2) are taken from the recommended patterns; the CUHK elective codes in the 3(b) area lists have no stated units, so their not-in-SIS warnings remain (the patterns count each 2nd-major elective as one 3-unit course).",
+  "STA3042 (Statistics 1st-major required; also in FE area 3(b)(i)) is not in SIS; 3 units recorded from the Statistics pattern (Y3 T1 'MAT3007, STA3042' = 6 units).",
+  "ECE4152 (ECE 1st-major elective) is not in SIS and the scheme does not state its units; kept as printed.",
+  "The generic X + IDA pattern (counts only, pages 11-12) is omitted; the six per-1st-major patterns are used.",
+  "CSE pattern Y4 T1 gives '3 courses from item 2(c)(iii)' as 7-9 units; recorded as units 7.",
+  "The 2nd-major elective level rules (6 units at 3000+, including 3 units at 4000 level) are expressed as code-level regex limits, applied to CUHK codes too.",
+  "Statistics area 3(b)(vi) prints 'SEEM3490, 3500 3580' without a comma; read as SEEM3500, SEEM3580.",
+  "Equivalent/substitute courses between CUHK and CUHK(SZ) (external list) are not modelled."
+ ]
+}

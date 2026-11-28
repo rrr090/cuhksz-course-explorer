@@ -1,0 +1,157 @@
+{
+  "format": 1,
+  "id": "iogg",
+  "programme": "International Organizations and Global Governance",
+  "school": "HSS",
+  "kind": "single",
+  "cohort": "2025-26 and thereafter",
+  "updated": "2025-07-14",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2025-07/Study%20Scheme_%20IOGG_%202025-26%20and%20thereafter_3rd%282025%29_20250714.pdf",
+  "variant_label": null,
+  "variants": [
+    {
+      "id": "default",
+      "label": "International Organizations and Global Governance",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 6,
+          "rule": "all",
+          "courses": [["HSS1004"], ["HSS1011"]]
+        },
+        {
+          "id": "school-package-choose",
+          "label": "School Package: three of",
+          "units": 9,
+          "rule": "choose",
+          "count": 3,
+          "note": "Three courses from HSS1005, 1006, 1008, 1010",
+          "courses": [["HSS1005"], ["HSS1006"], ["HSS1008", "ECO1020"], ["HSS1010"]]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 42,
+          "rule": "all",
+          "courses": [
+            ["GLB1010"], ["GLB2010"], ["GLB2020"], ["GLB2030"], ["GLB2040"], ["GLB3010"], ["GLB3020"], ["GLB3030"],
+            ["GLB3040"], ["GLB3050"], ["GLB3060"], ["GLB4020"], ["GLB4030"], ["GLB4040"]
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses: three of",
+          "units": 9,
+          "rule": "choose",
+          "count": 3,
+          "note": "Three courses from the GLB/URM list",
+          "courses": [
+            ["GLB3110"], ["GLB3120"], ["GLB3140"], ["GLB3160"], ["GLB3170"], ["GLB4010"], ["GLB4110"], ["GLB4120"],
+            ["GLB4130"], ["GLB4140"], ["GLB4160"], ["GLB4170"], ["URM3130"]
+          ]
+        },
+        {
+          "id": "language",
+          "label": "Elective Courses: two courses of the same language",
+          "units": 6,
+          "rule": "all",
+          "note": "Two courses of the same language (French, German, Japanese, Korean or Spanish I and II)",
+          "courses": [
+            [["FRN1001", "FRN1002"], ["GER1001", "GER1002"], ["JPN1001", "JPN1002"], ["KOR1001", "KOR1002"], ["SPN1001", "SPN1002"]]
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "default": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {"block": "school-package", "courses": [["HSS1011"]]},
+          {
+            "block": "school-package-choose",
+            "count": 1,
+            "units": 3,
+            "note": "One or two courses from HSS1006, HSS1010 (3 or 6 units)"
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package-choose",
+            "count": 1,
+            "units": 3,
+            "note": "One or two courses from HSS1005, HSS1008 (3 or 6 units)"
+          }
+        ]
+      },
+      {"term": "Y2 T1", "items": [{"block": "required", "courses": [["GLB1010"], ["GLB2010"], ["GLB2040"]]}]},
+      {
+        "term": "Y2 T2",
+        "items": [
+          {"block": "required", "courses": [["GLB2020"], ["GLB2030"], ["GLB3010"]]},
+          {"block": "electives", "count": 1, "units": 3, "note": "One elective course"}
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {"block": "school-package", "courses": [["HSS1004"]]},
+          {"block": "required", "courses": [["GLB3020"], ["GLB3030"]]},
+          {"block": "electives", "count": 1, "units": 3, "note": "One elective course"}
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {"block": "required", "courses": [["GLB3040"], ["GLB3050"]]},
+          {"block": "electives", "count": 1, "units": 3, "note": "One elective course"}
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {"block": "required", "courses": [["GLB3060"], ["GLB4030"]]},
+          {"block": "electives", "count": 1, "units": 3, "note": "One elective course"}
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {"block": "required", "courses": [["GLB4020"], ["GLB4040"]]},
+          {"block": "electives", "count": 1, "units": 3, "note": "One elective course"}
+        ]
+      }
+    ]
+  },
+  "units": {
+    "GLB4020": 3,
+    "GLB4030": 3,
+    "GLB4040": 3,
+    "GLB3120": 3,
+    "GLB3140": 3,
+    "GLB3170": 3,
+    "GLB4010": 3,
+    "GLB4110": 3,
+    "GLB4120": 3,
+    "GLB4130": 3,
+    "GLB4140": 3,
+    "GLB4170": 3,
+    "URM3130": 3
+  },
+  "notes": [
+    "Students who have completed ECO1020 are exempt from HSS1008 (ECO1020 is listed as an alternative to HSS1008).",
+    "GLB courses at 1000 level and above and URM3130 count toward the major GPA."
+  ],
+  "review": [
+    "School Package exemption 'completed ECO1020 -> exempt from HSS1008' is modelled as ECO1020 satisfying the HSS1008 option of the choose-three; the PDF does not say whether exempted students still need three courses.",
+    "Recommended pattern has five 'Major Elective(s): one course' slots without saying which elective group (GLB/URM list or language pair); all five are mapped to block 'electives'.",
+    "GLB4020, 4030, 4040, 3120, 3140, 3170, 4010, 4110, 4120, 4130, 4140, 4170 and URM3130 are not in SIS (likely not yet offered); 3 units each from the scheme course list."
+  ]
+}

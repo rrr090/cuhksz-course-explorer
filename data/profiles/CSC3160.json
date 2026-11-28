@@ -1,0 +1,40 @@
+{
+  "code": "CSC3160",
+  "summary": "Speech and language processing: phonetics, morphology, syntax and semantics, and how linguistic knowledge is used in speech and language systems.",
+  "topics": [
+    "speech",
+    "nlp",
+    "language"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 2,
+    "coding": 3,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "Jurafsky & Martin: Speech and Language Processing, 3rd ed. draft",
+        "url": "https://web.stanford.edu/~jurafsky/slp3/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

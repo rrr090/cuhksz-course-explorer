@@ -1,0 +1,53 @@
+{
+  "code": "PHY1010",
+  "summary": "Thermodynamics and electromagnetism: heat, the laws of thermodynamics, entropy, kinetic theory, then electrostatics, circuits, magnetism and Maxwell's equations.",
+  "topics": [
+    "physics"
+  ],
+  "prereqs": [
+    {
+      "code": "PHY1001",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "MAT1002",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "PHY1001"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 0,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Mechanics (PHY1001) and multivariable calculus"
+    ],
+    "resources": [
+      {
+        "title": "OpenStax University Physics vol. 2",
+        "url": "https://openstax.org/details/books/university-physics-volume-2"
+      },
+      {
+        "title": "The Feynman Lectures on Physics (free online)",
+        "url": "https://www.feynmanlectures.caltech.edu/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

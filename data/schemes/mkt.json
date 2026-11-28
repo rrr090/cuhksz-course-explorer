@@ -1,0 +1,319 @@
+{
+  "format": 1,
+  "id": "mkt",
+  "programme": "Marketing and Communication",
+  "school": "SME",
+  "kind": "single",
+  "cohort": "2026-27 and thereafter",
+  "updated": "2026-07-20",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-08/study_scheme_-_mktg_2026-27_and_thereafter_3rd2026_20260720_0.pdf",
+  "variant_label": "Stream",
+  "variants": [
+    {
+      "id": "mm",
+      "label": "Managerial Marketing Stream",
+      "total_units": 63,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "Required School Package",
+          "units": 27,
+          "rule": "all",
+          "courses": [["ACT2111"], ["ACT4253"], ["DMS2030"], ["ECO2011"], ["ECO2121", "ECO2121H", "STA2001", "STA2001H"], ["FIN2010"], ["MGT2020"], ["MIS2051"], ["MKT2010"]]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 18,
+          "rule": "all",
+          "courses": [["MKT3020"], ["MKT3030"], ["MKT4030"], ["MKT4040"], ["MKT4080"], ["MKT4120"]]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 18,
+          "rule": "units",
+          "note": "9-18 units from the mandatory major elective list (a), 0-9 units from the major elective list (b)",
+          "courses": [["MKT3050"], ["MKT3060"], ["MKT3080"], ["MKT3310"], ["MKT3320"], ["MKT4020"], ["MKT4060"], ["MKT4110"], ["MKT4150"], ["MKT4180"], ["MKT4190"], ["MKT4220"], ["MKT4270"], ["MKT4280"], ["MKT4312"], ["MKT4313"], ["MKT4910"], ["MKT4930"], ["ACT2121"], ["ACT3153"], ["BMA2010"], ["BMA2020"], ["BMA3002"], ["BMA4001"], ["CSC1001"], ["CSC1002"], ["ECO2021"], ["ECO3010"], ["ECO3011"], ["ECO3121"], ["ECO3160"], ["ECO3211"], ["MAT1001"], ["MAT1005"], ["MGT3010"], ["MGT3250"], ["MGT4020"], ["MGT4188"], ["MGT4189"], ["STA2002"], ["STA3010"], ["STA3020"], ["STA4003"], ["STA4030"]],
+          "limits": [
+            {
+              "label": "(a) mandatory major elective list",
+              "min_units": 9,
+              "courses": ["MKT3050", "MKT3060", "MKT3080", "MKT3310", "MKT3320", "MKT4020", "MKT4060", "MKT4110", "MKT4150", "MKT4180", "MKT4190", "MKT4220", "MKT4270", "MKT4280", "MKT4312", "MKT4313", "MKT4910", "MKT4930"]
+            },
+            {
+              "label": "(b) major elective list",
+              "max_units": 9,
+              "courses": ["ACT2121", "ACT3153", "BMA2010", "BMA2020", "BMA3002", "BMA4001", "CSC1001", "CSC1002", "ECO2021", "ECO3010", "ECO3011", "ECO3121", "ECO3160", "ECO3211", "MAT1001", "MAT1005", "MGT3010", "MGT3250", "MGT4020", "MGT4188", "MGT4189", "STA2002", "STA3010", "STA3020", "STA4003", "STA4030"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aim",
+      "label": "AI Marketing Stream",
+      "total_units": 63,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "Required School Package",
+          "units": 27,
+          "rule": "all",
+          "courses": [["ACT2111"], ["ACT4253"], ["DMS2030"], ["ECO2011"], ["ECO2121", "ECO2121H", "STA2001", "STA2001H"], ["FIN2010"], ["MGT2020"], ["MIS2051"], ["MKT2010"]]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 18,
+          "rule": "all",
+          "courses": [["MKT3060"], ["MKT3310"], ["MKT4080"], ["MKT4120"], ["MKT4180"], ["MKT4220"]]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 18,
+          "rule": "units",
+          "note": "9-18 units from the mandatory major elective list (a), 0-9 units from the major elective list (b)",
+          "courses": [["MKT3020"], ["MKT3030"], ["MKT3050"], ["MKT3080"], ["MKT3320"], ["MKT4020"], ["MKT4030"], ["MKT4040"], ["MKT4060"], ["MKT4110"], ["MKT4150"], ["MKT4190"], ["MKT4270"], ["MKT4280"], ["MKT4312"], ["MKT4313"], ["MKT4910"], ["MKT4930"], ["ACT2121"], ["ACT3153"], ["BMA2010"], ["BMA2020"], ["BMA3002"], ["BMA4001"], ["CSC1001"], ["CSC1002"], ["ECO2021"], ["ECO3010"], ["ECO3011"], ["ECO3121"], ["ECO3160"], ["ECO3211"], ["MAT1001"], ["MAT1005"], ["MGT3010"], ["MGT3250"], ["MGT4020"], ["MGT4188"], ["MGT4189"], ["STA2002"], ["STA3010"], ["STA3020"], ["STA4003"], ["STA4030"]],
+          "limits": [
+            {
+              "label": "(a) mandatory major elective list",
+              "min_units": 9,
+              "courses": ["MKT3020", "MKT3030", "MKT3050", "MKT3080", "MKT3320", "MKT4020", "MKT4030", "MKT4040", "MKT4060", "MKT4110", "MKT4150", "MKT4190", "MKT4270", "MKT4280", "MKT4312", "MKT4313", "MKT4910", "MKT4930"]
+            },
+            {
+              "label": "(b) major elective list",
+              "max_units": 9,
+              "courses": ["ACT2121", "ACT3153", "BMA2010", "BMA2020", "BMA3002", "BMA4001", "CSC1001", "CSC1002", "ECO2021", "ECO3010", "ECO3011", "ECO3121", "ECO3160", "ECO3211", "MAT1001", "MAT1005", "MGT3010", "MGT3250", "MGT4020", "MGT4188", "MGT4189", "STA2002", "STA3010", "STA3020", "STA4003", "STA4030"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "mm": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ACT2111"], ["ECO2011"], ["MKT2010"]]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ECO2121"], ["FIN2010"], ["MGT2020"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["DMS2030"]]
+          },
+          {
+            "block": "required",
+            "courses": [["MKT3020"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["MIS2051"]]
+          },
+          {
+            "block": "required",
+            "courses": [["MKT3030"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["MKT4030"], ["MKT4040"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["MKT4080"], ["MKT4120"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ACT4253"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      }
+    ],
+    "aim": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ACT2111"], ["ECO2011"], ["MKT2010"]]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ECO2121"], ["FIN2010"], ["MGT2020"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["DMS2030"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["MIS2051"]]
+          },
+          {
+            "block": "required",
+            "courses": [["MKT3060"], ["MKT4120"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["MKT4180"], ["MKT4220"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["MKT3310"], ["MKT4080"]]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ACT4253"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      }
+    ]
+  },
+  "units": {},
+  "notes": ["Students must specialize in one of the two streams.", "Students who passed STA2001, STA2001H or ECO2121H are exempted from ECO2121.", "Major GPA: the Major Required courses and the MKT courses marked # in the elective list (a) (all except MKT4270, 4280, 4312, 4313)."],
+  "review": ["Elective list (b): BMA3002 and BMA4001 are not in SIS (as printed; likely new courses).", "Exemptions are encoded as alternative options in the entry (ECO2121/ECO2121H/STA2001/STA2001H); the PDF does not say whether exempted units must be made up elsewhere."]
+}

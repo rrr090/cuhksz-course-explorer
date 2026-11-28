@@ -1,0 +1,984 @@
+{
+ "ACT2111": {
+  "guides": [
+   {
+    "guide_title": "ACT2111 Introductory Financial Accounting: Home",
+    "books": [],
+    "guide_id": "981351",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=981351",
+    "listed_title": "ACT2111 Introductory Financial Accounting"
+   }
+  ]
+ },
+ "CHM1001": {
+  "guides": [
+   {
+    "guide_title": "CHM1001 General Chemistry: Home",
+    "books": [
+     {
+      "title": "Chemistry",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "853904",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=853904",
+    "listed_title": "CHM1001 General Chemistry"
+   }
+  ]
+ },
+ "CHM2210": {
+  "guides": [
+   {
+    "guide_title": "CHM2210 Inorganic Chemistry: Home",
+    "books": [],
+    "guide_id": "947479",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=947479",
+    "listed_title": "CHM2210 Inorganic Chemistry"
+   }
+  ]
+ },
+ "CHM2310": {
+  "guides": [
+   {
+    "guide_title": "CHM2310 Organic Chemistry I: Home",
+    "books": [],
+    "guide_id": "919505",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=919505",
+    "listed_title": "CHM2310 Organic Chemistry I"
+   }
+  ]
+ },
+ "CSC3001": {
+  "guides": [
+   {
+    "guide_title": "CSC3001 Discrete Mathematics: Home",
+    "books": [],
+    "guide_id": "926852",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=926852",
+    "listed_title": "CSC3001 Discrete Mathematics"
+   }
+  ]
+ },
+ "CSC3050": {
+  "guides": [
+   {
+    "guide_title": "CSC3050 Computer Architecture: Home",
+    "books": [
+     {
+      "title": "Computer Organization and Design",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma991184428703121",
+      "isbn": "9780128201091",
+      "blurb": "It presents the most comprehensive and readable introduction to this core computer science topic. Improvements to this new release include new sections in each chapter on Domain Specific Architectures (DSA) and updates on all real-world examples that keep it fresh and relevant for a new generation of students."
+     },
+     {
+      "title": "Introduction to Computing Systems",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma991766795503121",
+      "isbn": "1260150534",
+      "blurb": "The book is in two parts: (a) the underlying structure of a computer, and (b) programming in two high-level languages and programming methodology. Taking a bottom-up approach from foundational concepts, such as how a computer operates, to more high-level programming languages enables students to understand each concept while working through the text. This bottom-up approach can lead students to more conceptual understanding and application with less memorizing."
+     }
+    ],
+    "guide_id": "975358",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=975358",
+    "listed_title": "CSC3050 Computer Architecture"
+   }
+  ]
+ },
+ "CSC3150": {
+  "guides": [
+   {
+    "guide_title": "CSC3150 Operating System: Home",
+    "books": [
+     {
+      "title": "Operating System Concepts",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma990000581560503121",
+      "isbn": "9781118093757",
+      "blurb": "Operating System Concepts , now in its ninth edition, continues to provide a solid theoretical foundation for understanding operating systems. The ninth edition has been thoroughly updated to include contemporary examples of how operating systems function. The text includes content to bridge the gap between concepts and actual implementations. End-of-chapter problems, exercises, review questions, and programming exercises help to further reinforce important concepts.  A new Virtual Machine provides interactive exercises to help engage students with the material."
+     }
+    ],
+    "guide_id": "975834",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=975834",
+    "listed_title": "CSC3150 Operating System"
+   }
+  ]
+ },
+ "CSC3160": {
+  "guides": [
+   {
+    "guide_title": "CSC3160 Fundamentals of Speech and Language Processing: Home",
+    "books": [
+     {
+      "title": "Speech and Language Processing",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "969921",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=969921",
+    "listed_title": "CSC3160 Fundamentals of Speech and Language Processing"
+   }
+  ]
+ },
+ "CSC3170": {
+  "guides": [
+   {
+    "guide_title": "CSC3170 Database System: Home",
+    "books": [
+     {
+      "title": "Database System Concepts",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/17fcqum/alma991087060603121",
+      "isbn": "9780078022159",
+      "blurb": "The authors present concepts as intuitive descriptions, a familiarity with basic data structures, computer organization, and a high-level programming language are the only prerequisites. Important theoretical results are covered, but formal proofs are omitted. In place of proofs, figures and examples are used to suggest why a result is true."
+     },
+     {
+      "title": "Fundamentals of Database Systems",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma991179430203121",
+      "isbn": "9780133970777",
+      "blurb": "This book introduces the fundamental concepts necessary for designing, using, and implementing database systems and database applications. Our presentation stresses the fundamentals of database modeling and design, the languages and models provided by the database management systems, and database system implementation techniques."
+     },
+     {
+      "title": "Database Management Systems",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma990000737420503121",
+      "isbn": "9780072465631",
+      "blurb": "Database Management Systems provides comprehensive and up-to-date coverage of the fundamentals of database systems. Coherent explanations and practical examples have made this one of the leading texts in the field. The third edition continues in this tradition, enhancing it with more practical material."
+     }
+    ],
+    "guide_id": "969923",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=969923",
+    "listed_title": "CSC3170 Database System"
+   }
+  ]
+ },
+ "CSC3185": {
+  "guides": [
+   {
+    "guide_title": "CSC3185 Introduction to Multimedia Systems : Home",
+    "books": [
+     {
+      "title": "Fundamentals of Multimedia",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/1r7j9do/alma99938707003121",
+      "isbn": "9783030621230",
+      "blurb": "It presents an overview of the key concepts in multimedia, including color science; reviews lossless and lossy compression methods for image, video and audio data; examines the demands placed by multimedia communications on wired and wireless networks; discusses the impact of social media and cloud computing on information sharing and on multimedia content search and retrieval; includes study exercises at the end of each chapter; provides supplementary resourcesfor both students and instructors at an associated website."
+     }
+    ],
+    "guide_id": "969924",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=969924",
+    "listed_title": "CSC3185 Introduction to Multimedia Systems"
+   }
+  ]
+ },
+ "CSC3200": {
+  "guides": [
+   {
+    "guide_title": "CSC3200 Data Structures and Advanced Programming: Home",
+    "books": [
+     {
+      "title": "Data Structures and Algorithm Analysis in C++",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/n0f3g6/alma991913147203121",
+      "isbn": "9780132847377",
+      "blurb": "Data Structures and Algorithm Analysis in C++ is an advanced algorithms book that bridges the gap between traditional CS2 and Algorithms Analysis courses.   As the speed and power of computers increases, so does the need for effective programming and algorithm analysis. By approaching these skills in tandem, Mark Allen Weiss teaches readers to develop well-constructed, maximally efficient programs using the C++ programming language.  This book explains topics from binary heaps to sorting to NP-completeness, and dedicates a full chapter to amortized analysis and advanced data structures and the"
+     },
+     {
+      "title": "Introduction to Algorithms, Third Edition",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/n0f3g6/alma990000418280503121",
+      "isbn": "9780262033848",
+      "blurb": "The book covers a broad range of algorithms in depth, yet makes their design and analysis accessible to all levels of readers. Each chapter is relatively self-contained and can be used as a unit of study. The algorithms are described in English and in a pseudocode designed to be readable by anyone who has done a little programming. The explanations have been kept elementary without sacrificing depth of coverage or mathematical rigor. The third edition has been revised and updated throughout. It includes two completely new chapters, on van Emde Boas trees and multithreaded algorithms, substanti"
+     }
+    ],
+    "guide_id": "980334",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=980334",
+    "listed_title": "CSC3200 Data Structures and Advanced Programming"
+   }
+  ]
+ },
+ "CSC4005": {
+  "guides": [
+   {
+    "guide_title": "CSC4005 Parallel Programming: Home",
+    "books": [
+     {
+      "title": "Parallel Programming",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/1r7j9do/alma99927424603121",
+      "isbn": "9780131405639",
+      "blurb": "This accessible text covers the techniques of parallel programming in a practical manner that enables readers to write and evaluate their parallel programs. Supported by the National Science Foundation and exhaustively class-tested, it is the first text of its kind that does not require access to a special multiprocessor system, concentrating instead on parallel programs that can be executed on networked computers using freely available parallel software tools. The book covers the timely topic of cluster programming, interesting to many programmers due to the recent availability of low-cost co"
+     },
+     {
+      "title": "Parallel and High Performance Computing",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma991357502403121",
+      "isbn": "1638350388",
+      "blurb": "Complex calculations, like training deep learning models or running large-scale simulations, can take an extremely long time. Efficient parallel programming can save hours—or even days—of computing time. Parallel and High Performance Computing shows you how to deliver faster run-times, greater scalability, and increased energy efficiency to your programs by mastering parallel techniques for multicore processor and GPU hardware."
+     }
+    ],
+    "guide_id": "969926",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=969926",
+    "listed_title": "CSC4005 Parallel Programming"
+   }
+  ]
+ },
+ "CSC4012": {
+  "guides": [
+   {
+    "guide_title": "CSC4012 Introduction to Quantum Computation and Quantum Information: Home",
+    "books": [
+     {
+      "title": "Quantum Computation and Quantum Information",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma991234303603121",
+      "isbn": "9781107002173",
+      "blurb": "One of the most cited books in physics of all time, Quantum Computation and Quantum Information remains the best textbook in this exciting field of science. This 10th anniversary edition includes an introduction from the authors setting the work in context. This comprehensive textbook describes such remarkable effects as fast quantum algorithms, quantum teleportation, quantum cryptography and quantum error-correction. Quantum mechanics and computer science are introduced before moving on to describe what a quantum computer is, how it can be used to solve problems faster than 'classical' comput"
+     }
+    ],
+    "guide_id": "986742",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=986742",
+    "listed_title": "CSC4012 Introduction to Quantum Computation and Quantum Information"
+   }
+  ]
+ },
+ "CSC4100": {
+  "guides": [
+   {
+    "guide_title": "CSC4100/CSC6052/DDA6307/MDS6002 Natural Language Processing: Home",
+    "books": [
+     {
+      "title": "Speech and Language Processing",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma991182530603121",
+      "isbn": "9780131873216",
+      "blurb": "An explosion of Web-based language techniques, merging of distinct fields, availability of phone-based dialogue systems, and much more make this an exciting time in speech and language processing. The first of its kind to thoroughly cover language technology – at all levels and with all modern technologies – this text takes an empirical approach to the subject, based on applying statistical and other machine-learning algorithms to large corporations. The authors cover areas that traditionally are taught in different courses, to describe a unified vision of speech and language processing. Empha"
+     },
+     {
+      "title": "Foundations of Statistical Natural Language Processing",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma991056930603121",
+      "isbn": "9780262133609",
+      "blurb": "Statistical approaches to processing natural language text have become dominant in recent years. This foundational text is the first comprehensive introduction to statistical natural language processing (NLP) to appear. The book contains all the theory and algorithms needed for building NLP tools."
+     }
+    ],
+    "guide_id": "970387",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=970387",
+    "listed_title": "CSC4100/CSC6052/DDA6307/MDS6002 Natural Language Processing"
+   }
+  ]
+ },
+ "CSC4120": {
+  "guides": [
+   {
+    "guide_title": "CSC4120 Design and Analysis of Algorithms: Home",
+    "books": [],
+    "guide_id": "980352",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=980352",
+    "listed_title": "CSC4120 Design and Analysis of Algorithms"
+   }
+  ]
+ },
+ "CSC4130": {
+  "guides": [
+   {
+    "guide_title": "CSC4130 Introduction to Human-Computer Interaction: Home",
+    "books": [
+     {
+      "title": "Designing with the Mind in Mind: Simple Guide to Understanding User Interface Design Guidelines",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/n0f3g6/alma99915956503121",
+      "isbn": null,
+      "blurb": "In this completely updated and revised edition of Designing with the Mind in Mind, Jeff Johnson bridges the gap between psychological principles and UI design practice for the modern designer. Recognizing that today’s practitioners enter the field from diverse disciplines—unlike early experts trained in cognitive psychology—this book provides just enough background in perceptual and cognitive psychology to make UI design guidelines make intuitive sense, rather than serving as a mere list of rules to follow. By illuminating the science behind each guideline, it empowers designers to move beyond"
+     },
+     {
+      "title": "Designing the User Interface",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma990000415590503121",
+      "isbn": "9780321537355",
+      "blurb": "The much-anticipated fifth edition of Designing the User Interface provides a comprehensive, authoritative introduction to the dynamic field of human-computer interaction (HCI). Students and professionals learn practical principles and guidelines needed to develop high quality interface designs--ones that users can understand, predict, and control. It covers theoretical foundations, and design processes such as expert reviews and usability testing. Numerous examples of direct manipulation, menu selection, and form fill-in give readers an understanding of excellence in design The new edition pr"
+     },
+     {
+      "title": "The Design of Everyday Things",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma990000413110503121",
+      "isbn": "9780465050659",
+      "blurb": "This book is a powerful primer on how — and why — some products satisfy customers while others only frustrate them. It proposes that the fault that people fell inept as trying to figure out how to deal with common objects in daily life lies not in ourselves but in design that ignores the needs and psychology of people. The problems range from ambiguous and hidden controls to arbitrary relationships between controls and functions, coupled with a lack of feedback or other assistance and unreasonable demands on memorization. The book is revised to keep the timeless principles of psychology up to "
+     }
+    ],
+    "guide_id": "969930",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=969930",
+    "listed_title": "CSC4130 Introduction to Human-Computer Interaction"
+   }
+  ]
+ },
+ "CSC4140": {
+  "guides": [
+   {
+    "guide_title": "CSC4140 Computer Graphics: Home",
+    "books": [
+     {
+      "title": "Fundamentals of Computer Graphics",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/1r7j9do/alma991234304003121",
+      "isbn": "9781315360201",
+      "blurb": "Focusing on geometric intuition, the book gives the necessary information for understanding how images get onto the screen by using the complementary approaches of ray tracing and rasterization. It covers topics common to an introductory course, such as sampling theory, texture mapping, spatial data structure, and splines. It also includes a number of contributed chapters from authors known for their expertise and clear way of explaining concepts."
+     }
+    ],
+    "guide_id": "969963",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=969963",
+    "listed_title": "CSC4140 Computer Graphics"
+   }
+  ]
+ },
+ "CSC4160": {
+  "guides": [
+   {
+    "guide_title": "CSC4160/CSC6109/DDA6304 Cloud Computing: Home",
+    "books": [
+     {
+      "title": "Cloud Computing for Machine Learning and Cognitive Applications",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/1r7j9do/alma99953823803121",
+      "isbn": "9780262036412",
+      "blurb": "The book is designed to train college students to master modern cloud computing systems in operating principles, architecture design, machine learning algorithms, programming models and software tools for big data mining, analytics, and cognitive applications."
+     }
+    ],
+    "guide_id": "969933",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=969933",
+    "listed_title": "CSC4160/CSC6109/DDA6304 Cloud Computing"
+   }
+  ]
+ },
+ "CSC4220": {
+  "guides": [
+   {
+    "guide_title": "CSC4220 Matrix Computation: Home",
+    "books": [],
+    "guide_id": "986781",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=986781",
+    "listed_title": "CSC4220 Matrix Computation"
+   }
+  ]
+ },
+ "DDA3005": {
+  "guides": [
+   {
+    "guide_title": "DDA3005 Numerical Methods: Home",
+    "books": [],
+    "guide_id": "981538",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=981538",
+    "listed_title": "DDA3005 Numerical Methods"
+   }
+  ]
+ },
+ "DDA4210": {
+  "guides": [
+   {
+    "guide_title": "AIR6002/DDA4210 Advanced Machine Learning: Home",
+    "books": [
+     {
+      "title": "Understanding Machine Learning",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma991120130003121",
+      "isbn": "1107057132",
+      "blurb": "The aim of this textbook is to introduce machine learning, and the algorithmic paradigms it offers, in a principled way. The book provides an extensive theoretical account of the fundamental ideas underlying machine learning and the mathematical derivations that transform these principles into practical algorithms. Following a presentation of the basics of the field, the book covers a wide array of central topics that have not been addressed by previous textbooks."
+     },
+     {
+      "title": "Elements of Causal Inference",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma991120130003121",
+      "isbn": "9780262037310",
+      "blurb": "A concise and self-contained introduction to causal inference, increasingly important in data science and machine learning. The mathematization of causality is a relatively recent development, and has become increasingly important in data science and machine learning. This book offers a self-contained and concise introduction to causal models and how to learn them from data."
+     }
+    ],
+    "guide_id": "970471",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=970471",
+    "listed_title": "AIR6002/DDA4210 Advanced Machine Learning"
+   }
+  ]
+ },
+ "DDA4220": {
+  "guides": [
+   {
+    "guide_title": "DDA4220 Deep Learning and Applications: Home",
+    "books": [
+     {
+      "title": "Dive into Deep Learning",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma991538257403121",
+      "isbn": "9781009389433",
+      "blurb": "Deep learning has revolutionized pattern recognition, introducing tools that power a wide range of technologies in such diverse ﬁelds as computer vision, natural language processing, and automatic speech recognition. Applying deep learning requires you to simultaneously understand how to cast a problem, the basic mathematics of modeling, the algorithms for ﬁtting your models to data, and the engineering techniques to implement it all. This book is a comprehensive resource that makes deep learning approachable, while still providing sufficient technical depth to enable engineers, scientists, an"
+     },
+     {
+      "title": "Deep Learning",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma991193930303121",
+      "isbn": "9780262035613",
+      "blurb": "The text offers mathematical and conceptual background, covering relevant concepts in linear algebra, probability theory and information theory, numerical computation, and machine learning. It describes deep learning techniques used by practitioners in industry, including deep feedforward networks, regularization, optimization algorithms, convolutional networks, sequence modeling, and practical methodology; and it surveys such applications as natural language processing, speech recognition, computer vision, online recommendation systems, bioinformatics, and videogames. Finally, the book offers"
+     }
+    ],
+    "guide_id": "980367",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=980367",
+    "listed_title": "DDA4220 Deep Learning and Applications"
+   }
+  ]
+ },
+ "DDA4230": {
+  "guides": [
+   {
+    "guide_title": "DDA4230 Reinforcement Learning: Home",
+    "books": [
+     {
+      "title": "Reinforcement Learning, Second Edition",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/1r7j9do/alma99980962403121",
+      "isbn": "9780262039246",
+      "blurb": "In Reinforcement Learning, Richard Sutton and Andrew Barto provide a clear and simple account of the field's key ideas and algorithms. This second edition has been significantly expanded and updated, presenting new topics and updating coverage of other topics."
+     },
+     {
+      "title": "Bandit Algorithms",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma991179426603121",
+      "isbn": "9781108486828",
+      "blurb": "Decision-making in the face of uncertainty is a significant challenge in machine learning, and the multi-armed bandit model is a commonly used framework to address it. This comprehensive and rigorous introduction to the multi-armed bandit problem examines all the major settings, including stochastic, adversarial, and Bayesian frameworks."
+     },
+     {
+      "title": "Dynamic Programming and Optimal Control",
+      "library_url": "https://cuhksz.primo.exlibrisgroup.com.cn/permalink/86CUHKSZ_INST/fs1unk/alma991179525403121",
+      "isbn": "9781886529083",
+      "blurb": "The first of the two volumes of the leading and most up-to-date textbook on the far-ranging algorithmic methododogy of Dynamic Programming, which can be used for optimal control, Markovian decision problems, planning and sequential decision making under uncertainty, and discrete/combinatorial optimization."
+     }
+    ],
+    "guide_id": "969971",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=969971",
+    "listed_title": "DDA4230 Reinforcement Learning"
+   }
+  ]
+ },
+ "DDA4250": {
+  "guides": [
+   {
+    "guide_title": "DDA4250 Mathematical Introduction to Deep Learning: Home",
+    "books": [],
+    "guide_id": "981542",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=981542",
+    "listed_title": "DDA4250 Mathematical Introduction to Deep Learning"
+   }
+  ]
+ },
+ "ECE3060": {
+  "guides": [
+   {
+    "guide_title": "ECE3060 Introduction to Robotics: Home",
+    "books": [
+     {
+      "title": "Modern Robotics",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Springer Handbook of Robotics",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "979980",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=979980",
+    "listed_title": "ECE3060 Introduction to Robotics"
+   }
+  ]
+ },
+ "ECE3080": {
+  "guides": [
+   {
+    "guide_title": "ECE3080 Microprocessor and Computer Systems: Home",
+    "books": [
+     {
+      "title": "Designer's Guide to the Cortex-M Processor Family",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "942484",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=942484",
+    "listed_title": "ECE3080 Microprocessor and Computer Systems"
+   }
+  ]
+ },
+ "ECE4513": {
+  "guides": [
+   {
+    "guide_title": "ECE4513 Image Processing and Computer Vision: Home",
+    "books": [
+     {
+      "title": "Computer Vision",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Photography",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Vision Science",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "978183",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=978183",
+    "listed_title": "ECE4513 Image Processing and Computer Vision"
+   }
+  ]
+ },
+ "ECO3080": {
+  "guides": [
+   {
+    "guide_title": "ECO3080 Machine Learning for Business: Home",
+    "books": [],
+    "guide_id": "981004",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=981004",
+    "listed_title": "ECO3080 Machine Learning for Business"
+   }
+  ]
+ },
+ "FIN2010": {
+  "guides": [
+   {
+    "guide_title": "FIN2010 Financial Management: Home",
+    "books": [],
+    "guide_id": "981088",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=981088",
+    "listed_title": "FIN2010 Financial Management"
+   }
+  ]
+ },
+ "MAT1001": {
+  "guides": [
+   {
+    "guide_title": "MAT1001 Calculus I: Home",
+    "books": [
+     {
+      "title": "Calculus",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "972317",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=972317",
+    "listed_title": "MAT1001 Calculus I"
+   }
+  ]
+ },
+ "MAT1002": {
+  "guides": [
+   {
+    "guide_title": "MAT1002 Calculus II: Home",
+    "books": [],
+    "guide_id": "974846",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=974846",
+    "listed_title": "MAT1002 Calculus II"
+   }
+  ]
+ },
+ "MAT1011": {
+  "guides": [
+   {
+    "guide_title": "MAT1011 Honours Calculus I: Home",
+    "books": [
+     {
+      "title": "A First Course in Real Analysis",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Principles of Mathematical Analysis",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "972318",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=972318",
+    "listed_title": "MAT1011 Honours Calculus I"
+   }
+  ]
+ },
+ "MAT1012": {
+  "guides": [
+   {
+    "guide_title": "MAT1012 Honours Calculus II: Home",
+    "books": [
+     {
+      "title": "A First Course in Real Analysis",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Principles of Mathematical Analysis",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "974848",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=974848",
+    "listed_title": "MAT1012 Honours Calculus II"
+   }
+  ]
+ },
+ "MAT2040": {
+  "guides": [
+   {
+    "guide_title": "MAT2040 Linear Algebra: Home",
+    "books": [
+     {
+      "title": "Introduction to Linear Algebra",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Linear Algebra with Applications",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Linear Algebra and Its Applications",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Linear Algebra with Applications",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Linear algebra and its applications",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Introduction to Linear Algebra",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "856918",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=856918",
+    "listed_title": "MAT2040 Linear Algebra"
+   }
+  ]
+ },
+ "MAT2042": {
+  "guides": [
+   {
+    "guide_title": "MAT2042 Honours Linear Algebra: Home",
+    "books": [
+     {
+      "title": "Linear algebra and its applications",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Introduction to Linear Algebra",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Linear Algebra and Its Applications",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Linear Algebra with Applications",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Linear Algebra and Its Applications",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Introduction to Linear Algebra",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Linear Algebra",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "974864",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=974864",
+    "listed_title": "MAT2042 Honours Linear Algebra"
+   }
+  ]
+ },
+ "MAT3007": {
+  "guides": [
+   {
+    "guide_title": "MAT3007 Optimization I & MAT3220 Optimization II: Home",
+    "books": [],
+    "guide_id": "914468",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=914468",
+    "listed_title": "MAT3007 Optimization I & MAT3220 Optimization II"
+   }
+  ]
+ },
+ "MGT2020": {
+  "guides": [
+   {
+    "guide_title": "MGT2020 Principles of Management: Home",
+    "books": [],
+    "guide_id": "981447",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=981447",
+    "listed_title": "MGT2020 Principles of Management"
+   }
+  ]
+ },
+ "MGT4230": {
+  "guides": [
+   {
+    "guide_title": "MGT4230 Innovation and Entrepreneurship: Home",
+    "books": [],
+    "guide_id": "981516",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=981516",
+    "listed_title": "MGT4230 Innovation and Entrepreneurship"
+   }
+  ]
+ },
+ "MKT3310": {
+  "guides": [
+   {
+    "guide_title": "MKT3310 Marketing Analytics: Home",
+    "books": [],
+    "guide_id": "981116",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=981116",
+    "listed_title": "MKT3310 Marketing Analytics"
+   }
+  ]
+ },
+ "MKT4180": {
+  "guides": [
+   {
+    "guide_title": "MKT4180 Artificial Intelligence Applications in Marketing: Home",
+    "books": [],
+    "guide_id": "981656",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=981656",
+    "listed_title": "MKT4180 Artificial Intelligence Applications in Marketing"
+   }
+  ]
+ },
+ "MSE2001": {
+  "guides": [
+   {
+    "guide_title": "MSE2001 Chemistry Foundation for Materials: Home",
+    "books": [],
+    "guide_id": "979989",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=979989",
+    "listed_title": "MSE2001 Chemistry Foundation for Materials"
+   }
+  ]
+ },
+ "MSE2002": {
+  "guides": [
+   {
+    "guide_title": "MSE2002 Physics Foundation for Materials: Home",
+    "books": [
+     {
+      "title": "Atkins' Physical Chemistry",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Inorganic Chemistry",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "979990",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=979990",
+    "listed_title": "MSE2002 Physics Foundation for Materials"
+   }
+  ]
+ },
+ "PHY1001": {
+  "guides": [
+   {
+    "guide_title": "PHY1001 Mechanics: Home",
+    "books": [
+     {
+      "title": "力学与理论力学（上册）",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Principles of Physics",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "974882",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=974882",
+    "listed_title": "PHY1001 Mechanics"
+   }
+  ]
+ },
+ "PHY1010": {
+  "guides": [
+   {
+    "guide_title": "PHY1010 Principles of Physics II (thermodynamics and EM): Home",
+    "books": [
+     {
+      "title": "Principles of physics",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Introduction to Electrodynamics",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "972407",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=972407",
+    "listed_title": "PHY1010 Principles of Physics II (thermodynamics and EM)"
+   }
+  ]
+ },
+ "PHY2020": {
+  "guides": [
+   {
+    "guide_title": "PHY2020 Principles of Physics III (Optics and Modern Physics): Home",
+    "books": [],
+    "guide_id": "972434",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=972434",
+    "listed_title": "PHY2020 Principles of Physics III (Optics and Modern Physics)"
+   }
+  ]
+ },
+ "PHY3002": {
+  "guides": [
+   {
+    "guide_title": "PHY3002 Electrodynamics: Home",
+    "books": [],
+    "guide_id": "944390",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=944390",
+    "listed_title": "PHY3002 Electrodynamics"
+   }
+  ]
+ },
+ "PHY3110": {
+  "guides": [
+   {
+    "guide_title": "PHY3110 Classical Mechanics I: Home",
+    "books": [
+     {
+      "title": "Classical Mechanics",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Classical Mechanics",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "972445",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=972445",
+    "listed_title": "PHY3110 Classical Mechanics I"
+   }
+  ]
+ },
+ "PHY3260": {
+  "guides": [
+   {
+    "guide_title": "PHY3260 Statistical Physics Foundation for AI: Home",
+    "books": [
+     {
+      "title": "Deep Learning",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "980006",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=980006",
+    "listed_title": "PHY3260 Statistical Physics Foundation for AI"
+   }
+  ]
+ },
+ "PHY3410": {
+  "guides": [
+   {
+    "guide_title": "PHY3410 Quantum Mechanics and its Applications I: Home",
+    "books": [
+     {
+      "title": "Principles of Quantum Mechanics",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "972449",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=972449",
+    "listed_title": "PHY3410 Quantum Mechanics and its Applications I"
+   }
+  ]
+ },
+ "STA2001H": {
+  "guides": [
+   {
+    "guide_title": "STA2001H Honours Probability and Statistics I: Home",
+    "books": [
+     {
+      "title": "Introduction to Probability",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "Probability and Statistics",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     },
+     {
+      "title": "A First Course in Probability",
+      "library_url": null,
+      "isbn": null,
+      "blurb": ""
+     }
+    ],
+    "guide_id": "975843",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=975843",
+    "listed_title": "STA2001H Honours Probability and Statistics I"
+   }
+  ]
+ },
+ "STA4001": {
+  "guides": [
+   {
+    "guide_title": "STA4001 Stochastic Processes: Home",
+    "books": [],
+    "guide_id": "926862",
+    "url": "https://cuhk-shenzhen.libguides.com/c.php?g=926862",
+    "listed_title": "STA4001 Stochastic Processes"
+   }
+  ]
+ }
+}

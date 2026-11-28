@@ -1,0 +1,35 @@
+# University-internal content: never commit (Blackboard dumps, course materials)
+raw/
+materials/
+data/bb/
+data/sis/
+
+# Built outputs
+courses.db
+app/data.json
+vault/
+
+# Personal plans exported from the app
+plans/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+dist/
+build/
+*.egg-info/
+
+# HTTP cache and extracted text
+data/cache/
+data/text/
+
+# Secrets (DeepSeek key, mail provider, session secret)
+.env
+
+# Deploy bundle (contains SIS data; goes to a private repo only)
+deploy/
+
+# Private notes (owner only)
+docs/private/

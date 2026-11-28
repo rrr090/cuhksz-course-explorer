@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "id": "chem",
+  "programme": "Chemistry",
+  "school": "SSE",
+  "kind": "single",
+  "cohort": "2026-27 and thereafter",
+  "updated": "2026-07-20",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-08/study_scheme_-_chemistry_2026-27_and_thereafter_3rd2026_20260720_0.pdf",
+  "variant_label": null,
+  "variants": [
+    {
+      "id": "default",
+      "label": "Chemistry",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package", "label": "School Package", "units": 22, "rule": "all",
+          "courses": [["CHM1001", "CHM1011"],
+                      [["CSC1005", "CSC1006"], ["CSC1001", "CSC1002"], ["CSC1003", "CSC1004"]],
+                      ["MAT1001"], ["MAT1002"], ["MAT2040", "MAT2042"], ["PHY1001"], ["STA2001", "STA2001H"]]
+        },
+        {
+          "id": "required", "label": "Required Courses", "units": 33, "rule": "all",
+          "courses": [["CHM2002"], ["CHM2110"], ["CHM2118E"], ["CHM2210"], ["CHM2228E"], ["CHM2310"], ["CHM2320"], ["CHM2338"],
+                      ["CHM3418E"], ["CHM3520"], ["CHM3530"]]
+        },
+        {
+          "id": "electives-a", "label": "Elective Courses (a)", "units": 2, "rule": "units",
+          "note": "2 units from CHM4510, 4530",
+          "courses": [["CHM4510"], ["CHM4530"]]
+        },
+        {
+          "id": "electives-b", "label": "Elective Courses (b)", "units": 6, "rule": "units",
+          "note": "6 units from list (b)",
+          "courses": [["BIO2004"], ["CHM3110"], ["CHM3130"], ["CHM3210"], ["CHM3310"], ["CHM3320"], ["CHM3420"], ["CHM3540"],
+                      ["MSE2012"], ["MSE2021"], ["MSE3002"], ["MSE3007"], ["MSE3011", "MSE6002"], ["MSE3013"]]
+        },
+        {
+          "id": "electives-c", "label": "Elective Courses (c)", "units": 9, "rule": "units",
+          "note": "9 units from list (c)",
+          "courses": [["BIO1001"], ["CHM4210"], ["CHM4328"], ["CHM4330"], ["CHM4340"], ["CHM4342"], ["CHM4351"], ["CHM4410"],
+                      ["CHM4422"], ["CHM4630"], ["CHM4710"], ["MSE3001"], ["MSE4005"], ["PHM2006"], ["PHY3410"], ["PHY4001"],
+                      ["PHY4221"]]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "default": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CHM1001", "CHM1011"], ["CSC1005", "CSC1001", "CSC1003"], ["MAT1001"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["CSC1006", "CSC1002", "CSC1004"], ["MAT1002"], ["MAT2040", "MAT2042"], ["PHY1001"]]}]},
+      {"term": "Y2 T1", "items": [{"block": "school-package", "courses": [["STA2001", "STA2001H"]]},
+                                  {"block": "required", "courses": [["CHM2210"], ["CHM2228E"], ["CHM2310"], ["CHM2338"]]}]},
+      {"term": "Y2 T2", "items": [{"block": "required", "courses": [["CHM2110"], ["CHM2118E"]]}]},
+      {"term": "Y3 T1", "items": [{"block": "required", "courses": [["CHM2320"], ["CHM3418E"]]},
+                                  {"block": "electives-b", "count": 1, "units": 3,
+                                   "note": "One of BIO1001, CHM3130, CHM3310, MSE2012, MSE3011/6002, MSE3013"}]},
+      {"term": "Y3 T2", "items": [{"block": "required", "courses": [["CHM2002"], ["CHM3520"], ["CHM3530"]]},
+                                  {"block": "electives-b", "count": 1, "units": 3,
+                                   "note": "One of BIO2004, CHM3110, 3210, 3320, 3420, 3540, 4328, 4351, MSE2021, 3002, PHM2006, PHY3410, 4001, 4221"}]},
+      {"term": "Y4 T1", "items": [{"block": "electives-c", "count": 2, "units": 6,
+                                   "note": "Two of CHM4330, 4410, 4422, 4630, MSE3007, 4005"}]},
+      {"term": "Y4 T2", "items": [{"block": "electives-c", "count": 1, "units": 3,
+                                   "note": "One of CHM4210, 4340, 4342, 4710, MSE3001"},
+                                  {"block": "electives-a", "courses": [["CHM4510", "CHM4530"]]}]}
+    ]
+  },
+  "units": {"CHM2118E": 3, "CHM2228E": 3, "CHM3418E": 3},
+  "notes": [
+    "CHM1011 may replace CHM1001, MAT2042 may replace MAT2040, and STA2001H may replace STA2001.",
+    "CSC1005 + CSC1006 may be replaced by CSC1001 + CSC1002 or CSC1003 + CSC1004.",
+    "CHM1001/CHM1011 and all Major Required and Major Elective courses at 2000 level and above count toward the major GPA."
+  ],
+  "review": [
+    "CHM2118E, CHM2228E and CHM3418E are printed with an E suffix and are not in SIS (SIS has 2-unit CHM2118, CHM2228, CHM3418); 3 units each taken from the 33-unit Required total and the Recommended Course Pattern unit counts.",
+    "CHM4410 (list c) is not in SIS and the scheme does not state its units.",
+    "MSE6002 (printed as 'MSE3011/6002' in list b) is not in SIS; kept as an alternative to MSE3011.",
+    "The Recommended Course Pattern's elective rows mix lists (b) and (c) (e.g. BIO1001 in Y3 T1, MSE3007 in Y4 T1); they are attached to the block most of their options belong to, with the options given in the note."
+  ]
+}

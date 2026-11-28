@@ -1,0 +1,125 @@
+{
+  "format": 1,
+  "id": "bim",
+  "programme": "Bioinformatics",
+  "school": "MED",
+  "kind": "single",
+  "cohort": "2021-22 and thereafter",
+  "updated": "2024-08-31",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2024-09/Study%20Scheme%20-%20BIM_2021-22%20and%20thereafter_Circular%20%28AB2024_C036%29_0.pdf",
+  "variant_label": null,
+  "variants": [
+    {
+      "id": "default",
+      "label": "Bioinformatics",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 25,
+          "rule": "all",
+          "courses": [
+            ["BIO1001"], ["CHM1001"], ["CSC1001"], ["CSC1002"], ["MAT1001"], ["MAT1002"], ["MAT2040"], ["PHY1001"],
+            ["STA2001", "STA2001H"]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 30,
+          "rule": "all",
+          "courses": [
+            ["BIM2005"], ["BIM3001"], ["BIM3007"], ["BIM3008"], ["BIM3009"], ["BIO2002"], ["BIO2004"], ["BIO2101"],
+            ["BIO3001"], ["CHM2004"]
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 17,
+          "rule": "units",
+          "note": "6 to 7 courses (17 units) from the list",
+          "courses": [
+            ["BIM2006"], ["BIM3006"], ["BIM3010"], ["BIM3011"], ["BIM3014"], ["BIM3016"], ["BIM3019"], ["BIM3020"],
+            ["BIM4001"], ["BIM4003"], ["BIO2104"], ["BIO3101"], ["BIO3204"], ["BIO3207"], ["BIO3213"], ["BIO3214"],
+            ["BIO3901"], ["BIO3902"], ["BIO3903"], ["BIO3904"], ["BIO4201", "BSC6026"], ["BIO4202", "BSC6027"],
+            ["BIO4203", "BSC6015"], ["BIO4204", "BSC6007"], ["BIO4205"], ["CHM2317"], ["CSC3002"], ["CSC4008"],
+            ["DDA4210"], ["DDA4220"], ["MAT3300"], ["PHM3017"], ["STA2002"], ["STA3006"], ["STA4012"], ["BSC6003"]
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "default": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CSC1001"], ["CHM1001"], ["MAT1001"]]}]},
+      {
+        "term": "Y1 T2",
+        "items": [
+          {"block": "school-package", "courses": [["BIO1001"], ["CSC1002"], ["MAT1002"], ["PHY1001"]]}
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {"block": "school-package", "courses": [["MAT2040"]]},
+          {"block": "required", "courses": [["BIM2005"], ["BIO2002"], ["BIO2101"]]}
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {"block": "school-package", "courses": [["STA2001", "STA2001H"]]},
+          {"block": "required", "courses": [["BIM3001"], ["BIO2004"], ["CHM2004"]]},
+          {"block": "electives", "count": 1, "units": 3, "note": "One course from Major Electives (2-3 units)"}
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {"block": "required", "courses": [["BIM3007"], ["BIM3008"], ["BIO3001"]]},
+          {"block": "electives", "count": 1, "units": 3, "note": "One course from Major Electives"}
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {"block": "required", "courses": [["BIM3009"]]},
+          {"block": "electives", "count": 1, "units": 3, "note": "One course from Major Electives"}
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {"block": "electives", "count": 1, "units": 3, "note": "One course from Major Electives"}
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {"block": "electives", "count": 2, "units": 6, "note": "Two courses from Major Electives (5-6 units)"}
+        ]
+      }
+    ]
+  },
+  "units": {
+    "BSC6003": 3,
+    "BSC6026": 2,
+    "BSC6027": 3,
+    "BSC6015": 3,
+    "BSC6007": 3
+  },
+  "notes": [
+    "All major required and major elective courses at 2000 level and above count toward the major GPA.",
+    "BSC6003 is a postgraduate course; students follow the policy on undergraduates taking postgraduate courses.",
+    "BIO4201, 4202, 4203, 4204 are equivalent with BSC6026, 6027, 6015, 6007 (listed as alternatives).",
+    "STA2001H was coded STA2003 (Probability) before 2024-25 term 1."
+  ],
+  "review": [
+    "Electives: the '6 to 7 courses' wording is kept only in the note; the block checks 17 units.",
+    "BSC6003, BSC6026, BSC6027, BSC6015, BSC6007 are postgraduate codes not in SIS; units taken from the scheme course list (BSC6003 3) or from their stated BIO equivalents.",
+    "Old code STA2003 (pre-2024-25 name of STA2001H) not added as an option because SIS does not list it."
+  ]
+}

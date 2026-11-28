@@ -1,0 +1,34 @@
+{
+  "code": "MGT4230",
+  "summary": "Innovation and entrepreneurship: idea generation, market validation, business models, funding and pitching, with a startup project.",
+  "topics": [
+    "entrepreneurship",
+    "management",
+    "business"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 1,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "Y Combinator Startup School",
+        "url": "https://www.startupschool.org/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

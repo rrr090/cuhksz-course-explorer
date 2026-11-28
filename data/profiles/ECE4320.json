@@ -1,0 +1,49 @@
+{
+  "code": "ECE4320",
+  "summary": "Hardware acceleration for efficient AI: model compression, quantisation, accelerators (GPU/FPGA/ASIC) and hardware-software co-design. Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "hardware",
+    "deep-learning",
+    "architecture"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "CSC3050",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE3007"
+    ]
+  ],
+  "intensity": {
+    "math": 3,
+    "coding": 4,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "MIT Han Lab: TinyML and Efficient Deep Learning",
+        "url": "https://hanlab.mit.edu/courses/2024-fall-65940"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

@@ -1,0 +1,141 @@
+{
+  "format": 1,
+  "id": "um",
+  "programme": "Urban Management",
+  "school": "HSS",
+  "kind": "single",
+  "cohort": "2025-26 and thereafter",
+  "updated": "2025-07-14",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2025-08/Study%20Scheme%20-%20UM_2025-26%20and%20thereafter_3rd%282025%29_20250714_0.pdf",
+  "variant_label": null,
+  "variants": [
+    {
+      "id": "default",
+      "label": "Urban Management",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 6,
+          "rule": "all",
+          "courses": [["HSS1004"], ["HSS1011"]]
+        },
+        {
+          "id": "school-package-choose",
+          "label": "School Package: three of",
+          "units": 9,
+          "rule": "choose",
+          "count": 3,
+          "note": "Three courses from HSS1005, 1006, 1008, 1010",
+          "courses": [["HSS1005"], ["HSS1006"], ["HSS1008", "ECO1020"], ["HSS1010"]]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 36,
+          "rule": "all",
+          "courses": [
+            ["URM2010"], ["URM2020"], ["URM2030"], ["URM2040"], ["URM3010"], ["URM3020"], ["URM3040"], ["URM3210"],
+            ["URM4020"], ["URM4030"], ["URM4040"], ["URM4050"]
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 21,
+          "rule": "choose",
+          "count": 7,
+          "note": "Seven courses from the list",
+          "courses": [
+            ["ECO4001"], ["GLB3060"], ["URM2110"], ["URM3030"], ["URM3050"], ["URM3110"], ["URM3120"], ["URM3130"],
+            ["URM3140"], ["URM4010"], ["URM4110"], ["URM4120"], ["URM4140"], ["URM4150"], ["URM4160"]
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "default": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {"block": "school-package", "courses": [["HSS1011"]]},
+          {
+            "block": "school-package-choose",
+            "count": 1,
+            "units": 3,
+            "note": "One or two courses from HSS1006, HSS1010 (3 or 6 units)"
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package-choose",
+            "count": 1,
+            "units": 3,
+            "note": "One or two courses from HSS1005, HSS1008 (3 or 6 units)"
+          },
+          {"block": "required", "courses": [["URM2030"]]}
+        ]
+      },
+      {"term": "Y2 T1", "items": [{"block": "required", "courses": [["URM2010"], ["URM2020"], ["URM2040"]]}]},
+      {
+        "term": "Y2 T2",
+        "items": [
+          {"block": "required", "courses": [["URM3010"], ["URM3020"]]},
+          {"block": "electives", "count": 1, "units": 3, "note": "One course"}
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {"block": "school-package", "courses": [["HSS1004"]]},
+          {"block": "required", "courses": [["URM3210"]]},
+          {"block": "electives", "count": 2, "units": 6, "note": "Two courses"}
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {"block": "required", "courses": [["URM3040"], ["URM4020"]]},
+          {"block": "electives", "count": 2, "units": 6, "note": "Two courses"}
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {"block": "required", "courses": [["URM4030"], ["URM4040"]]},
+          {"block": "electives", "count": 1, "units": 3, "note": "One course"}
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {"block": "required", "courses": [["URM4050"]]},
+          {"block": "electives", "count": 1, "units": 3, "note": "One course"}
+        ]
+      }
+    ]
+  },
+  "units": {
+    "URM3210": 3,
+    "URM4040": 3,
+    "URM3130": 3,
+    "URM4110": 3,
+    "URM4120": 3,
+    "URM4150": 3,
+    "URM4160": 3
+  },
+  "notes": [
+    "Students who have completed ECO1020 are exempt from HSS1008 (ECO1020 is listed as an alternative to HSS1008).",
+    "All Major Required and Major Elective courses count toward the major GPA."
+  ],
+  "review": [
+    "School Package exemption 'completed ECO1020 -> exempt from HSS1008' is modelled as ECO1020 satisfying the HSS1008 option of the choose-three; the PDF does not say whether exempted students still need three courses.",
+    "URM3210, 4040, 3130, 4110, 4120, 4150, 4160 are not in SIS (likely not yet offered); 3 units each from the scheme course list."
+  ]
+}

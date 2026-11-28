@@ -1,0 +1,49 @@
+{
+  "code": "PHY3002",
+  "summary": "Electrodynamics for non-physics majors: generation, propagation and manipulation of electromagnetic radiation, the basis for wireless and electronics.",
+  "topics": [
+    "physics"
+  ],
+  "prereqs": [
+    {
+      "code": "PHY1010",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "MAT1002",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "PHY1010"
+    ]
+  ],
+  "intensity": {
+    "math": 5,
+    "coding": 0,
+    "theory": 4
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Vector calculus (div, curl, Gauss/Stokes)"
+    ],
+    "resources": [
+      {
+        "title": "David Tong: Electromagnetism lecture notes",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/em.html"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

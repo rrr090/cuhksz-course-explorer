@@ -1,0 +1,55 @@
+{
+  "code": "AIE3901",
+  "summary": "AI practicum I: a supervised team project applying ML to a real problem, with milestones, code and reports.",
+  "topics": [
+    "research-project",
+    "machine-learning",
+    "software-engineering"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "CSC3200",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE3007"
+    ]
+  ],
+  "intensity": {
+    "math": 2,
+    "coding": 4,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Be comfortable with git and a Python ML stack"
+    ],
+    "resources": [
+      {
+        "title": "Learn Git Branching (interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "title": "Full Stack Deep Learning",
+        "url": "https://fullstackdeeplearning.com/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

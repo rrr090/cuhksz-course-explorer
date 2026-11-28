@@ -1,0 +1,63 @@
+{
+  "code": "ECE3060",
+  "summary": "Introduction to robotics: robot types, coordinate frames and homogeneous transforms, forward/inverse kinematics, Jacobians, dynamics and control basics. Required for Embodied.",
+  "topics": [
+    "robotics",
+    "linear-algebra",
+    "control"
+  ],
+  "prereqs": [
+    {
+      "code": "MAT2040",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2041",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2042",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "PHY1001",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "MAT2040",
+      "MAT2041",
+      "MAT2042"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 3,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Rotation matrices and vectors"
+    ],
+    "resources": [
+      {
+        "title": "Lynch & Park: Modern Robotics (free book + videos)",
+        "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

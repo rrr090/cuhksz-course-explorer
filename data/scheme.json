@@ -1,0 +1,259 @@
+{
+  "programme": "Artificial Intelligence",
+  "school": "SAI",
+  "applies_to": "Students admitted in 2025-26 and thereafter",
+  "sources": [
+    "AI Study Scheme.pdf (last update 20 July 2026)",
+    "Academic Curriculum of the Undergraduate Programmes.pdf (last update 12 August 2025)"
+  ],
+  "total_units": 120,
+  "major_units": 72,
+  "free_elective_units": 12,
+  "hash_cap_units": 6,
+  "hash_courses": ["AIE2081", "AIE2082", "AIE2083", "AIE3905"],
+  "slot_patterns": {"PED11XX": "^PED11\\d{2}$", "PED12XX": "^PED12\\d{2}$"},
+  "slot_patterns_note": "Real PE course codes (e.g. PED1123 Yoga) fill the PED11XX / PED12XX slots.",
+  "terms": ["Y1 T1", "Y1 T2", "Y2 T1", "Y2 T2", "Y3 T1", "Y3 T2", "Y4 T1", "Y4 T2"],
+  "max_units_per_term_warning": 18,
+  "max_units_note": "Assumed soft limit for a warning only; check the registry's real load rules.",
+
+  "courses": {
+    "AIE1001": {"title": "Introduction to AI Programming", "title_zh": "人工智能編程導論", "units": 3},
+    "AIE1901": {"title": "AI Exploration I", "title_zh": "人工智能探索（一）", "units": 2},
+    "AIE1902": {"title": "AI Exploration II", "title_zh": "人工智能探索（二）", "units": 2},
+    "MAT1001": {"title": "Calculus I", "title_zh": "微積分（一）", "units": 3},
+    "MAT1011": {"title": "Honours Calculus I", "title_zh": "微積分榮譽課程（一）", "units": 3},
+    "MAT1002": {"title": "Calculus II", "title_zh": "微積分（二）", "units": 3},
+    "MAT1012": {"title": "Honours Calculus II", "title_zh": "微積分榮譽課程（二）", "units": 3},
+    "MAT2040": {"title": "Linear Algebra", "title_zh": "線性代數", "units": 3},
+    "MAT2041": {"title": "Linear Algebra and Applications", "title_zh": "線性代數與應用", "units": 3},
+    "MAT2042": {"title": "Honours Linear Algebra", "title_zh": "線性代數榮譽課程", "units": 3},
+    "AIE2040": {"title": "Statistical Foundations for AI", "title_zh": "人工智能統計基礎", "units": 3},
+    "STA2001H": {"title": "Honours Probability and Statistics I", "title_zh": "概率及統計榮譽課程（一）", "units": 3},
+    "CHM1001": {"title": "General Chemistry", "title_zh": "普通化學", "units": 3},
+    "MGT2020": {"title": "Principles of Management", "title_zh": "管理原理", "units": 3},
+    "PHY1001": {"title": "Mechanics", "title_zh": "力學", "units": 3},
+
+    "AIE1003": {"title": "Ethics in AI, Data and Algorithms", "title_zh": "人工智能、數據與演算法倫理", "units": 2},
+    "AIE1004": {"title": "AI Regulation and Governance", "title_zh": "人工智能規管與治理", "units": 2},
+    "AIE1903": {"title": "AI Exploration III", "title_zh": "人工智能探索（三）", "units": 2},
+    "AIE1904": {"title": "AI Exploration IV", "title_zh": "人工智能探索（四）", "units": 2},
+    "AIE2001": {"title": "Introduction to Cognitive Science", "title_zh": "認知科學導論", "units": 3},
+    "AIE3901": {"title": "AI Practicum I", "title_zh": "人工智能實踐（一）", "units": 2},
+    "AIE3902": {"title": "AI Practicum II", "title_zh": "人工智能實踐（二）", "units": 2},
+    "AIE3007": {"title": "Machine Learning and Application", "title_zh": "機器學習與應用", "units": 3},
+    "AIE4901": {"title": "AI Capstone Project I", "title_zh": "人工智能畢業設計（一）", "units": 2},
+    "AIE4902": {"title": "AI Capstone Project II", "title_zh": "人工智能畢業設計（二）", "units": 2},
+    "CSC3200": {"title": "Data Structures and Advanced Programming", "title_zh": "數據結構與高級程式設計", "units": 4},
+    "ECE3300": {"title": "Introduction to AI Infrastructure", "title_zh": "人工智能基礎架構導論", "units": 3},
+
+    "AIE2081": {"title": "Independent Study I", "title_zh": "獨立學習（一）", "units": 2},
+    "AIE2082": {"title": "Independent Study II", "title_zh": "獨立學習（二）", "units": 2},
+    "AIE2083": {"title": "Independent Study III", "title_zh": "獨立學習（三）", "units": 2},
+    "AIE3010": {"title": "Generative AI", "title_zh": "生成式人工智能", "units": 3},
+    "AIE3012": {"title": "Probabilistic Inference and Decision Making", "title_zh": "概率推斷與決策", "units": 3},
+    "AIE3015": {"title": "AI Privacy and Security", "title_zh": "人工智能隱私與安全", "units": 3},
+    "AIE3100": {"title": "Coding with LLM Assistants", "title_zh": "大語言模型輔助程式設計", "units": 3},
+    "AIE3206": {"title": "AI Agents and Simulations", "title_zh": "人工智能體與模擬", "units": 3},
+    "AIE3905": {"title": "AI and Society in Action I", "title_zh": "人工智能與社會實踐（一）", "units": 3},
+    "AIE4100": {"title": "Industrial Practice/Internship", "title_zh": "業界實習", "units": 3},
+
+    "DDA4230": {"title": "Reinforcement Learning", "title_zh": "強化學習", "units": 3},
+    "DDA4220": {"title": "Deep Learning and Applications", "title_zh": "深度學習與應用", "units": 3},
+    "MAT3007": {"title": "Optimization", "title_zh": "最優化", "units": 3},
+    "STA2002H": {"title": "Honors Probability and Statistics II", "title_zh": "概率及統計榮譽課程（二）", "units": 3},
+    "AIE3005": {"title": "Signal Analysis and Representation", "title_zh": "信息分析與表徵", "units": 3},
+    "AIE3201": {"title": "Embodied Perception", "title_zh": "具身感知", "units": 3},
+    "AIE3202": {"title": "Embodied Planning and Control", "title_zh": "具身規劃與控制", "units": 3},
+    "ECE3060": {"title": "Introduction to Robotics", "title_zh": "機器人學概論", "units": 3},
+    "CHM2310": {"title": "Organic Chemistry I", "title_zh": "有機化學（一）", "units": 3},
+    "MSE2001": {"title": "Chemical Foundation for Materials", "title_zh": "材料的化學基礎", "units": 3},
+    "MSE2002": {"title": "Physics Foundation for Materials", "title_zh": "材料的物理基礎", "units": 3},
+    "PHY1010": {"title": "Principles of Physics II (Thermodynamics and EM)", "title_zh": "普通物理（二）（熱學和電磁學）", "units": 3},
+    "PHY2020": {"title": "Principles of Physics III (Optics and Modern Physics)", "title_zh": "普通物理（三）（光學和現代物理）", "units": 3},
+    "ACT2111": {"title": "Introductory Financial Accounting", "title_zh": "財務會計導論", "units": 3},
+    "BMA3001": {"title": "Data Analytics for Business", "title_zh": "商業數據分析", "units": 3},
+    "ECO3080": {"title": "Machine Learning for Business", "title_zh": "商業運用中的機器學習", "units": 3},
+    "FIN2010": {"title": "Financial Management", "title_zh": "財務管理", "units": 3},
+    "MKT3310": {"title": "Marketing Analytics", "title_zh": "數據驅動的行銷分析", "units": 3},
+
+    "AIE3002": {"title": "AI and Quantum Computing", "title_zh": "人工智能與量子計算", "units": 3},
+    "AIE3003": {"title": "Computational Neurotechnology", "title_zh": "計算神經科技", "units": 3},
+    "AIE3004": {"title": "Computational Social Science", "title_zh": "計算社會科學", "units": 3},
+    "AIE3006": {"title": "Introduction to Embodied AI", "title_zh": "具身智能概論", "units": 3},
+    "CSC3001": {"title": "Discrete Mathematics", "title_zh": "離散數學", "units": 3},
+    "CSC3050": {"title": "Computer Architecture", "title_zh": "電腦體系結構", "units": 3},
+    "CSC3060": {"title": "Introduction to Computer Systems", "title_zh": "電腦系統導論", "units": 4},
+    "CSC3150": {"title": "Operating Systems", "title_zh": "操作系統", "units": 3},
+    "CSC3160": {"title": "Fundamentals of Speech and Language Processing", "title_zh": "語音與語言處理基礎", "units": 3},
+    "CSC3170": {"title": "Database Systems", "title_zh": "資料庫系統", "units": 3},
+    "CSC3185": {"title": "Multimedia Systems", "title_zh": "多媒體系統導論", "units": 3},
+    "CSC4001": {"title": "Software Engineering", "title_zh": "軟體工程", "units": 3},
+    "CSC4005": {"title": "Parallel Programming", "title_zh": "並行程式設計", "units": 3},
+    "CSC4012": {"title": "Introduction to Quantum Computation and Quantum Information", "title_zh": "量子計算與量子資訊導論", "units": 3},
+    "CSC4100": {"title": "Natural Language Processing", "title_zh": "自然語言處理", "units": 3},
+    "CSC4107": {"title": "High-Performance Computing", "title_zh": "高性能計算", "units": 3},
+    "CSC4120": {"title": "Design and Analysis of Algorithms", "title_zh": "演算法設計及分析", "units": 3},
+    "CSC4130": {"title": "Introduction to Human-Computer Interaction", "title_zh": "人機接口導論", "units": 3},
+    "CSC4140": {"title": "Computer Graphics", "title_zh": "電腦圖形學", "units": 3},
+    "CSC4160": {"title": "Cloud Computing", "title_zh": "雲端計算", "units": 3},
+    "CSC4220": {"title": "Matrix Computation", "title_zh": "矩陣計算", "units": 3},
+    "CSC4240": {"title": "Data Spaces", "title_zh": "數據空間", "units": 3},
+    "DDA3005": {"title": "Numerical Methods", "title_zh": "數值方法", "units": 3},
+    "DDA4210": {"title": "Advanced Machine Learning", "title_zh": "高等機器學習", "units": 3},
+    "DDA4250": {"title": "Mathematical Introduction to Deep Learning", "title_zh": "深度學習中的數學", "units": 3},
+    "ECE3080": {"title": "Introduction to Embedded Systems", "title_zh": "嵌入式系統概論", "units": 3},
+    "ECE4011": {"title": "Robotics and Intelligent Systems", "title_zh": "機器人與智能系統", "units": 3},
+    "ECE4513": {"title": "Image Processing and Computer Vision", "title_zh": "圖像處理和電腦視覺", "units": 3},
+    "STA4001": {"title": "Stochastic Processes", "title_zh": "隨機過程", "units": 3},
+
+    "AIE3001": {"title": "AI and Human Computer Interaction", "title_zh": "人工智能與人機交互", "units": 3},
+    "AIE3203": {"title": "Multimodal Learning", "title_zh": "多模態機器學習", "units": 3},
+    "ECE4310": {"title": "Programming for Robotics", "title_zh": "機器人操作系統與編程", "units": 3},
+    "ECE4320": {"title": "Hardware Acceleration for Efficient AI Computing", "title_zh": "硬件加速的高效人工智能計算", "units": 3},
+    "ECE4520": {"title": "3D Data Processing", "title_zh": "三維數據處理", "units": 3},
+
+    "CHM2210": {"title": "Analytical Chemistry", "title_zh": "分析化學", "units": 3},
+    "CHM4342": {"title": "AI for Chemistry", "title_zh": "化學中的人工智能", "units": 3},
+    "PHY3002": {"title": "Electrodynamics I", "title_zh": "電動力學（一）", "units": 3},
+    "PHY3110": {"title": "Classical Mechanics I", "title_zh": "理論力學（一）", "units": 3},
+    "PHY3260": {"title": "Statistical Physics Foundation for AI", "title_zh": "人工智能統計物理基礎", "units": 3},
+    "PHY3410": {"title": "Quantum Mechanics and its Applications I", "title_zh": "量子力學（一）", "units": 3},
+
+    "ACT4244": {"title": "Artificial Intelligence for Accounting Practices", "title_zh": "會計實務中的人工智慧", "units": 3},
+    "BMA3011": {"title": "Introduction to System Analysis and Design", "title_zh": "系統分析與設計簡介", "units": 3},
+    "ECO3090": {"title": "Machine Learning for Financial Economic", "title_zh": "機器學習與金融經濟學", "units": 3},
+    "FIN3090": {"title": "AI Applications in Finance", "title_zh": "人工智能在金融中的應用", "units": 3},
+    "MGT4230": {"title": "Innovation and Entrepreneurship", "title_zh": "創新與創業", "units": 3},
+    "MKT4180": {"title": "Artificial Intelligence Applications in Marketing", "title_zh": "人工智能在營銷中的應用", "units": 3},
+
+    "CHI1000": {"title": "Chinese", "units": 3, "core": "language"},
+    "CLC1101": {"title": "Introductory Chinese", "units": 3, "core": "language", "note": "Chinese for non-native speakers; fills the Chinese requirement instead of CHI1000 (per the student). Units assumed 3, the size of the Chinese requirement."},
+    "ENG1001": {"title": "English Bridge Program (EBP)", "units": 3, "core": "language"},
+    "ENG1002": {"title": "English for Academic Purposes I", "units": 3, "core": "language"},
+    "ENG2001": {"title": "English for Academic Purposes II", "units": 3, "core": "language"},
+    "ENG2002S": {"title": "English for Science and Engineering Communication", "units": 3, "core": "language"},
+    "DAI1000": {"title": "Digital and AI Literacy", "units": 1, "core": "dai", "note": "Must be taken in Year 1 unless exempted."},
+    "PED11XX": {"title": "Physical Education (one PED11XX course)", "units": 1, "core": "pe", "slot": true},
+    "PED12XX": {"title": "Fitness and Health (one PED12XX course)", "units": 1, "core": "pe", "slot": true},
+    "GFH1000": {"title": "Foundation: In Dialogue with Humanity", "units": 3, "core": "ge"},
+    "GFN1000": {"title": "Foundation: In Dialogue with Nature", "units": 3, "core": "ge"},
+    "GEA": {"title": "GE Area A: Chinese Cultural Heritage", "units": 3, "core": "ge", "slot": true},
+    "GEB": {"title": "GE Area B: Nature, Science and Technology", "units": 3, "core": "ge", "slot": true},
+    "GEC": {"title": "GE Area C: Society and Culture", "units": 3, "core": "ge", "slot": true},
+    "GED": {"title": "GE Area D: Self and Humanity", "units": 3, "core": "ge", "slot": true},
+    "FREE": {"title": "Free elective (any course)", "units": 3, "slot": true, "repeatable": true}
+  },
+
+  "university_core": [
+    {"id": "language", "label": "University Language Core", "units": 15, "all": [["CHI1000", "CLC1101"], "ENG1001", "ENG1002", "ENG2001", "ENG2002S"], "note": "Some English courses can be exempted (Annex 1/2 of the curriculum). Non-native speakers take CLC Chinese instead of CHI1000."},
+    {"id": "dai", "label": "Digital and AI Literacy", "units": 1, "all": ["DAI1000"]},
+    {"id": "pe", "label": "PE and Health", "units": 2, "all": ["PED11XX", "PED12XX"]},
+    {"id": "ge", "label": "General Education", "units": 18, "all": ["GFH1000", "GFN1000", "GEA", "GEB", "GEC", "GED"]}
+  ],
+
+  "school_package": {
+    "label": "School Package",
+    "units": 22,
+    "all": ["AIE1001", "AIE1901", "AIE1902", ["MAT1001", "MAT1011"], ["MAT1002", "MAT1012"], ["MAT2040", "MAT2041", "MAT2042"], ["AIE2040", "STA2001H"], ["CHM1001", "MGT2020", "PHY1001"]]
+  },
+
+  "major_required": {
+    "label": "Major Required",
+    "units": 29,
+    "all": ["AIE1003", "AIE1004", "AIE1903", "AIE1904", "AIE2001", "AIE3007", "AIE3901", "AIE3902", "AIE4901", "AIE4902", "CSC3200", "ECE3300"]
+  },
+
+  "no_stream": {
+    "label": "No stream",
+    "electives_units": 21,
+    "core_elective_min_units": 12,
+    "core_electives": ["AIE3010", "AIE3012", "AIE3015", "AIE3100", "AIE3206"],
+    "other_electives_note": "AIE2081#, 2082#, 2083#, 3905#, 4100 and all other courses listed under the four streams."
+  },
+
+  "streams": {
+    "theory": {
+      "label": "AI Theory and Technology",
+      "required_units": 12,
+      "required": ["DDA4220", "DDA4230", "MAT3007", "STA2002H"],
+      "electives_units": 9,
+      "electives": ["AIE2081", "AIE2082", "AIE2083", "AIE3002", "AIE3003", "AIE3004", "AIE3005", "AIE3006", "AIE3905", "AIE4100", "CSC3001", "CSC3050", "CSC3060", "CSC3150", "CSC3160", "CSC3170", "CSC3185", "CSC4001", "CSC4005", "CSC4012", "CSC4100", "CSC4107", "CSC4120", "CSC4130", "CSC4140", "CSC4160", "CSC4220", "CSC4240", "DDA3005", "DDA4210", "DDA4250", "ECE3060", "ECE3080", "ECE4011", "ECE4513", "STA4001"]
+    },
+    "embodied": {
+      "label": "Embodied AI",
+      "required_units": 12,
+      "required": ["AIE3005", "AIE3201", "AIE3202", "ECE3060"],
+      "electives_units": 9,
+      "electives": ["AIE2081", "AIE2082", "AIE2083", "AIE3001", "AIE3203", "AIE3905", "AIE4100", "CSC4100", "DDA4220", "DDA4230", "ECE4011", "ECE4310", "ECE4320", "ECE4513", "ECE4520"]
+    },
+    "science": {
+      "label": "AI for Science",
+      "required_units": 9,
+      "required": [["CHM2310", "MSE2001"], ["MSE2002", "PHY1010"], "PHY2020"],
+      "electives_units": 12,
+      "electives": ["AIE2081", "AIE2082", "AIE2083", "AIE3905", "AIE4100", "CHM2210", "CHM4342", "PHY3002", "PHY3110", "PHY3260", "PHY3410"]
+    },
+    "business": {
+      "label": "AI for Business",
+      "required_units": 15,
+      "required": ["ACT2111", "BMA3001", "ECO3080", "FIN2010", "MKT3310"],
+      "electives_units": 6,
+      "electives": ["ACT4244", "AIE2081", "AIE2082", "AIE2083", "AIE3905", "AIE4100", "BMA3011", "ECO3090", "FIN3090", "MGT4230", "MKT4180"]
+    }
+  },
+
+  "recommended_patterns_note": "Major courses only. 'A|B' = take one of them; '@core' = one of the 5 core AIE electives; '@elective' = any other major elective; '@stream' = one stream elective. University Core courses are not placed by the scheme. The AI for Business pattern writes ECON3080; the course code is ECO3080.",
+  "recommended_patterns": {
+    "none": [
+      ["AIE1001", "AIE1901", "MAT1001|MAT1011"],
+      ["AIE1902", "MAT1002|MAT1012", "MAT2040|MAT2041|MAT2042"],
+      ["AIE2040|STA2001H", "PHY1001|CHM1001|MGT2020", "AIE1903", "AIE2001"],
+      ["AIE1904", "AIE3007", "CSC3200"],
+      ["AIE3901", "ECE3300", "@core", "@core"],
+      ["AIE1003", "AIE3902", "@core", "@elective"],
+      ["AIE1004", "AIE4901", "@core", "@elective"],
+      ["AIE4902", "@elective"]
+    ],
+    "theory": [
+      ["AIE1001", "AIE1901", "MAT1001|MAT1011"],
+      ["AIE1902", "MAT1002|MAT1012", "MAT2040|MAT2041|MAT2042"],
+      ["AIE2040|STA2001H", "PHY1001|CHM1001|MGT2020", "AIE1903", "AIE2001"],
+      ["AIE1904", "AIE3007", "CSC3200"],
+      ["AIE3901", "ECE3300", "STA2002H", "MAT3007"],
+      ["AIE1003", "AIE3902", "DDA4230", "@stream"],
+      ["AIE1004", "AIE4901", "DDA4220", "@stream"],
+      ["AIE4902", "@stream"]
+    ],
+    "embodied": [
+      ["AIE1001", "AIE1901", "MAT1001|MAT1011"],
+      ["AIE1902", "MAT1002|MAT1012", "MAT2040|MAT2041|MAT2042"],
+      ["AIE2040|STA2001H", "PHY1001|CHM1001|MGT2020", "AIE1903", "AIE2001"],
+      ["AIE1904", "AIE3007", "CSC3200"],
+      ["AIE3901", "ECE3300", "AIE3005", "ECE3060"],
+      ["AIE1003", "AIE3902", "AIE3201", "@stream"],
+      ["AIE1004", "AIE4901", "AIE3202", "@stream"],
+      ["AIE4902", "@stream"]
+    ],
+    "science": [
+      ["AIE1001", "AIE1901", "MAT1001|MAT1011"],
+      ["AIE1902", "MAT1002|MAT1012", "MAT2040|MAT2041|MAT2042"],
+      ["AIE2040|STA2001H", "PHY1001|CHM1001|MGT2020", "AIE1903", "AIE2001"],
+      ["AIE1904", "AIE3007", "CSC3200"],
+      ["AIE3901", "ECE3300", "CHM2310|MSE2001", "PHY1010|MSE2002"],
+      ["AIE1003", "AIE3902", "PHY2020", "@stream"],
+      ["AIE1004", "AIE4901", "@stream", "@stream"],
+      ["AIE4902", "@stream"]
+    ],
+    "business": [
+      ["AIE1001", "AIE1901", "MAT1001|MAT1011"],
+      ["AIE1902", "MAT1002|MAT1012", "MAT2040|MAT2041|MAT2042"],
+      ["AIE2040|STA2001H", "PHY1001|CHM1001|MGT2020", "AIE1903", "AIE2001"],
+      ["AIE1904", "AIE3007", "CSC3200"],
+      ["AIE3901", "ECE3300", "ACT2111", "FIN2010"],
+      ["AIE1003", "AIE3902", "BMA3001", "MKT3310"],
+      ["AIE1004", "AIE4901", "ECO3080", "@stream"],
+      ["AIE4902", "@stream"]
+    ]
+  }
+}

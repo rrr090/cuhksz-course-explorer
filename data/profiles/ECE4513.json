@@ -1,0 +1,67 @@
+{
+  "code": "ECE4513",
+  "summary": "Image processing and computer vision: filtering, transforms, features, segmentation, geometry and deep-learning methods for vision.",
+  "topics": [
+    "computer-vision",
+    "signals",
+    "deep-learning"
+  ],
+  "prereqs": [
+    {
+      "code": "MAT2040",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2041",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2042",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "AIE3007",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "MAT2040",
+      "MAT2041",
+      "MAT2042"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 4,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "NumPy/OpenCV basics"
+    ],
+    "resources": [
+      {
+        "title": "Szeliski: Computer Vision, 2nd ed. (free)",
+        "url": "https://szeliski.org/Book/"
+      },
+      {
+        "title": "Stanford CS231n notes (CNNs for vision)",
+        "url": "https://cs231n.github.io/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

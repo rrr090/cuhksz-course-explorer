@@ -1,0 +1,49 @@
+{
+  "code": "CSC4005",
+  "summary": "Parallel programming: parallel architectures, MPI/OpenMP/CUDA-style programming, synchronisation, and parallel computing for HPC and ML.",
+  "topics": [
+    "parallel-computing",
+    "systems"
+  ],
+  "prereqs": [
+    {
+      "code": "CSC3200",
+      "kind": "inferred",
+      "note": ""
+    }
+  ],
+  "prereq_groups": [
+    [
+      "CSC3200"
+    ]
+  ],
+  "intensity": {
+    "math": 2,
+    "coding": 5,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "C/C++ and Linux"
+    ],
+    "resources": [
+      {
+        "title": "LLNL: Introduction to Parallel Computing",
+        "url": "https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial"
+      },
+      {
+        "title": "NVIDIA CUDA C++ Programming Guide",
+        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

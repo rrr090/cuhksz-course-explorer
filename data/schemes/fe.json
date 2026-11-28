@@ -1,0 +1,104 @@
+{
+  "format": 1,
+  "id": "fe",
+  "programme": "Financial Engineering",
+  "school": "SME",
+  "kind": "single",
+  "cohort": "2026-27 and thereafter",
+  "updated": "2026-05-06",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-06/study_scheme_-_fe_2026-27_and_thereafter_circular_ab2026_c014_0.pdf",
+  "variant_label": "Stream",
+  "variants": [
+    {
+      "id": "qf",
+      "label": "Quantitative Finance Stream",
+      "total_units": 70,
+      "blocks": [
+        {
+          "id": "school-package", "label": "School Package", "units": 25, "rule": "all",
+          "courses": [["ACT2111"], ["CSC1001"], ["CSC1002"], ["ECO2011"], ["FIN2010"], ["MAT1001", "MAT1011"],
+                      ["MAT1002", "MAT1012"], ["MAT2040", "MAT2041A", "MAT2042"], ["STA2001", "STA2001H"]]
+        },
+        {
+          "id": "required", "label": "Required Courses", "units": 30, "rule": "all",
+          "courses": [["DDA3020", "DDA3020H"], ["ECO3121"], ["FIN3080"], ["FIN3210"], ["FIN4110"], ["FIN4120"], ["FMA4200"],
+                      ["MAT2002"], ["MAT3007", "MAT3007H"], ["STA2002", "STA2002H"]]
+        },
+        {
+          "id": "electives", "label": "Elective Courses", "units": 15, "rule": "choose", "count": 5,
+          "note": "Five courses from the list",
+          "courses": [["ACT4253"], ["CSC2003"], ["CSC3001"], ["CSC3002"], ["CSC3100"], ["DDA3600"], ["DDA4100"], ["DDA4230"],
+                      ["DMS3002"], ["ECO2021"], ["ECO3011"], ["ECO3090"], ["ECO3160"], ["ECO3420"], ["FIN3090"], ["FIN3380"],
+                      ["FIN4060"], ["FIN4080"], ["FIN4180"], ["FIN4210"], ["FIN4220"], ["FIN4230"], ["FIN4231"], ["FMA4800"],
+                      ["FTE4312"], ["MAT2050"], ["MAT3280"], ["MAT3300"], ["MAT4220"], ["MAT4500"], ["RMS4060"],
+                      ["STA3001"], ["STA3020"], ["STA4001", "STA4001H"], ["STA4003"], ["STA4020"]]
+        }
+      ]
+    },
+    {
+      "id": "fintech",
+      "label": "FinTech Stream",
+      "total_units": 70,
+      "blocks": [
+        {
+          "id": "school-package", "label": "School Package", "units": 25, "rule": "all",
+          "courses": [["ACT2111"], ["CSC1001"], ["CSC1002"], ["ECO2011"], ["FIN2010"], ["MAT1001", "MAT1011"],
+                      ["MAT1002", "MAT1012"], ["MAT2040", "MAT2041A", "MAT2042"], ["STA2001", "STA2001H"]]
+        },
+        {
+          "id": "required", "label": "Required Courses", "units": 24, "rule": "all",
+          "courses": [["CSC3100"], ["ECO3080"], ["ECO3121"], ["FIN3080"], ["FIN3210"], ["FIN4180"], ["MAT3007", "MAT3007H"],
+                      ["STA2002", "STA2002H"]]
+        },
+        {
+          "id": "electives", "label": "Elective Courses", "units": 21, "rule": "choose", "count": 7,
+          "note": "Seven courses from the list",
+          "courses": [["ACT4253"], ["CSC2003"], ["CSC3001"], ["CSC3002"], ["CSC3150"], ["CSC3170"], ["CSC3180"], ["DDA3600"],
+                      ["DDA4210"], ["ECE4007"], ["ECO3090"], ["ERG3020"], ["FIN3030"], ["FIN3090"], ["FIN3340"], ["FIN3380"],
+                      ["FIN4060"], ["FIN4080"], ["FIN4110"], ["FIN4120"], ["FIN4210"], ["FIN4220"], ["FIN4230"], ["FIN4231"],
+                      ["FMA4200"], ["FTE4312"], ["MGT4188"], ["MKT4220"], ["RMS4060"], ["STA3001"], ["STA3020"], ["STA4003"],
+                      ["STA4020"]]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "qf": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CSC1001"], ["ECO2011"], ["MAT1001", "MAT1011"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["ACT2111"], ["CSC1002"], ["FIN2010"], ["MAT1002", "MAT1012"], ["STA2001", "STA2001H"]]}]},
+      {"term": "Y2 T1", "items": [{"block": "school-package", "courses": [["MAT2040", "MAT2041A", "MAT2042"]]},
+                                  {"block": "required", "courses": [["ECO3121"], ["STA2002", "STA2002H"]]}]},
+      {"term": "Y2 T2", "items": [{"block": "required", "courses": [["FIN3080"], ["MAT2002"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One elective course"}]},
+      {"term": "Y3 T1", "items": [{"block": "required", "courses": [["FIN3210"], ["FMA4200"], ["MAT3007", "MAT3007H"]]}]},
+      {"term": "Y3 T2", "items": [{"block": "required", "courses": [["DDA3020", "DDA3020H"], ["FIN4110"]]}]},
+      {"term": "Y4 T1", "items": [{"block": "required", "courses": [["FIN4120"]]},
+                                  {"block": "electives", "count": 2, "units": 6, "note": "Two elective courses"}]},
+      {"term": "Y4 T2", "items": [{"block": "electives", "count": 2, "units": 6, "note": "Two elective courses"}]}
+    ],
+    "fintech": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CSC1001"], ["ECO2011"], ["MAT1001", "MAT1011"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["ACT2111"], ["CSC1002"], ["FIN2010"], ["MAT1002", "MAT1012"], ["STA2001", "STA2001H"]]}]},
+      {"term": "Y2 T1", "items": [{"block": "school-package", "courses": [["MAT2040", "MAT2041A", "MAT2042"]]},
+                                  {"block": "required", "courses": [["ECO3121"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One elective course"}]},
+      {"term": "Y2 T2", "items": [{"block": "required", "courses": [["FIN3080"], ["STA2002", "STA2002H"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One elective course"}]},
+      {"term": "Y3 T1", "items": [{"block": "required", "courses": [["CSC3100"], ["ECO3080"], ["FIN3210"], ["MAT3007", "MAT3007H"]]}]},
+      {"term": "Y3 T2", "items": [{"block": "required", "courses": [["FIN4180"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One elective course"}]},
+      {"term": "Y4 T1", "items": [{"block": "electives", "count": 2, "units": 6, "note": "Two elective courses"}]},
+      {"term": "Y4 T2", "items": [{"block": "electives", "count": 2, "units": 6, "note": "Two elective courses"}]}
+    ]
+  },
+  "units": {"FIN4180": 3},
+  "notes": [
+    "Students must specialize in one of the two streams (Quantitative Finance or FinTech).",
+    "School Package courses at 2000 level and above, and all Major Required and Major Elective courses, count toward the major GPA."
+  ],
+  "review": [
+    "The PDF gives one combined Recommended Course Pattern with [1]/[2] marks for stream-specific rows; it was split into one pattern per stream.",
+    "FIN4180 (FinTech Required, QF Elective) is not in SIS (likely a new course); its 3 units are taken from the Recommended Course Pattern (FinTech Y3 T2, 3 units) and the 24-unit Required total."
+  ]
+}

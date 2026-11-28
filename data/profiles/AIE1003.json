@@ -1,0 +1,34 @@
+{
+  "code": "AIE1003",
+  "summary": "Ethics of AI, data and algorithms: fairness, bias, transparency, privacy and accountability, with case studies; essay and discussion based.",
+  "topics": [
+    "ethics"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 0,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Read a few chapters of Fairness and Machine Learning"
+    ],
+    "resources": [
+      {
+        "title": "Barocas, Hardt & Narayanan: Fairness and Machine Learning (free)",
+        "url": "https://fairmlbook.org/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

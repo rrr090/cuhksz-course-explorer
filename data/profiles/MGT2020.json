@@ -1,0 +1,33 @@
+{
+  "code": "MGT2020",
+  "summary": "Introduction to management: planning, organising, leading and controlling, the history of management thought, and current approaches; case-based.",
+  "topics": [
+    "management",
+    "business"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 0,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "OpenStax Principles of Management",
+        "url": "https://openstax.org/details/books/principles-management"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

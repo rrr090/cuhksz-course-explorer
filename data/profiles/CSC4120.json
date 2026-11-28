@@ -1,0 +1,50 @@
+{
+  "code": "CSC4120",
+  "summary": "Design and analysis of algorithms: correctness and complexity, recurrences, divide and conquer, dynamic programming, graph algorithms and NP-completeness.",
+  "topics": [
+    "algorithms",
+    "discrete-math"
+  ],
+  "prereqs": [
+    {
+      "code": "CSC3200",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "CSC3001",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "CSC3200"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 2,
+    "theory": 5
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Data structures and proof by induction"
+    ],
+    "resources": [
+      {
+        "title": "MIT OCW 6.006 Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

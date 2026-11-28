@@ -1,0 +1,63 @@
+{
+  "code": "PHY2020",
+  "summary": "Optics, special relativity and quantum physics with an introduction to particle physics.",
+  "topics": [
+    "physics",
+    "quantum"
+  ],
+  "prereqs": [
+    {
+      "code": "MAT1002",
+      "kind": "inferred",
+      "note": "one of MAT1002 / MAT1012"
+    },
+    {
+      "code": "MAT1012",
+      "kind": "inferred",
+      "note": "one of MAT1002 / MAT1012"
+    },
+    {
+      "code": "PHY1001",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    },
+    {
+      "code": "PHY1010",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "MAT1002",
+      "MAT1012"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 0,
+    "theory": 4
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "OpenStax University Physics vol. 3",
+        "url": "https://openstax.org/details/books/university-physics-volume-3"
+      },
+      {
+        "title": "The Feynman Lectures on Physics (free online)",
+        "url": "https://www.feynmanlectures.caltech.edu/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

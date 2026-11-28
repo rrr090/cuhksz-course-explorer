@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "id": "math-joint",
+  "programme": "Mathematics and Applied Mathematics Joint Programme",
+  "school": "SSE",
+  "kind": "joint",
+  "cohort": "2026-27 and thereafter",
+  "updated": null,
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-08/mathematics_and_applied_mathematics_joint_programme_2026-27_and_thereafter_senate_20260410_1.pdf",
+  "variant_label": null,
+  "variants": [
+    {
+      "id": "default",
+      "label": "Joint Bachelor of Science Programme in Mathematics and Applied Mathematics",
+      "total_units": 70,
+      "blocks": [
+        {
+          "id": "school-package", "label": "School Package", "units": 22, "rule": "all",
+          "courses": [["CHM1001"], ["CSC1005"], ["CSC1006"], ["MAT1001", "MAT1011"], ["MAT1002", "MAT1012"],
+                      ["MAT2040", "MAT2042"], ["PHY1001", "PHY1011"], ["STA2001H"]]
+        },
+        {
+          "id": "required", "label": "Required Courses", "units": 27, "rule": "all",
+          "courses": [["MAT2001"], ["MAT2060"], ["MAT3004"], ["MAT3006"], ["MAT3040", "MAT3042"], ["MAT3253"],
+                      ["MAT4002"], ["MAT4033"], ["MAT4220"]]
+        },
+        {
+          "id": "electives", "label": "Elective Courses", "units": 21, "rule": "units",
+          "note": "At least 21 units from the list",
+          "courses": [["BIO1001"], ["CSC3001"], ["FMA4800"], ["MAT3005"], ["MAT3007"], ["MAT3093"], ["MAT3220"],
+                      ["MAT3240"], ["MAT3250"], ["MAT3280"], ["MAT3300"], ["MAT3350"], ["MAT4001"], ["MAT4003"],
+                      ["MAT4004"], ["MAT4006"], ["MAT4007"], ["MAT4010"], ["MAT4080"], ["MAT4400"], ["MAT4500"],
+                      ["MAT4600"], ["MAT5110"], ["MAT5120"], ["MAT5140"], ["MAT5210"], ["MAT5320"], ["MAT6110"],
+                      ["MAT6115"], ["MAT6230"], ["MAT6330"], ["PHY4221"], ["STA4001"]]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "default": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["MAT1001", "MAT1011"], ["MAT2040", "MAT2042"], ["PHY1001", "PHY1011"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["MAT1002", "MAT1012"]]},
+                                  {"block": "required", "courses": [["MAT2060"], ["MAT3040", "MAT3042"]]}]},
+      {"term": "Y2 T1", "items": [{"block": "school-package", "courses": [["CHM1001"], ["CSC1005"], ["STA2001H"]]},
+                                  {"block": "required", "courses": [["MAT2001"]]}]},
+      {"term": "Y2 T2", "items": [{"block": "required", "courses": [["MAT3004"], ["MAT3006"], ["MAT4220"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "1 elective course"}]},
+      {"term": "Y3 T1", "items": [{"block": "required", "courses": [["MAT4002"], ["MAT4033"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "1 elective course"}]},
+      {"term": "Y3 T2", "items": [{"block": "school-package", "courses": [["CSC1006"]]},
+                                  {"block": "required", "courses": [["MAT3253"]]}]},
+      {"term": "Y4 T1", "items": [{"block": "electives", "count": 3, "units": 9, "note": "3 elective courses"}]},
+      {"term": "Y4 T2", "items": [{"block": "electives", "count": 2, "units": 6, "note": "2 elective courses"}]}
+    ]
+  },
+  "units": {"MAT4080": 3, "MAT5110": 3, "MAT5120": 3, "MAT5140": 3, "MAT5210": 3, "MAT5320": 3, "MAT6110": 3, "MAT6115": 3, "MAT6230": 3, "MAT6330": 3},
+  "notes": [
+    "For students admitted by CUHK(SZ) to the joint programme with CUHK; students normally spend four regular terms at CUHK (at least three if they join a term-time exchange).",
+    "Recommended locations: Y1 and Y2 term 1 at CUHK(SZ), term 2 at CUHK; Y3 and Y4 term 1 at CUHK, term 2 at CUHK(SZ).",
+    "Substitute/equivalent/alternative courses may be taken at CUHK or CUHK(SZ); taking a course and its substitute counts only once, and CUHK grades transfer to CUHK(SZ).",
+    "MAT1001/1011, MAT1002/1012, CSC3001, FMA4800, PHY4221, STA4001 and MAT courses at 2000 level and above count toward the major GPA.",
+    "With approval students may irrevocably opt out of the joint programme and follow the single-major Mathematics and Applied Mathematics scheme at CUHK(SZ)."
+  ],
+  "review": [
+    "MAT4080 and the 5000/6000-level MAT electives (MAT5110, 5120, 5140, 5210, 5320, 6110, 6115, 6230, 6330) are not in SIS (likely postgraduate codes); units (3 each) taken from the scheme's course list.",
+    "The PDF has no 'Last Update' date; 'updated' is null (the file name mentions a senate date of 2026-04-10).",
+    "The PDF lists CUHK substitute/equivalent/alternative courses (IMSC, MATH, PHYS codes) but the code-to-code mapping is only given via an external link, so CUHK courses are not encoded in any block."
+  ]
+}

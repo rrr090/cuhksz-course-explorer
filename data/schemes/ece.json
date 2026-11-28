@@ -1,0 +1,1413 @@
+{
+  "format": 1,
+  "id": "ece",
+  "programme": "Electrical and Computer Engineering",
+  "school": "SSE",
+  "kind": "single",
+  "cohort": "2025-26 and thereafter",
+  "updated": "2026-07-20",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-08/study_scheme_-_ece_2025-26_and_thereafter_3rd2026_20260720_0.pdf",
+  "variant_label": "Stream",
+  "variants": [
+    {
+      "id": "ee",
+      "label": "Electronic Engineering Stream",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 22,
+          "rule": "all",
+          "courses": [
+            [
+              "CHM1001",
+              "CHM1011"
+            ],
+            [
+              [
+                "CSC1005",
+                "CSC1006"
+              ],
+              [
+                "CSC1001",
+                "CSC1002"
+              ],
+              [
+                "CSC1003",
+                "CSC1004"
+              ]
+            ],
+            [
+              "MAT1001"
+            ],
+            [
+              "MAT1002"
+            ],
+            [
+              "MAT2040",
+              "MAT2042"
+            ],
+            [
+              "PHY1001",
+              "PHY1011"
+            ],
+            [
+              "STA2001",
+              "STA2001H"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 26,
+          "rule": "all",
+          "courses": [
+            [
+              "CSC3100"
+            ],
+            [
+              "ECE1811"
+            ],
+            [
+              "ECE2001"
+            ],
+            [
+              "ECE2050"
+            ],
+            [
+              "ECE2811"
+            ],
+            [
+              "ECE3001"
+            ],
+            [
+              "ECE3080"
+            ],
+            [
+              "ECE3810"
+            ],
+            [
+              "ECE4010"
+            ],
+            [
+              "ERG4901"
+            ]
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 24,
+          "rule": "units",
+          "note": "(a) 18 units from: Microelectronics and Devices Group; Signal Processing, Communication and Multimedia Group; Networking Group; AI Group; Computers Group; Robotics Group. (b) 6 units from: Math and Physics Foundation Group; Interdisciplinary Extension and Research Group.",
+          "courses": [
+            [
+              "ECE3201"
+            ],
+            [
+              "ECE3202"
+            ],
+            [
+              "ECE4102"
+            ],
+            [
+              "ECE4103"
+            ],
+            [
+              "ECE4213"
+            ],
+            [
+              "PHY3006"
+            ],
+            [
+              "PHY3950"
+            ],
+            [
+              "ECE3050"
+            ],
+            [
+              "ECE3510"
+            ],
+            [
+              "ECE4002"
+            ],
+            [
+              "ECE4003"
+            ],
+            [
+              "ECE4513"
+            ],
+            [
+              "ECE4520"
+            ],
+            [
+              "CSC4160"
+            ],
+            [
+              "ECE3280"
+            ],
+            [
+              "ECE4006"
+            ],
+            [
+              "ECE4007"
+            ],
+            [
+              "ECE4016"
+            ],
+            [
+              "ECE4050"
+            ],
+            [
+              "CSC3180"
+            ],
+            [
+              "DDA3020"
+            ],
+            [
+              "ECE3300"
+            ],
+            [
+              "ECE4320"
+            ],
+            [
+              "CSC3001"
+            ],
+            [
+              "CSC3002"
+            ],
+            [
+              "CSC3050"
+            ],
+            [
+              "CSC3150"
+            ],
+            [
+              "ECE4152"
+            ],
+            [
+              "ECE4300"
+            ],
+            [
+              "ECE4701"
+            ],
+            [
+              "FTE4312"
+            ],
+            [
+              "AIR5021"
+            ],
+            [
+              "AIR5023"
+            ],
+            [
+              "ECE3040"
+            ],
+            [
+              "ECE3060"
+            ],
+            [
+              "ECE3250"
+            ],
+            [
+              "ECE4011"
+            ],
+            [
+              "MAT2002"
+            ],
+            [
+              "MAT3007"
+            ],
+            [
+              "MAT3350"
+            ],
+            [
+              "MAT4006"
+            ],
+            [
+              "MAT4007"
+            ],
+            [
+              "PHY1002"
+            ],
+            [
+              "PHY2001"
+            ],
+            [
+              "PHY3002"
+            ],
+            [
+              "PHY3410"
+            ],
+            [
+              "PHY4002"
+            ],
+            [
+              "PHY4003"
+            ],
+            [
+              "PHY4221"
+            ],
+            [
+              "BIM3001"
+            ],
+            [
+              "BIO1001"
+            ],
+            [
+              "ECO2011"
+            ],
+            [
+              "ENE4008"
+            ],
+            [
+              "ERG4902"
+            ]
+          ],
+          "limits": [
+            {
+              "label": "(a)",
+              "min_units": 18,
+              "courses": [
+                "ECE3201",
+                "ECE3202",
+                "ECE4102",
+                "ECE4103",
+                "ECE4213",
+                "PHY3006",
+                "PHY3950",
+                "ECE3050",
+                "ECE3510",
+                "ECE4002",
+                "ECE4003",
+                "ECE4513",
+                "ECE4520",
+                "CSC4160",
+                "ECE3280",
+                "ECE4006",
+                "ECE4007",
+                "ECE4016",
+                "ECE4050",
+                "CSC3180",
+                "DDA3020",
+                "ECE3300",
+                "ECE4320",
+                "CSC3001",
+                "CSC3002",
+                "CSC3050",
+                "CSC3150",
+                "ECE4152",
+                "ECE4300",
+                "ECE4701",
+                "FTE4312",
+                "AIR5021",
+                "AIR5023",
+                "ECE3040",
+                "ECE3060",
+                "ECE3250",
+                "ECE4011"
+              ]
+            },
+            {
+              "label": "(b)",
+              "min_units": 6,
+              "courses": [
+                "MAT2002",
+                "MAT3007",
+                "MAT3350",
+                "MAT4006",
+                "MAT4007",
+                "PHY1002",
+                "PHY2001",
+                "PHY3002",
+                "PHY3410",
+                "PHY4002",
+                "PHY4003",
+                "PHY4221",
+                "BIM3001",
+                "BIO1001",
+                "ECO2011",
+                "ENE4008",
+                "ERG4902"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ce",
+      "label": "Computer Engineering Stream",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 22,
+          "rule": "all",
+          "courses": [
+            [
+              "CHM1001",
+              "CHM1011"
+            ],
+            [
+              [
+                "CSC1005",
+                "CSC1006"
+              ],
+              [
+                "CSC1001",
+                "CSC1002"
+              ],
+              [
+                "CSC1003",
+                "CSC1004"
+              ]
+            ],
+            [
+              "MAT1001"
+            ],
+            [
+              "MAT1002"
+            ],
+            [
+              "MAT2040",
+              "MAT2042"
+            ],
+            [
+              "PHY1001",
+              "PHY1011"
+            ],
+            [
+              "STA2001",
+              "STA2001H"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 26,
+          "rule": "all",
+          "courses": [
+            [
+              "CSC3002"
+            ],
+            [
+              "CSC3100"
+            ],
+            [
+              "ECE2050"
+            ],
+            [
+              "ECE2810"
+            ],
+            [
+              "ECE3070"
+            ],
+            [
+              "ECE3080"
+            ],
+            [
+              "ECE3810"
+            ],
+            [
+              "ECE4010"
+            ],
+            [
+              "ECE4016"
+            ],
+            [
+              "ERG4901"
+            ]
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 24,
+          "rule": "units",
+          "note": "(a) 18 units from: Microelectronic and Devices Group; Signal Processing, Communication and Multimedia Group; Networking Group; AI Group; Computers Group; Robotics Group. (b) 6 units from: Math and Physics Foundation Group; Interdisciplinary Extension and Research Group.",
+          "courses": [
+            [
+              "ECE3201"
+            ],
+            [
+              "ECE3202"
+            ],
+            [
+              "ECE4102"
+            ],
+            [
+              "ECE4103"
+            ],
+            [
+              "CSC3185"
+            ],
+            [
+              "ECE3001"
+            ],
+            [
+              "ECE3050"
+            ],
+            [
+              "ECE3510"
+            ],
+            [
+              "ECE4002"
+            ],
+            [
+              "ECE4003"
+            ],
+            [
+              "ECE4020"
+            ],
+            [
+              "ECE4300"
+            ],
+            [
+              "ECE4513"
+            ],
+            [
+              "ECE4520"
+            ],
+            [
+              "CSC4160"
+            ],
+            [
+              "CSC4170"
+            ],
+            [
+              "ECE3280"
+            ],
+            [
+              "ECE4006"
+            ],
+            [
+              "ECE4007"
+            ],
+            [
+              "ECE4050"
+            ],
+            [
+              "CSC3180"
+            ],
+            [
+              "CSC4008"
+            ],
+            [
+              "DDA3020"
+            ],
+            [
+              "CSC3001"
+            ],
+            [
+              "CSC3050"
+            ],
+            [
+              "CSC3150"
+            ],
+            [
+              "CSC3170"
+            ],
+            [
+              "CSC4001"
+            ],
+            [
+              "CSC4005"
+            ],
+            [
+              "CSC4120"
+            ],
+            [
+              "CSC4150"
+            ],
+            [
+              "CSC4180"
+            ],
+            [
+              "CSC4190"
+            ],
+            [
+              "DME3006"
+            ],
+            [
+              "ECE3200"
+            ],
+            [
+              "ECE4152"
+            ],
+            [
+              "FTE4312"
+            ],
+            [
+              "AIR5021"
+            ],
+            [
+              "AIR5023"
+            ],
+            [
+              "ECE3040"
+            ],
+            [
+              "ECE3060"
+            ],
+            [
+              "ECE4011"
+            ],
+            [
+              "ECE4310"
+            ],
+            [
+              "MAT3007"
+            ],
+            [
+              "MAT4006"
+            ],
+            [
+              "MAT4007"
+            ],
+            [
+              "PHY2001"
+            ],
+            [
+              "PHY4002"
+            ],
+            [
+              "PHY4003"
+            ],
+            [
+              "BIM3001"
+            ],
+            [
+              "BIO1001"
+            ],
+            [
+              "ECO2011"
+            ],
+            [
+              "ERG4902"
+            ]
+          ],
+          "limits": [
+            {
+              "label": "(a)",
+              "min_units": 18,
+              "courses": [
+                "ECE3201",
+                "ECE3202",
+                "ECE4102",
+                "ECE4103",
+                "CSC3185",
+                "ECE3001",
+                "ECE3050",
+                "ECE3510",
+                "ECE4002",
+                "ECE4003",
+                "ECE4020",
+                "ECE4300",
+                "ECE4513",
+                "ECE4520",
+                "CSC4160",
+                "CSC4170",
+                "ECE3280",
+                "ECE4006",
+                "ECE4007",
+                "ECE4050",
+                "CSC3180",
+                "CSC4008",
+                "DDA3020",
+                "CSC3001",
+                "CSC3050",
+                "CSC3150",
+                "CSC3170",
+                "CSC4001",
+                "CSC4005",
+                "CSC4120",
+                "CSC4150",
+                "CSC4180",
+                "CSC4190",
+                "DME3006",
+                "ECE3200",
+                "ECE4152",
+                "FTE4312",
+                "AIR5021",
+                "AIR5023",
+                "ECE3040",
+                "ECE3060",
+                "ECE4011",
+                "ECE4310"
+              ]
+            },
+            {
+              "label": "(b)",
+              "min_units": 6,
+              "courses": [
+                "MAT3007",
+                "MAT4006",
+                "MAT4007",
+                "PHY2001",
+                "PHY4002",
+                "PHY4003",
+                "BIM3001",
+                "BIO1001",
+                "ECO2011",
+                "ERG4902"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mse",
+      "label": "Microelectronics Science and Engineering Stream",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 22,
+          "rule": "all",
+          "courses": [
+            [
+              "CHM1001",
+              "CHM1011"
+            ],
+            [
+              [
+                "CSC1005",
+                "CSC1006"
+              ],
+              [
+                "CSC1001",
+                "CSC1002"
+              ],
+              [
+                "CSC1003",
+                "CSC1004"
+              ]
+            ],
+            [
+              "MAT1001"
+            ],
+            [
+              "MAT1002"
+            ],
+            [
+              "MAT2040",
+              "MAT2042"
+            ],
+            [
+              "PHY1001",
+              "PHY1011"
+            ],
+            [
+              "STA2001",
+              "STA2001H"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 32,
+          "rule": "all",
+          "courses": [
+            [
+              "ECE1811"
+            ],
+            [
+              "ECE2001"
+            ],
+            [
+              "ECE2050"
+            ],
+            [
+              "ECE2811"
+            ],
+            [
+              "ECE3001"
+            ],
+            [
+              "ECE3080"
+            ],
+            [
+              "ECE3201"
+            ],
+            [
+              "ECE3810"
+            ],
+            [
+              "ERG4901"
+            ],
+            [
+              "ISE3015"
+            ],
+            [
+              "PHY3002"
+            ],
+            [
+              "PHY3006"
+            ]
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 18,
+          "rule": "units",
+          "note": "(a) 15 units from: Computers Group; Integrated Circuits Group; Math Foundation Group. (b) 3 units from: Application and Research Group.",
+          "courses": [
+            [
+              "CSC3002"
+            ],
+            [
+              "CSC3050"
+            ],
+            [
+              "CSC3100"
+            ],
+            [
+              "ECE3202"
+            ],
+            [
+              "ECE3510"
+            ],
+            [
+              "ECE4014"
+            ],
+            [
+              "ECE4102"
+            ],
+            [
+              "ECE4103"
+            ],
+            [
+              "ECE4213"
+            ],
+            [
+              "ECE4320"
+            ],
+            [
+              "ECE4701"
+            ],
+            [
+              "MAT2002"
+            ],
+            [
+              "MAT3350"
+            ],
+            [
+              "ECE4105"
+            ],
+            [
+              "ERG4902"
+            ],
+            [
+              "MAT4001"
+            ],
+            [
+              "PHY2001"
+            ],
+            [
+              "PHY2002"
+            ],
+            [
+              "PHY2610"
+            ],
+            [
+              "PHY3007"
+            ],
+            [
+              "PHY3810"
+            ],
+            [
+              "PHY4001"
+            ],
+            [
+              "PHY4002"
+            ],
+            [
+              "PHY4221"
+            ]
+          ],
+          "limits": [
+            {
+              "label": "(a)",
+              "min_units": 15,
+              "courses": [
+                "CSC3002",
+                "CSC3050",
+                "CSC3100",
+                "ECE3202",
+                "ECE3510",
+                "ECE4014",
+                "ECE4102",
+                "ECE4103",
+                "ECE4213",
+                "ECE4320",
+                "ECE4701",
+                "MAT2002",
+                "MAT3350"
+              ]
+            },
+            {
+              "label": "(b)",
+              "min_units": 3,
+              "courses": [
+                "ECE4105",
+                "ERG4902",
+                "MAT4001",
+                "PHY2001",
+                "PHY2002",
+                "PHY2610",
+                "PHY3007",
+                "PHY3810",
+                "PHY4001",
+                "PHY4002",
+                "PHY4221"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "ee": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "CHM1001",
+                "CHM1011"
+              ],
+              [
+                "CSC1005",
+                "CSC1001",
+                "CSC1003"
+              ],
+              [
+                "MAT1001"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "CSC1006",
+                "CSC1002",
+                "CSC1004"
+              ],
+              [
+                "MAT1002"
+              ],
+              [
+                "MAT2040",
+                "MAT2042"
+              ],
+              [
+                "PHY1001",
+                "PHY1011"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "STA2001",
+                "STA2001H"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "ECE1811"
+              ],
+              [
+                "ECE2001"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "ECE2050"
+              ],
+              [
+                "ECE2811"
+              ],
+              [
+                "ECE3001"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "CSC3100"
+              ],
+              [
+                "ECE3080"
+              ],
+              [
+                "ECE3810"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "ECE4010"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 3,
+            "units": 9,
+            "note": "Any three elective courses"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "ERG4901"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      }
+    ],
+    "ce": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "CHM1001",
+                "CHM1011"
+              ],
+              [
+                "CSC1005",
+                "CSC1001",
+                "CSC1003"
+              ],
+              [
+                "MAT1001"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "CSC1006",
+                "CSC1002",
+                "CSC1004"
+              ],
+              [
+                "MAT1002"
+              ],
+              [
+                "MAT2040",
+                "MAT2042"
+              ],
+              [
+                "PHY1001",
+                "PHY1011"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "STA2001",
+                "STA2001H"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "CSC3002"
+              ],
+              [
+                "ECE2050"
+              ],
+              [
+                "ECE2810"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "CSC3100"
+              ],
+              [
+                "ECE3070"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "ECE3080"
+              ],
+              [
+                "ECE3810"
+              ],
+              [
+                "ECE4016"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "ECE4010"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 3,
+            "units": 9,
+            "note": "Any three elective courses"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "ERG4901"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      }
+    ],
+    "mse": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "CHM1001",
+                "CHM1011"
+              ],
+              [
+                "CSC1005",
+                "CSC1001",
+                "CSC1003"
+              ],
+              [
+                "MAT1001"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "CSC1006",
+                "CSC1002",
+                "CSC1004"
+              ],
+              [
+                "MAT1002"
+              ],
+              [
+                "MAT2040",
+                "MAT2042"
+              ],
+              [
+                "PHY1001",
+                "PHY1011"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "STA2001",
+                "STA2001H"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "ECE1811"
+              ],
+              [
+                "ECE2001"
+              ],
+              [
+                "PHY3002"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "ECE2050"
+              ],
+              [
+                "ECE2811"
+              ],
+              [
+                "ECE3001"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "ECE3080"
+              ],
+              [
+                "ECE3201"
+              ],
+              [
+                "ECE3810"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "ISE3015"
+              ],
+              [
+                "PHY3006"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "ERG4901"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      }
+    ]
+  },
+  "units": {
+    "ISE3015": 3,
+    "ECE4014": 3,
+    "ECE4105": 3,
+    "ECE4152": 3,
+    "ECE4320": 3,
+    "ECE4701": 3,
+    "AIR5021": 3,
+    "AIR5023": 3
+  },
+  "notes": [
+    "MAT2042 may replace MAT2040; STA2001H may replace STA2001; CHM1011 may replace CHM1001; PHY1011 may replace PHY1001.",
+    "CSC1001 + CSC1002 or CSC1003 + CSC1004 may replace CSC1005 + CSC1006.",
+    "Major GPA: all Major Required and Major Elective courses at 2000 level and above; the Computer Engineering stream also counts CSC1001-CSC1006.",
+    "Postgraduate (TPG) courses in the elective lists (e.g. AIR5021, AIR5023) need Year 3+, cumulative GPA 3.00+ and course-unit approval (or Graduate School Dean's special approval); they count toward cumulative and major GPA."
+  ],
+  "review": [
+    "ISE3015, ECE4014, ECE4105, ECE4152, ECE4320, ECE4701, AIR5021 and AIR5023 are not in SIS; units (3 each) taken from the scheme course list.",
+    "PDF prints the EE Robotics Group as 'AIR5021, 5023ECE3040' (missing comma); read as AIR5021, AIR5023, ECE3040 (matches the Chinese text and course list).",
+    "Elective parts (a) and (b) are one units block with min-unit limits for (a) and (b), so the pattern's 'any elective course' items can point at one block."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "code": "AIE4901",
+  "summary": "Capstone project I: a year-long individual or team project with a supervisor, ending in a thesis-style report.",
+  "topics": [
+    "research-project"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "AIE3902",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE3007"
+    ]
+  ],
+  "intensity": {
+    "math": 2,
+    "coding": 4,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Start talking to possible supervisors in Year 3"
+    ],
+    "resources": []
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

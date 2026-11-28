@@ -1,0 +1,74 @@
+{
+  "code": "DDA4250",
+  "summary": "Mathematical theory of deep learning: neural network calculus, approximation results, and optimisation and generalisation theory.",
+  "topics": [
+    "deep-learning",
+    "optimization"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "MAT2040",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2041",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT2042",
+      "kind": "inferred",
+      "note": "one of MAT2040 / MAT2041 / MAT2042"
+    },
+    {
+      "code": "MAT3007",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE3007"
+    ],
+    [
+      "MAT2040",
+      "MAT2041",
+      "MAT2042"
+    ]
+  ],
+  "intensity": {
+    "math": 5,
+    "coding": 1,
+    "theory": 5
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Real analysis style reasoning, probability"
+    ],
+    "resources": [
+      {
+        "title": "Mathematics for Machine Learning (free book)",
+        "url": "https://mml-book.github.io/"
+      },
+      {
+        "title": "Dive into Deep Learning (free, with code)",
+        "url": "https://d2l.ai/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

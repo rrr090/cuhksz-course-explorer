@@ -1,0 +1,105 @@
+{
+  "format": 1,
+  "id": "stat",
+  "programme": "Statistics",
+  "school": "SDS",
+  "kind": "single",
+  "cohort": "2026-27 and thereafter",
+  "updated": "2026-07-20",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-08/study_scheme_-_stat_2026-27_and_thereafter_3rd2026_20260720_0.pdf",
+  "variant_label": null,
+  "variants": [
+    {
+      "id": "default",
+      "label": "Statistics",
+      "total_units": 71,
+      "blocks": [
+        {
+          "id": "school-package", "label": "School Package", "units": 23, "rule": "all",
+          "courses": [["CSC1001"], ["CSC1002"], ["DDA1000"], ["DDA2001"], ["MAT1001", "MAT1011"], ["MAT1002", "MAT1012"],
+                      ["MAT2041", "MAT2041A"], ["PHY1001"], ["STA2001H", "STA2001"]]
+        },
+        {
+          "id": "required", "label": "Required Courses", "units": 18, "rule": "all",
+          "courses": [["MAT2050"], ["MAT3007", "MAT3007H"], ["STA2002H", "STA2002"], ["STA3005"], ["STA3020"], ["STA3042"]]
+        },
+        {
+          "id": "electives", "label": "Elective Courses", "units": 30, "rule": "units",
+          "note": "30 units from the five stream lists and the complementary electives; at least 3 courses must come from one stream (depth requirement)",
+          "courses": [["DDA3005"], ["DDA4002"], ["DDA4080"], ["MAT2002"], ["MAT3006"], ["MAT3040"], ["MAT3220"], ["MAT3280"],
+                      ["STA4001", "STA4001H"], ["STA4100"],
+                      ["DDA4010"], ["STA3001"], ["STA3006"], ["STA3007"], ["STA3030"], ["STA4002"], ["STA4003"], ["STA4005"],
+                      ["STA4030"], ["STA4041"], ["STA4102"],
+                      ["BIM2005"], ["BIM3001"], ["BIM3007"], ["BIM3009"], ["BIO1008"], ["STA4012"], ["STA4606"],
+                      ["DDA3600"], ["ECO3211"], ["FIN3380"], ["FMA4200"], ["FMA4800"], ["RMS4001"], ["RMS4050"], ["RMS4060"],
+                      ["STA4020"],
+                      ["CSC3002"], ["CSC3100"], ["CSC4120", "CSC4120H"], ["DDA3020", "DDA3020H"], ["DDA4220"],
+                      ["CSC3001"], ["CSC3170"], ["CSC4801"], ["DDA4210"], ["DDA4230"], ["DDA4240"], ["DDA4250"], ["DDA4260"],
+                      ["ECE2050"], ["ECO3121"], ["FIN2010"], ["FIN2020"], ["FIN3080"], ["FIN3210"], ["FIN4110"], ["FIN4120"],
+                      ["STA4010"], ["STA4011"]]
+        },
+        {
+          "id": "depth", "label": "Elective Courses: depth requirement", "units": 0, "rule": "text",
+          "note": "At least 3 of the elective courses must come from any one stream (Mathematical Statistics, Statistical Methodology, Biostatistics & Bioinformatics, Financial Statistics, or Computing & Machine Learning); complementary electives do not count."
+        }
+      ]
+    }
+  ],
+  "specializations": [
+    {
+      "id": "math-stat", "label": "Mathematical Statistics Stream", "min_count": 4,
+      "note": "Optional; at most one stream, declared at the expected graduation term.",
+      "courses": [["DDA3005"], ["DDA4002"], ["DDA4080"], ["MAT2002"], ["MAT3006"], ["MAT3040"], ["MAT3220"], ["MAT3280"],
+                  ["STA4001", "STA4001H"], ["STA4100"]]
+    },
+    {
+      "id": "stat-method", "label": "Statistical Methodology Stream", "min_count": 4,
+      "note": "Optional; at most one stream, declared at the expected graduation term.",
+      "courses": [["DDA4010"], ["DDA4080"], ["STA3001"], ["STA3006"], ["STA3007"], ["STA3030"], ["STA4002"], ["STA4003"],
+                  ["STA4005"], ["STA4030"], ["STA4041"], ["STA4102"]]
+    },
+    {
+      "id": "biostat", "label": "Biostatistics & Bioinformatics Stream", "min_count": 4,
+      "note": "Optional; at most one stream, declared at the expected graduation term.",
+      "courses": [["BIM2005"], ["BIM3001"], ["BIM3007"], ["BIM3009"], ["BIO1008"], ["DDA4010"], ["DDA4080"], ["STA4005"],
+                  ["STA4012"], ["STA4030"], ["STA4041"], ["STA4102"], ["STA4606"]]
+    },
+    {
+      "id": "fin-stat", "label": "Financial Statistics Stream", "min_count": 4,
+      "note": "Optional; at most one stream, declared at the expected graduation term.",
+      "courses": [["DDA3600"], ["DDA4010"], ["DDA4080"], ["ECO3211"], ["FIN3380"], ["FMA4200"], ["FMA4800"], ["MAT2002"],
+                  ["RMS4001"], ["RMS4050"], ["RMS4060"], ["STA4003"], ["STA4020"], ["STA4041"]]
+    },
+    {
+      "id": "computing-ml", "label": "Computing & Machine Learning Stream", "min_count": 4,
+      "note": "Optional; at most one stream, declared at the expected graduation term.",
+      "courses": [["CSC3002"], ["CSC3100"], ["CSC4120", "CSC4120H"], ["DDA3020", "DDA3020H"], ["DDA4010"], ["DDA4080"],
+                  ["DDA4220"]]
+    }
+  ],
+  "pattern": {
+    "default": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CSC1001"], ["DDA1000"], ["MAT1001", "MAT1011"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["CSC1002"], ["DDA2001"], ["MAT1002", "MAT1012"], ["MAT2041", "MAT2041A"]]}]},
+      {"term": "Y2 T1", "items": [{"block": "school-package", "courses": [["PHY1001"], ["STA2001H"]]},
+                                  {"block": "required", "courses": [["MAT2050"]]}]},
+      {"term": "Y2 T2", "items": [{"block": "required", "courses": [["MAT3007", "MAT3007H"], ["STA2002H"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One elective course"}]},
+      {"term": "Y3 T1", "items": [{"block": "required", "courses": [["STA3042"]]},
+                                  {"block": "electives", "count": 2, "units": 6, "note": "Two elective courses"}]},
+      {"term": "Y3 T2", "items": [{"block": "required", "courses": [["STA3005"], ["STA3020"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One elective course"}]},
+      {"term": "Y4 T1", "items": [{"block": "electives", "count": 3, "units": 9, "note": "Three elective courses"}]},
+      {"term": "Y4 T2", "items": [{"block": "electives", "count": 3, "units": 9, "note": "Three elective courses"}]}
+    ]
+  },
+  "units": {"STA3042": 3},
+  "notes": [
+    "STA2001 may replace STA2001H and STA2002 may replace STA2002H, but Statistics students are recommended to take the H versions.",
+    "All School Package, Major Required and Major Elective courses except BIO1008 and PHY1001 count toward the major GPA."
+  ],
+  "review": [
+    "Depth requirement (at least 3 elective courses from any one of the five streams) is mandatory but cannot be checked automatically; kept as a 0-unit text block.",
+    "STA3042 (Major Required) is not in SIS (likely a new course); its 3 units are taken from the Recommended Course Pattern (Y3 T1, 3 units) and the 18-unit Required total."
+  ]
+}

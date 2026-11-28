@@ -1,0 +1,99 @@
+{
+  "format": 1,
+  "id": "phm",
+  "programme": "Pharmaceutical Science",
+  "school": "MED",
+  "kind": "single",
+  "cohort": "2023-24 and thereafter",
+  "updated": "2025-09-07",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2025-09/Study%20Scheme%20-%20PHM_2023-24%20and%20thereafter_Circular%28AB2025_C047%29_0.pdf",
+  "variant_label": null,
+  "variants": [
+    {
+      "id": "default",
+      "label": "Pharmaceutical Science",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 16,
+          "rule": "all",
+          "courses": [["BIO1001"], ["CHM1001"], ["CSC1001"], ["CSC1002"], ["MAT1001"], ["PHY1001"]]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 54,
+          "rule": "all",
+          "courses": [
+            ["BIO2001"], ["BIO2004"], ["BIO2101"], ["BME2001"], ["CHM2110"], ["CHM2118"], ["CHM2317"], ["CHM2338"],
+            ["PHM2002"], ["PHM2003"], ["PHM2004"], ["PHM2005"], ["PHM2006"], ["PHM2010"], ["PHM3001"], ["PHM3002"],
+            ["PHM3003"], ["PHM3006"], ["PHM3015"], ["PHM4001"], ["PHM4003"]
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 2,
+          "rule": "units",
+          "note": "2 units from the list",
+          "courses": [
+            ["BIM2005"], ["BIM3007"], ["BIM3008"], ["BIM3009"], ["BIM3010"], ["BIM3014"], ["BIM3019"], ["BIO2002"],
+            ["BIO3201"], ["BIO3901"], ["BIO3902"], ["BIO3903"], ["BIO3904"], ["BIO4102"], ["BIO4203"], ["BIO4204"],
+            ["BIO4205"], ["BME4006"], ["BME4007"], ["BME4009"], ["BME4011"], ["MSE4005"], ["PHM3005"], ["PHM3008"],
+            ["PHM3017"], ["PHM3018"]
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "default": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CHM1001"], ["CSC1001"], ["MAT1001"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["BIO1001"], ["CSC1002"], ["PHY1001"]]}]},
+      {
+        "term": "Y2 T1",
+        "items": [
+          {"block": "required", "courses": [["BIO2001"], ["BIO2101"], ["CHM2110"], ["CHM2317"], ["PHM2010"]]}
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {"block": "required", "courses": [["BIO2004"], ["BME2001"], ["PHM2002"], ["PHM2005"]]}
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {"block": "required", "courses": [["CHM2338"], ["PHM2004"], ["PHM2006"], ["PHM3002"]]}
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {"block": "required", "courses": [["CHM2118"], ["PHM2003"], ["PHM3001"], ["PHM3006"], ["PHM3015"]]}
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {"block": "required", "courses": [["PHM3003"], ["PHM4003"]]},
+          {"block": "electives", "units": 2, "note": "0-2 units of Major Electives"}
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {"block": "required", "courses": [["PHM4001"]]},
+          {"block": "electives", "units": 2, "note": "0-2 units of Major Electives"}
+        ]
+      }
+    ]
+  },
+  "units": {},
+  "notes": ["All Major Required and Major Elective courses at 2000 level and above count toward the major GPA."],
+  "review": ["Pattern elective slots are 0-2 units each; 'units' holds the upper bound and the note the range."]
+}

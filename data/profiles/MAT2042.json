@@ -1,0 +1,43 @@
+{
+  "code": "MAT2042",
+  "summary": "Honours linear algebra: vector spaces and linear maps with proofs, diagonalisation, Jordan form, matrix exponential, and the spectral theorem.",
+  "topics": [
+    "linear-algebra"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 5,
+    "coding": 0,
+    "theory": 5
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Proof-writing practice",
+      "3Blue1Brown linear algebra for intuition"
+    ],
+    "resources": [
+      {
+        "title": "3Blue1Brown: Essence of Linear Algebra",
+        "url": "https://www.3blue1brown.com/topics/linear-algebra"
+      },
+      {
+        "title": "Book of Proof (Hammack, free)",
+        "url": "https://www.people.vcu.edu/~rhammack/BookOfProof/"
+      },
+      {
+        "title": "MIT OCW 18.06 Linear Algebra (Strang)",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

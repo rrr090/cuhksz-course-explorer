@@ -1,0 +1,102 @@
+{
+  "format": 1,
+  "id": "dsbdt",
+  "programme": "Data Science and Big Data Technology",
+  "school": "SDS",
+  "kind": "single",
+  "cohort": "2026-27 and thereafter",
+  "updated": "2026-07-20",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-08/study_scheme_-_dsbdt_2026-27_and_thereafter_3rd2026_20260720_0.pdf",
+  "variant_label": null,
+  "variants": [
+    {
+      "id": "default",
+      "label": "Data Science and Big Data Technology",
+      "total_units": 71,
+      "blocks": [
+        {
+          "id": "school-package", "label": "School Package", "units": 23, "rule": "all",
+          "courses": [["CSC1001"], ["CSC1002"], ["DDA1000"], ["DDA2001"], ["MAT1001", "MAT1011"], ["MAT1002", "MAT1012"],
+                      ["MAT2041", "MAT2041A"], ["PHY1001"], ["STA2001", "STA2001H"]]
+        },
+        {
+          "id": "required", "label": "Required Courses", "units": 18, "rule": "all",
+          "courses": [["CSC3100"], ["DDA3020", "DDA3020H"], ["DDA4002"], ["MAT3007", "MAT3007H"], ["STA2002", "STA2002H"],
+                      ["STA4001", "STA4001H"]]
+        },
+        {
+          "id": "electives", "label": "Elective Courses", "units": 30, "rule": "units",
+          "note": "30 units from the five stream lists, with up to two courses below 3000 level",
+          "courses": [["CSC3001"], ["DDA3003"], ["DDA3005"], ["DDA4007"], ["DDA4010"], ["DDA4080"], ["DDA4210"], ["DDA4230"],
+                      ["DDA4240"], ["DDA4250"], ["DDA4320"], ["MAT2002"], ["MAT2050"], ["MAT3220"], ["MAT3280"], ["STA3020"],
+                      ["STA3005"],
+                      ["ECO3121"], ["ECO3160"], ["ECO3211"], ["ECO4121"], ["FIN3080"], ["FMA4200"], ["FMA4800"], ["STA4002"],
+                      ["STA4003"], ["STA4020"],
+                      ["DDA4260"], ["DMS2030"], ["DMS3210"], ["DMS4010"], ["DMS4031"], ["MGT2020"], ["MKT4220"],
+                      ["BIM2005"], ["BIM2006"], ["BIM3001"], ["BIM3007"], ["BIM3009"], ["BIO1008"], ["BIO3204"], ["BIO3213"],
+                      ["STA4012"],
+                      ["CSC2003"], ["CSC3002"], ["CSC3050"], ["CSC3150"], ["CSC3160"], ["CSC3170"], ["CSC4001"], ["CSC4005"],
+                      ["CSC4010"], ["CSC4107"], ["CSC4120", "CSC4120H"], ["CSC4140"], ["CSC4150"], ["CSC4160"], ["CSC4170"],
+                      ["CSC4801"], ["DDA4220"], ["DDA4310"], ["ERG3010"]],
+          "limits": [
+            {"label": "below 3000 level", "max_count": 2, "patterns": ["^[A-Z]+[12]\\d{3}"]}
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [
+    {
+      "id": "methodology-theory", "label": "Methodology and Theory Stream", "min_count": 4,
+      "note": "Optional; at most one stream, declared at the expected graduation term.",
+      "courses": [["CSC3001"], ["DDA3003"], ["DDA3005"], ["DDA4007"], ["DDA4010"], ["DDA4080"], ["DDA4210"], ["DDA4230"],
+                  ["DDA4240"], ["DDA4250"], ["DDA4320"], ["MAT2002"], ["MAT2050"], ["MAT3220"], ["MAT3280"], ["STA3020"],
+                  ["STA3005"]]
+    },
+    {
+      "id": "finance-economics", "label": "Finance and Economics Stream", "min_count": 4,
+      "note": "Optional; at most one stream, declared at the expected graduation term.",
+      "courses": [["DDA4080"], ["ECO3121"], ["ECO3160"], ["ECO3211"], ["ECO4121"], ["FIN3080"], ["FMA4200"], ["FMA4800"],
+                  ["STA4002"], ["STA4003"], ["STA4020"]]
+    },
+    {
+      "id": "operations-management", "label": "Operations Management Stream", "min_count": 4,
+      "note": "Optional; at most one stream, declared at the expected graduation term.",
+      "courses": [["DDA4080"], ["DDA4260"], ["DMS2030"], ["DMS3210"], ["DMS4010"], ["DMS4031"], ["ECO3160"], ["MGT2020"],
+                  ["MKT4220"]]
+    },
+    {
+      "id": "life-science", "label": "Life Science Stream", "min_count": 4,
+      "note": "Optional; at most one stream, declared at the expected graduation term.",
+      "courses": [["BIM2005"], ["BIM2006"], ["BIM3001"], ["BIM3007"], ["BIM3009"], ["BIO1008"], ["BIO3204"], ["BIO3213"],
+                  ["DDA4080"], ["STA4012"]]
+    },
+    {
+      "id": "computing", "label": "Computing Stream", "min_count": 4,
+      "note": "Optional; at most one stream, declared at the expected graduation term.",
+      "courses": [["CSC2003"], ["CSC3001"], ["CSC3002"], ["CSC3050"], ["CSC3150"], ["CSC3160"], ["CSC3170"], ["CSC4001"],
+                  ["CSC4005"], ["CSC4010"], ["CSC4107"], ["CSC4120", "CSC4120H"], ["CSC4140"], ["CSC4150"], ["CSC4160"],
+                  ["CSC4170"], ["CSC4801"], ["DDA4080"], ["DDA4220"], ["DDA4310"], ["ERG3010"]]
+    }
+  ],
+  "pattern": {
+    "default": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CSC1001"], ["DDA1000"], ["MAT1001", "MAT1011"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["CSC1002"], ["DDA2001"], ["MAT1002", "MAT1012"], ["MAT2041", "MAT2041A"]]}]},
+      {"term": "Y2 T1", "items": [{"block": "school-package", "courses": [["PHY1001"], ["STA2001", "STA2001H"]]},
+                                  {"block": "required", "courses": [["CSC3100"]]}]},
+      {"term": "Y2 T2", "items": [{"block": "required", "courses": [["DDA3020", "DDA3020H"], ["MAT3007", "MAT3007H"], ["STA2002", "STA2002H"]]}]},
+      {"term": "Y3 T1", "items": [{"block": "required", "courses": [["STA4001", "STA4001H"]]},
+                                  {"block": "electives", "count": 2, "units": 6, "note": "Two elective courses"}]},
+      {"term": "Y3 T2", "items": [{"block": "required", "courses": [["DDA4002"]]},
+                                  {"block": "electives", "count": 2, "units": 6, "note": "Two elective courses"}]},
+      {"term": "Y4 T1", "items": [{"block": "electives", "count": 3, "units": 9, "note": "Three elective courses"}]},
+      {"term": "Y4 T2", "items": [{"block": "electives", "count": 3, "units": 9, "note": "Three elective courses"}]}
+    ]
+  },
+  "units": {},
+  "notes": [
+    "All School Package courses (except PHY1001), Major Required and Major Elective courses count toward the major GPA."
+  ],
+  "review": []
+}

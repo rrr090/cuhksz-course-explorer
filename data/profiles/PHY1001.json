@@ -1,0 +1,45 @@
+{
+  "code": "PHY1001",
+  "summary": "Calculus-based mechanics: kinematics, Newton's laws, work and energy, momentum, rotation, oscillations and gravitation.",
+  "topics": [
+    "physics"
+  ],
+  "prereqs": [
+    {
+      "code": "MAT1001",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 3,
+    "coding": 0,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Derivatives and basic integrals",
+      "Vectors and free-body diagrams"
+    ],
+    "resources": [
+      {
+        "title": "OpenStax University Physics vol. 1",
+        "url": "https://openstax.org/details/books/university-physics-volume-1"
+      },
+      {
+        "title": "The Feynman Lectures on Physics (free online)",
+        "url": "https://www.feynmanlectures.caltech.edu/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

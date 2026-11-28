@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · CUHK-SZ Course Explorer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+  <button class="ghost small login-lang" type="button" id="lang-toggle">中文</button>
+  <main class="login-card">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 11h14M9 16h14M9 21h9"/></svg></span>
+    <h1>CUHK-SZ Course Explorer</h1>
+    <p class="muted">Browse every course, plan your terms, and get next-semester suggestions.
+      For CUHK-Shenzhen students and staff only.</p>
+
+    <form id="step-email">
+      <label class="field">Campus email
+        <input id="email" type="email" autocomplete="email" required placeholder="123090000@link.cuhk.edu.cn">
+      </label>
+      <button type="submit">Send login code</button>
+    </form>
+
+    <form id="step-code" hidden>
+      <p>We sent a 6-digit code to <b id="sent-to"></b>. It expires in 10 minutes.</p>
+      <label class="field">Code
+        <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required placeholder="123456">
+      </label>
+      <button type="submit">Sign in</button>
+      <button type="button" class="ghost" id="back">Use another email</button>
+    </form>
+
+    <p id="msg" class="login-msg" role="status"></p>
+    <p class="muted small">A student project, not an official university service. Course data comes from the
+      SIS course catalogue and may be out of date: always check SIS before you enrol.</p>
+  </main>
+  <script type="module" src="login.js"></script>
+</body>
+</html>

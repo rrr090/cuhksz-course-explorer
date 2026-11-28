@@ -1,0 +1,52 @@
+{
+  "code": "FIN3090",
+  "summary": "AI applications in finance: trading, credit, risk management and fintech with ML.",
+  "topics": [
+    "finance",
+    "machine-learning"
+  ],
+  "prereqs": [
+    {
+      "code": "FIN2010",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "AIE3007",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "FIN2010"
+    ]
+  ],
+  "intensity": {
+    "math": 3,
+    "coding": 3,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "OpenStax Principles of Finance",
+        "url": "https://openstax.org/details/books/principles-finance"
+      },
+      {
+        "title": "An Introduction to Statistical Learning (with Python), free",
+        "url": "https://www.statlearning.com/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

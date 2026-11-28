@@ -1,0 +1,33 @@
+{
+  "code": "CSC4130",
+  "summary": "Introduction to human-computer interaction: principles and theories of HCI, user research, prototyping and evaluation. No prior HCI or psychology needed.",
+  "topics": [
+    "hci",
+    "cognition"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 2,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "Nielsen Norman Group articles on UX",
+        "url": "https://www.nngroup.com/articles/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

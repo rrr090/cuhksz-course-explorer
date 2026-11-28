@@ -1,0 +1,3255 @@
+{
+ "format": 1,
+ "id": "x-asei",
+ "programme": "X & Aerospace Science and Earth Informatics Double Major Programme",
+ "school": "X",
+ "kind": "x-double",
+ "cohort": "2026-27 and thereafter",
+ "updated": "2026-07-20",
+ "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-08/xasei_study_scheme_for_cuhksz_2026-27_and_thereafter_3rd2026_20260720_0.pdf",
+ "variant_label": "1st Major",
+ "variants": [
+  {
+   "id": "dsbdt",
+   "label": "Data Science and Big Data Technology",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "courses": [
+      [
+       "CSC1001"
+      ],
+      [
+       "MAT1001"
+      ],
+      [
+       "URM2010"
+      ]
+     ]
+    },
+    {
+     "id": "1st-required",
+     "label": "1st Major: Required Courses",
+     "units": 18,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "CSC3100"
+      ],
+      [
+       "DDA3020"
+      ],
+      [
+       "MAT1002"
+      ],
+      [
+       "MAT3007"
+      ],
+      [
+       "STA2001"
+      ],
+      [
+       "STA2002"
+      ]
+     ]
+    },
+    {
+     "id": "1st-research",
+     "label": "1st Major: Research Component",
+     "units": 3,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "CSC4051",
+       "DDA4080",
+       "STA4050"
+      ]
+     ]
+    },
+    {
+     "id": "1st-electives",
+     "label": "1st Major: Elective Courses",
+     "units": 27,
+     "rule": "units",
+     "group": "1st major",
+     "note": "27 units from the list in item 2(a)(iii)",
+     "courses": [
+      [
+       "CSC1002"
+      ],
+      [
+       "CSC2003"
+      ],
+      [
+       "CSC3001"
+      ],
+      [
+       "CSC3150"
+      ],
+      [
+       "CSC3170"
+      ],
+      [
+       "CSC4107"
+      ],
+      [
+       "CSC4120"
+      ],
+      [
+       "CSC4160"
+      ],
+      [
+       "DDA3003"
+      ],
+      [
+       "DDA3005"
+      ],
+      [
+       "DDA4002"
+      ],
+      [
+       "DDA4010"
+      ],
+      [
+       "DDA4210"
+      ],
+      [
+       "DDA4220"
+      ],
+      [
+       "DDA4230"
+      ],
+      [
+       "DDA4240"
+      ],
+      [
+       "DDA4250"
+      ],
+      [
+       "DDA4260"
+      ],
+      [
+       "DDA4310"
+      ],
+      [
+       "DDA4320"
+      ],
+      [
+       "MAT2050"
+      ],
+      [
+       "MAT3220"
+      ],
+      [
+       "MAT3280"
+      ],
+      [
+       "STA3001"
+      ],
+      [
+       "STA3005"
+      ],
+      [
+       "STA3020"
+      ],
+      [
+       "STA4001"
+      ],
+      [
+       "STA4002"
+      ],
+      [
+       "STA4003"
+      ],
+      [
+       "STA4020"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-required",
+     "label": "2nd Major: Required Courses",
+     "units": 18,
+     "rule": "all",
+     "group": "2nd major",
+     "note": "Item 3(a)(i); taught by CUHK",
+     "courses": [
+      [
+       "ASEI2010"
+      ],
+      [
+       "ASEI3010"
+      ],
+      [
+       "ENGG1120"
+      ],
+      [
+       "GRMD2104"
+      ],
+      [
+       "GRMD2105"
+      ],
+      [
+       "PHYS1110",
+       "PHYS1111"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-field-trips",
+     "label": "2nd Major: Required Courses (Field Trips)",
+     "units": 3,
+     "rule": "units",
+     "group": "2nd major",
+     "note": "Item 3(a)(ii): 3 units from the field-trip list",
+     "courses": [
+      [
+       "ASEI1090"
+      ],
+      [
+       "ASEI2090"
+      ],
+      [
+       "COOP1001"
+      ],
+      [
+       "COOP2001"
+      ],
+      [
+       "EESC1009"
+      ],
+      [
+       "EESC2009"
+      ],
+      [
+       "EESC2119"
+      ],
+      [
+       "EESC2129"
+      ],
+      [
+       "EESC2909"
+      ],
+      [
+       "EESC3900"
+      ],
+      [
+       "GRMD2111"
+      ],
+      [
+       "MAEG2050"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-electives",
+     "label": "2nd Major: Elective Courses",
+     "units": 12,
+     "rule": "units",
+     "group": "2nd major",
+     "note": "12 units from area 3(b)(i) (CUHK(SZ) or CUHK courses); at least 6 units at 3000 level or above, including at least 3 units at 4000 level",
+     "courses": [
+      [
+       "CHM1001"
+      ],
+      [
+       "ECE2001"
+      ],
+      [
+       "ECE2050"
+      ],
+      [
+       "ECE4010"
+      ],
+      [
+       "MAT2001"
+      ],
+      [
+       "PHY1010"
+      ],
+      [
+       "PHY2020"
+      ],
+      [
+       "PHY2650"
+      ],
+      [
+       "PHY3650"
+      ],
+      [
+       "URM3030"
+      ],
+      [
+       "URM3120"
+      ],
+      [
+       "URM4020"
+      ],
+      [
+       "ASEI3020"
+      ],
+      [
+       "ASEI4010"
+      ],
+      [
+       "EEEN2020"
+      ],
+      [
+       "EEEN3020"
+      ],
+      [
+       "EEEN4010"
+      ],
+      [
+       "EESC2020"
+      ],
+      [
+       "ENGG1310"
+      ],
+      [
+       "GRMD2106"
+      ],
+      [
+       "MAEG1020"
+      ],
+      [
+       "MAEG3060"
+      ],
+      [
+       "PHYS1712"
+      ],
+      [
+       "PHYS2051"
+      ],
+      [
+       "PHYS2401"
+      ],
+      [
+       "PHYS4061"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "3000 level or above",
+       "min_units": 6,
+       "patterns": [
+        "^[A-Z]+[3-9]\\d{3}"
+       ]
+      },
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "um",
+   "label": "Urban Management",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "courses": [
+      [
+       "CSC1001"
+      ],
+      [
+       "MAT1001"
+      ],
+      [
+       "URM2010"
+      ]
+     ]
+    },
+    {
+     "id": "1st-required",
+     "label": "1st Major: Required Courses",
+     "units": 30,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "URM2020"
+      ],
+      [
+       "URM2030"
+      ],
+      [
+       "URM3010"
+      ],
+      [
+       "URM3020"
+      ],
+      [
+       "URM3030"
+      ],
+      [
+       "URM3040"
+      ],
+      [
+       "URM4010"
+      ],
+      [
+       "URM4020"
+      ],
+      [
+       "URM4030"
+      ],
+      [
+       "URM4150"
+      ]
+     ]
+    },
+    {
+     "id": "1st-research",
+     "label": "1st Major: Research Component",
+     "units": 3,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "URM4050"
+      ]
+     ]
+    },
+    {
+     "id": "1st-electives",
+     "label": "1st Major: Elective Courses",
+     "units": 15,
+     "rule": "units",
+     "group": "1st major",
+     "note": "15 units from the list in item 2(b)(iii)",
+     "courses": [
+      [
+       "ECO4001"
+      ],
+      [
+       "GLB3060"
+      ],
+      [
+       "URM3050"
+      ],
+      [
+       "URM3110"
+      ],
+      [
+       "URM3120"
+      ],
+      [
+       "URM3130"
+      ],
+      [
+       "URM3140"
+      ],
+      [
+       "URM4110"
+      ],
+      [
+       "URM4120"
+      ],
+      [
+       "URM4140"
+      ],
+      [
+       "URM4160"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-required",
+     "label": "2nd Major: Required Courses",
+     "units": 18,
+     "rule": "all",
+     "group": "2nd major",
+     "note": "Item 3(a)(i); taught by CUHK",
+     "courses": [
+      [
+       "ASEI2010"
+      ],
+      [
+       "ASEI3010"
+      ],
+      [
+       "ENGG1120"
+      ],
+      [
+       "GRMD2104"
+      ],
+      [
+       "GRMD2105"
+      ],
+      [
+       "PHYS1110",
+       "PHYS1111"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-field-trips",
+     "label": "2nd Major: Required Courses (Field Trips)",
+     "units": 3,
+     "rule": "units",
+     "group": "2nd major",
+     "note": "Item 3(a)(ii): 3 units from the field-trip list",
+     "courses": [
+      [
+       "ASEI1090"
+      ],
+      [
+       "ASEI2090"
+      ],
+      [
+       "COOP1001"
+      ],
+      [
+       "COOP2001"
+      ],
+      [
+       "EESC1009"
+      ],
+      [
+       "EESC2009"
+      ],
+      [
+       "EESC2119"
+      ],
+      [
+       "EESC2129"
+      ],
+      [
+       "EESC2909"
+      ],
+      [
+       "EESC3900"
+      ],
+      [
+       "GRMD2111"
+      ],
+      [
+       "MAEG2050"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-electives",
+     "label": "2nd Major: Elective Courses",
+     "units": 12,
+     "rule": "units",
+     "group": "2nd major",
+     "note": "12 units from area 3(b)(ii) (CUHK(SZ) or CUHK courses); at least 6 units at 3000 level or above, including at least 3 units at 4000 level",
+     "courses": [
+      [
+       "CHM1001"
+      ],
+      [
+       "CSC1002"
+      ],
+      [
+       "DDA3005"
+      ],
+      [
+       "DDA3020"
+      ],
+      [
+       "DDA4220"
+      ],
+      [
+       "ECE2001"
+      ],
+      [
+       "ECE2050"
+      ],
+      [
+       "ECE3060"
+      ],
+      [
+       "ECE4010"
+      ],
+      [
+       "ENE3004"
+      ],
+      [
+       "ENE3005"
+      ],
+      [
+       "ENE3006"
+      ],
+      [
+       "ENE3050"
+      ],
+      [
+       "ENE4007"
+      ],
+      [
+       "ENE4008"
+      ],
+      [
+       "MAT1002"
+      ],
+      [
+       "MAT2001"
+      ],
+      [
+       "MAT3007"
+      ],
+      [
+       "PHY1010"
+      ],
+      [
+       "PHY2002"
+      ],
+      [
+       "PHY2020"
+      ],
+      [
+       "PHY2610"
+      ],
+      [
+       "PHY2650"
+      ],
+      [
+       "PHY3002"
+      ],
+      [
+       "PHY3110"
+      ],
+      [
+       "PHY3240"
+      ],
+      [
+       "PHY3410"
+      ],
+      [
+       "PHY3650"
+      ],
+      [
+       "PHY3710"
+      ],
+      [
+       "PHY3810"
+      ],
+      [
+       "PHY3820"
+      ],
+      [
+       "PHY3950"
+      ],
+      [
+       "PHY3960"
+      ],
+      [
+       "PHY4001"
+      ],
+      [
+       "PHY4510"
+      ],
+      [
+       "ASEI3020"
+      ],
+      [
+       "ASEI4010"
+      ],
+      [
+       "CHEM1072"
+      ],
+      [
+       "EEEN2020"
+      ],
+      [
+       "EEEN3020"
+      ],
+      [
+       "EEEN4010"
+      ],
+      [
+       "EEEN4070"
+      ],
+      [
+       "EESC2010"
+      ],
+      [
+       "EESC2020"
+      ],
+      [
+       "EESC2030"
+      ],
+      [
+       "EESC3020"
+      ],
+      [
+       "EESC3200"
+      ],
+      [
+       "EESC3220"
+      ],
+      [
+       "EESC4550"
+      ],
+      [
+       "ENGG1310"
+      ],
+      [
+       "GRMD2106"
+      ],
+      [
+       "MAEG1020"
+      ],
+      [
+       "PHYS1712"
+      ],
+      [
+       "PHYS2401"
+      ],
+      [
+       "PHYS2711"
+      ],
+      [
+       "PHYS3022"
+      ],
+      [
+       "PHYS4041"
+      ],
+      [
+       "PHYS4061"
+      ],
+      [
+       "PHYS4420"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "3000 level or above",
+       "min_units": 6,
+       "patterns": [
+        "^[A-Z]+[3-9]\\d{3}"
+       ]
+      },
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ece",
+   "label": "Electrical and Computer Engineering",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "courses": [
+      [
+       "CSC1001"
+      ],
+      [
+       "MAT1001"
+      ],
+      [
+       "URM2010"
+      ]
+     ]
+    },
+    {
+     "id": "1st-required",
+     "label": "1st Major: Required Courses",
+     "units": 18,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "ECE2001"
+      ],
+      [
+       "ECE2050"
+      ],
+      [
+       "ECE3001"
+      ],
+      [
+       "ECE3050"
+      ],
+      [
+       "MAT1002"
+      ],
+      [
+       "STA2001"
+      ]
+     ]
+    },
+    {
+     "id": "1st-research",
+     "label": "1st Major: Research Component",
+     "units": 3,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "ERG4902"
+      ]
+     ]
+    },
+    {
+     "id": "1st-electives",
+     "label": "1st Major: Elective Courses",
+     "units": 27,
+     "rule": "units",
+     "group": "1st major",
+     "note": "27 units from the list in item 2(c)(iii)",
+     "courses": [
+      [
+       "CSC3002"
+      ],
+      [
+       "CSC3050"
+      ],
+      [
+       "CSC3100"
+      ],
+      [
+       "CSC3150"
+      ],
+      [
+       "CSC3180"
+      ],
+      [
+       "CSC4001"
+      ],
+      [
+       "CSC4005"
+      ],
+      [
+       "CSC4008"
+      ],
+      [
+       "CSC4120"
+      ],
+      [
+       "DDA3020"
+      ],
+      [
+       "ECE1810"
+      ],
+      [
+       "ECE2810"
+      ],
+      [
+       "ECE3060"
+      ],
+      [
+       "ECE3080"
+      ],
+      [
+       "ECE3201"
+      ],
+      [
+       "ECE3202"
+      ],
+      [
+       "ECE3280"
+      ],
+      [
+       "ECE3510"
+      ],
+      [
+       "ECE3810"
+      ],
+      [
+       "ECE4002"
+      ],
+      [
+       "ECE4003"
+      ],
+      [
+       "ECE4010"
+      ],
+      [
+       "ECE4011"
+      ],
+      [
+       "ECE4016"
+      ],
+      [
+       "ECE4050"
+      ],
+      [
+       "ECE4102"
+      ],
+      [
+       "ECE4152"
+      ],
+      [
+       "ECE4213"
+      ],
+      [
+       "ECE4300"
+      ],
+      [
+       "ECE4512"
+      ],
+      [
+       "ECE4513"
+      ],
+      [
+       "ECE4520"
+      ],
+      [
+       "MAT3007"
+      ],
+      [
+       "MAT3350"
+      ],
+      [
+       "MAT4006"
+      ],
+      [
+       "MAT4007"
+      ],
+      [
+       "MAT4220"
+      ],
+      [
+       "STA4001"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-required",
+     "label": "2nd Major: Required Courses",
+     "units": 18,
+     "rule": "all",
+     "group": "2nd major",
+     "note": "Item 3(a)(i); taught by CUHK",
+     "courses": [
+      [
+       "ASEI2010"
+      ],
+      [
+       "ASEI3010"
+      ],
+      [
+       "ENGG1120"
+      ],
+      [
+       "GRMD2104"
+      ],
+      [
+       "GRMD2105"
+      ],
+      [
+       "PHYS1110",
+       "PHYS1111"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-field-trips",
+     "label": "2nd Major: Required Courses (Field Trips)",
+     "units": 3,
+     "rule": "units",
+     "group": "2nd major",
+     "note": "Item 3(a)(ii): 3 units from the field-trip list",
+     "courses": [
+      [
+       "ASEI1090"
+      ],
+      [
+       "ASEI2090"
+      ],
+      [
+       "COOP1001"
+      ],
+      [
+       "COOP2001"
+      ],
+      [
+       "EESC1009"
+      ],
+      [
+       "EESC2009"
+      ],
+      [
+       "EESC2119"
+      ],
+      [
+       "EESC2129"
+      ],
+      [
+       "EESC2909"
+      ],
+      [
+       "EESC3900"
+      ],
+      [
+       "GRMD2111"
+      ],
+      [
+       "MAEG2050"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-electives",
+     "label": "2nd Major: Elective Courses",
+     "units": 12,
+     "rule": "units",
+     "group": "2nd major",
+     "note": "12 units from area 3(b)(iii) (CUHK(SZ) or CUHK courses); at least 6 units at 3000 level or above, including at least 3 units at 4000 level",
+     "courses": [
+      [
+       "CHM1001"
+      ],
+      [
+       "CSC1002"
+      ],
+      [
+       "DDA3005"
+      ],
+      [
+       "DDA3020"
+      ],
+      [
+       "DDA4220"
+      ],
+      [
+       "ENE3004"
+      ],
+      [
+       "ENE3005"
+      ],
+      [
+       "ENE3006"
+      ],
+      [
+       "ENE3050"
+      ],
+      [
+       "ENE4007"
+      ],
+      [
+       "ENE4008"
+      ],
+      [
+       "MAT2001"
+      ],
+      [
+       "PHY1010"
+      ],
+      [
+       "PHY2002"
+      ],
+      [
+       "PHY2020"
+      ],
+      [
+       "PHY2610"
+      ],
+      [
+       "PHY2650"
+      ],
+      [
+       "PHY3002"
+      ],
+      [
+       "PHY3110"
+      ],
+      [
+       "PHY3240"
+      ],
+      [
+       "PHY3410"
+      ],
+      [
+       "PHY3650"
+      ],
+      [
+       "PHY3710"
+      ],
+      [
+       "PHY3810"
+      ],
+      [
+       "PHY3820"
+      ],
+      [
+       "PHY3950"
+      ],
+      [
+       "PHY3960"
+      ],
+      [
+       "PHY4001"
+      ],
+      [
+       "PHY4510"
+      ],
+      [
+       "STA2001"
+      ],
+      [
+       "URM3010"
+      ],
+      [
+       "URM3030"
+      ],
+      [
+       "URM3120"
+      ],
+      [
+       "URM4010"
+      ],
+      [
+       "URM4020"
+      ],
+      [
+       "URM4110"
+      ],
+      [
+       "URM4150"
+      ],
+      [
+       "ASEI3020"
+      ],
+      [
+       "ASEI4010"
+      ],
+      [
+       "CHEM1072"
+      ],
+      [
+       "EESC2010"
+      ],
+      [
+       "EESC2020"
+      ],
+      [
+       "EESC2030"
+      ],
+      [
+       "EESC3020"
+      ],
+      [
+       "EESC3200"
+      ],
+      [
+       "EESC3220"
+      ],
+      [
+       "EESC3800"
+      ],
+      [
+       "EESC4510"
+      ],
+      [
+       "EESC4540"
+      ],
+      [
+       "EESC4550"
+      ],
+      [
+       "GRMD2106"
+      ],
+      [
+       "GRMD2221"
+      ],
+      [
+       "GRMD2402"
+      ],
+      [
+       "GRMD2501"
+      ],
+      [
+       "GRMD3104"
+      ],
+      [
+       "GRMD3108"
+      ],
+      [
+       "GRMD4101"
+      ],
+      [
+       "MAEG1020"
+      ],
+      [
+       "MATH2550"
+      ],
+      [
+       "PHYS1712"
+      ],
+      [
+       "PHYS2401"
+      ],
+      [
+       "PHYS2711"
+      ],
+      [
+       "PHYS3022"
+      ],
+      [
+       "PHYS4041"
+      ],
+      [
+       "PHYS4061"
+      ],
+      [
+       "PHYS4420"
+      ],
+      [
+       "STAT1011"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "3000 level or above",
+       "min_units": 6,
+       "patterns": [
+        "^[A-Z]+[3-9]\\d{3}"
+       ]
+      },
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nese",
+   "label": "New Energy Science and Engineering",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "courses": [
+      [
+       "CSC1001"
+      ],
+      [
+       "MAT1001"
+      ],
+      [
+       "URM2010"
+      ]
+     ]
+    },
+    {
+     "id": "1st-required",
+     "label": "1st Major: Required Courses",
+     "units": 18,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "CHM1001"
+      ],
+      [
+       "ECE2001"
+      ],
+      [
+       "ENE3004"
+      ],
+      [
+       "ENE3005"
+      ],
+      [
+       "ENE3050"
+      ],
+      [
+       "STA2001"
+      ]
+     ]
+    },
+    {
+     "id": "1st-research",
+     "label": "1st Major: Research Component",
+     "units": 3,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "ERG4902"
+      ]
+     ]
+    },
+    {
+     "id": "1st-electives",
+     "label": "1st Major: Elective Courses",
+     "units": 27,
+     "rule": "units",
+     "group": "1st major",
+     "note": "27 units from the list in item 2(d)(iii)",
+     "courses": [
+      [
+       "CSC3002"
+      ],
+      [
+       "ECE3250"
+      ],
+      [
+       "ECE3300"
+      ],
+      [
+       "ECE4010"
+      ],
+      [
+       "ENE3006"
+      ],
+      [
+       "ENE4001"
+      ],
+      [
+       "ENE4005"
+      ],
+      [
+       "ENE4007"
+      ],
+      [
+       "ENE4008"
+      ],
+      [
+       "ENE4011"
+      ],
+      [
+       "MAT3007"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-required",
+     "label": "2nd Major: Required Courses",
+     "units": 18,
+     "rule": "all",
+     "group": "2nd major",
+     "note": "Item 3(a)(i); taught by CUHK",
+     "courses": [
+      [
+       "ASEI2010"
+      ],
+      [
+       "ASEI3010"
+      ],
+      [
+       "ENGG1120"
+      ],
+      [
+       "GRMD2104"
+      ],
+      [
+       "GRMD2105"
+      ],
+      [
+       "PHYS1110",
+       "PHYS1111"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-field-trips",
+     "label": "2nd Major: Required Courses (Field Trips)",
+     "units": 3,
+     "rule": "units",
+     "group": "2nd major",
+     "note": "Item 3(a)(ii): 3 units from the field-trip list",
+     "courses": [
+      [
+       "ASEI1090"
+      ],
+      [
+       "ASEI2090"
+      ],
+      [
+       "COOP1001"
+      ],
+      [
+       "COOP2001"
+      ],
+      [
+       "EESC1009"
+      ],
+      [
+       "EESC2009"
+      ],
+      [
+       "EESC2119"
+      ],
+      [
+       "EESC2129"
+      ],
+      [
+       "EESC2909"
+      ],
+      [
+       "EESC3900"
+      ],
+      [
+       "GRMD2111"
+      ],
+      [
+       "MAEG2050"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-electives",
+     "label": "2nd Major: Elective Courses",
+     "units": 12,
+     "rule": "units",
+     "group": "2nd major",
+     "note": "12 units from area 3(b)(iv) (CUHK(SZ) or CUHK courses); at least 6 units at 3000 level or above, including at least 3 units at 4000 level",
+     "courses": [
+      [
+       "CSC1002"
+      ],
+      [
+       "DDA3005"
+      ],
+      [
+       "DDA3020"
+      ],
+      [
+       "DDA4220"
+      ],
+      [
+       "ECE2050"
+      ],
+      [
+       "ECE3060"
+      ],
+      [
+       "ECE4010"
+      ],
+      [
+       "MAT1002"
+      ],
+      [
+       "MAT2001"
+      ],
+      [
+       "MAT3007"
+      ],
+      [
+       "PHY2002"
+      ],
+      [
+       "PHY2020"
+      ],
+      [
+       "PHY2610"
+      ],
+      [
+       "PHY2650"
+      ],
+      [
+       "PHY3002"
+      ],
+      [
+       "PHY3110"
+      ],
+      [
+       "PHY3240"
+      ],
+      [
+       "PHY3410"
+      ],
+      [
+       "PHY3650"
+      ],
+      [
+       "PHY3710"
+      ],
+      [
+       "PHY3810"
+      ],
+      [
+       "PHY3820"
+      ],
+      [
+       "PHY3950"
+      ],
+      [
+       "PHY3960"
+      ],
+      [
+       "PHY4001"
+      ],
+      [
+       "PHY4510"
+      ],
+      [
+       "STA2001"
+      ],
+      [
+       "URM3010"
+      ],
+      [
+       "URM3030"
+      ],
+      [
+       "URM3120"
+      ],
+      [
+       "URM4010"
+      ],
+      [
+       "URM4020"
+      ],
+      [
+       "URM4110"
+      ],
+      [
+       "URM4150"
+      ],
+      [
+       "ASEI3020"
+      ],
+      [
+       "ASEI4010"
+      ],
+      [
+       "EEEN4070"
+      ],
+      [
+       "EESC2010"
+      ],
+      [
+       "EESC2020"
+      ],
+      [
+       "EESC2030"
+      ],
+      [
+       "EESC3020"
+      ],
+      [
+       "EESC3200"
+      ],
+      [
+       "EESC3220"
+      ],
+      [
+       "EESC3800"
+      ],
+      [
+       "EESC4510"
+      ],
+      [
+       "EESC4540"
+      ],
+      [
+       "EESC4550"
+      ],
+      [
+       "GRMD2106"
+      ],
+      [
+       "GRMD2221"
+      ],
+      [
+       "GRMD2402"
+      ],
+      [
+       "GRMD2501"
+      ],
+      [
+       "GRMD3104"
+      ],
+      [
+       "GRMD3108"
+      ],
+      [
+       "GRMD4101"
+      ],
+      [
+       "MAEG1020"
+      ],
+      [
+       "MATH2550"
+      ],
+      [
+       "PHYS1712"
+      ],
+      [
+       "PHYS2401"
+      ],
+      [
+       "PHYS2711"
+      ],
+      [
+       "PHYS3022"
+      ],
+      [
+       "PHYS4041"
+      ],
+      [
+       "PHYS4061"
+      ],
+      [
+       "PHYS4420"
+      ],
+      [
+       "STAT1011"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "3000 level or above",
+       "min_units": 6,
+       "patterns": [
+        "^[A-Z]+[3-9]\\d{3}"
+       ]
+      },
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phy",
+   "label": "Physics",
+   "total_units": 90,
+   "blocks": [
+    {
+     "id": "school-package",
+     "label": "School Package",
+     "units": 9,
+     "rule": "all",
+     "courses": [
+      [
+       "CSC1001"
+      ],
+      [
+       "MAT1001"
+      ],
+      [
+       "URM2010"
+      ]
+     ]
+    },
+    {
+     "id": "1st-required",
+     "label": "1st Major: Required Courses",
+     "units": 31,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "MAT1002"
+      ],
+      [
+       "PHY1010"
+      ],
+      [
+       "PHY1910"
+      ],
+      [
+       "PHY2002"
+      ],
+      [
+       "PHY2020"
+      ],
+      [
+       "PHY2610"
+      ],
+      [
+       "PHY2650"
+      ],
+      [
+       "PHY3002",
+       "PHY3310"
+      ],
+      [
+       "PHY3110"
+      ],
+      [
+       "PHY3410"
+      ],
+      [
+       "STA2001"
+      ]
+     ]
+    },
+    {
+     "id": "1st-research",
+     "label": "1st Major: Research Component",
+     "units": 6,
+     "rule": "all",
+     "group": "1st major",
+     "courses": [
+      [
+       "PHY4270"
+      ],
+      [
+       "PHY4280"
+      ]
+     ]
+    },
+    {
+     "id": "1st-electives",
+     "label": "1st Major: Elective Courses",
+     "units": 11,
+     "rule": "units",
+     "group": "1st major",
+     "note": "11 units from the list in item 2(e)(iii)",
+     "courses": [
+      [
+       "MAT2001"
+      ],
+      [
+       "PHY1210"
+      ],
+      [
+       "PHY1920"
+      ],
+      [
+       "PHY2910"
+      ],
+      [
+       "PHY3120"
+      ],
+      [
+       "PHY3210"
+      ],
+      [
+       "PHY3230"
+      ],
+      [
+       "PHY3320",
+       "PHY4002"
+      ],
+      [
+       "PHY3420"
+      ],
+      [
+       "PHY3421"
+      ],
+      [
+       "PHY3650"
+      ],
+      [
+       "PHY3710"
+      ],
+      [
+       "PHY3810"
+      ],
+      [
+       "PHY3820"
+      ],
+      [
+       "PHY3950"
+      ],
+      [
+       "PHY3960"
+      ],
+      [
+       "PHY4001"
+      ],
+      [
+       "PHY4240"
+      ],
+      [
+       "PHY4510"
+      ],
+      [
+       "PHY4810"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-required",
+     "label": "2nd Major: Required Courses",
+     "units": 18,
+     "rule": "all",
+     "group": "2nd major",
+     "note": "Item 3(a)(i); taught by CUHK",
+     "courses": [
+      [
+       "ASEI2010"
+      ],
+      [
+       "ASEI3010"
+      ],
+      [
+       "ENGG1120"
+      ],
+      [
+       "GRMD2104"
+      ],
+      [
+       "GRMD2105"
+      ],
+      [
+       "PHYS1110",
+       "PHYS1111"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-field-trips",
+     "label": "2nd Major: Required Courses (Field Trips)",
+     "units": 3,
+     "rule": "units",
+     "group": "2nd major",
+     "note": "Item 3(a)(ii): 3 units from the field-trip list",
+     "courses": [
+      [
+       "ASEI1090"
+      ],
+      [
+       "ASEI2090"
+      ],
+      [
+       "COOP1001"
+      ],
+      [
+       "COOP2001"
+      ],
+      [
+       "EESC1009"
+      ],
+      [
+       "EESC2009"
+      ],
+      [
+       "EESC2119"
+      ],
+      [
+       "EESC2129"
+      ],
+      [
+       "EESC2909"
+      ],
+      [
+       "EESC3900"
+      ],
+      [
+       "GRMD2111"
+      ],
+      [
+       "MAEG2050"
+      ]
+     ]
+    },
+    {
+     "id": "2nd-electives",
+     "label": "2nd Major: Elective Courses",
+     "units": 12,
+     "rule": "units",
+     "group": "2nd major",
+     "note": "12 units from area 3(b)(v) (CUHK(SZ) or CUHK courses); at least 6 units at 3000 level or above, including at least 3 units at 4000 level",
+     "courses": [
+      [
+       "CHM1001"
+      ],
+      [
+       "CSC1002"
+      ],
+      [
+       "DDA3005"
+      ],
+      [
+       "DDA3020"
+      ],
+      [
+       "DDA4220"
+      ],
+      [
+       "ECE2001"
+      ],
+      [
+       "ECE2050"
+      ],
+      [
+       "ECE3060"
+      ],
+      [
+       "ECE4010"
+      ],
+      [
+       "ENE3004"
+      ],
+      [
+       "ENE3005"
+      ],
+      [
+       "ENE3006"
+      ],
+      [
+       "ENE3050"
+      ],
+      [
+       "ENE4007"
+      ],
+      [
+       "ENE4008"
+      ],
+      [
+       "MAT3007"
+      ],
+      [
+       "STA2001"
+      ],
+      [
+       "URM3010"
+      ],
+      [
+       "URM3030"
+      ],
+      [
+       "URM3120"
+      ],
+      [
+       "URM4010"
+      ],
+      [
+       "URM4020"
+      ],
+      [
+       "URM4110"
+      ],
+      [
+       "URM4150"
+      ],
+      [
+       "ASEI3020"
+      ],
+      [
+       "ASEI4010"
+      ],
+      [
+       "CHEM1072"
+      ],
+      [
+       "EEEN2020"
+      ],
+      [
+       "EEEN3020"
+      ],
+      [
+       "EEEN4010"
+      ],
+      [
+       "EEEN4070"
+      ],
+      [
+       "EESC2010"
+      ],
+      [
+       "EESC2020"
+      ],
+      [
+       "EESC2030"
+      ],
+      [
+       "EESC3020"
+      ],
+      [
+       "EESC3200"
+      ],
+      [
+       "EESC3220"
+      ],
+      [
+       "EESC3800"
+      ],
+      [
+       "EESC4510"
+      ],
+      [
+       "EESC4540"
+      ],
+      [
+       "EESC4550"
+      ],
+      [
+       "ENGG1310"
+      ],
+      [
+       "GRMD2106"
+      ],
+      [
+       "GRMD2221"
+      ],
+      [
+       "GRMD2402"
+      ],
+      [
+       "GRMD2501"
+      ],
+      [
+       "GRMD3104"
+      ],
+      [
+       "GRMD3108"
+      ],
+      [
+       "GRMD4101"
+      ],
+      [
+       "MAEG1020"
+      ],
+      [
+       "MATH2550"
+      ],
+      [
+       "STAT1011"
+      ]
+     ],
+     "limits": [
+      {
+       "label": "3000 level or above",
+       "min_units": 6,
+       "patterns": [
+        "^[A-Z]+[3-9]\\d{3}"
+       ]
+      },
+      {
+       "label": "4000 level",
+       "min_units": 3,
+       "patterns": [
+        "^[A-Z]+4\\d{3}"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "specializations": [],
+ "pattern": {
+  "dsbdt": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "CSC1001"
+       ],
+       [
+        "MAT1001"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ENGG1120"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "URM2010"
+       ]
+      ]
+     },
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "MAT1002"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "GRMD2104"
+       ],
+       [
+        "PHYS1110",
+        "PHYS1111"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 Summer",
+    "items": [
+     {
+      "block": "2nd-field-trips",
+      "courses": [
+       [
+        "COOP1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "MAT3007"
+       ],
+       [
+        "STA2001"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "GRMD2105"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "DDA3020"
+       ],
+       [
+        "STA2002"
+       ]
+      ]
+     },
+     {
+      "block": "1st-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 1st major"
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ASEI2010"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 Summer",
+    "items": [
+     {
+      "block": "2nd-field-trips",
+      "courses": [
+       [
+        "COOP2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "1st-electives",
+      "count": 3,
+      "units": 9,
+      "note": "3 elective courses of the 1st major"
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ASEI3010"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "CSC3100"
+       ]
+      ]
+     },
+     {
+      "block": "1st-research",
+      "courses": [
+       [
+        "CSC4051",
+        "DDA4080",
+        "STA4050"
+       ]
+      ]
+     },
+     {
+      "block": "1st-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "1st-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 elective courses of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "1st-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 elective courses of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   }
+  ],
+  "um": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "CSC1001"
+       ],
+       [
+        "MAT1001"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ENGG1120"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "URM2010"
+       ]
+      ]
+     },
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "URM2020"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "GRMD2104"
+       ],
+       [
+        "PHYS1110",
+        "PHYS1111"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 Summer",
+    "items": [
+     {
+      "block": "2nd-field-trips",
+      "courses": [
+       [
+        "COOP1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "URM3030"
+       ],
+       [
+        "URM4030"
+       ],
+       [
+        "URM4010"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "GRMD2105"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "URM3020"
+       ]
+      ]
+     },
+     {
+      "block": "1st-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 elective courses of the 1st major"
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ASEI2010"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 Summer",
+    "items": [
+     {
+      "block": "2nd-field-trips",
+      "courses": [
+       [
+        "COOP2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "URM2030"
+       ],
+       [
+        "URM3010"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ASEI3010"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "URM4020"
+       ],
+       [
+        "URM4150"
+       ]
+      ]
+     },
+     {
+      "block": "1st-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "URM3040"
+       ]
+      ]
+     },
+     {
+      "block": "1st-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "1st-research",
+      "courses": [
+       [
+        "URM4050"
+       ]
+      ]
+     },
+     {
+      "block": "1st-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   }
+  ],
+  "ece": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "CSC1001"
+       ],
+       [
+        "MAT1001"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ENGG1120"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "URM2010"
+       ]
+      ]
+     },
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "MAT1002"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "GRMD2104"
+       ],
+       [
+        "PHYS1110",
+        "PHYS1111"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 Summer",
+    "items": [
+     {
+      "block": "2nd-field-trips",
+      "courses": [
+       [
+        "COOP1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "ECE2001"
+       ],
+       [
+        "STA2001"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "GRMD2105"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "ECE2050"
+       ],
+       [
+        "ECE3001"
+       ]
+      ]
+     },
+     {
+      "block": "1st-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 1st major"
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ASEI2010"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 Summer",
+    "items": [
+     {
+      "block": "2nd-field-trips",
+      "courses": [
+       [
+        "COOP2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "ECE3050"
+       ]
+      ]
+     },
+     {
+      "block": "1st-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 elective courses of the 1st major"
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ASEI3010"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "1st-research",
+      "courses": [
+       [
+        "ERG4902"
+       ]
+      ]
+     },
+     {
+      "block": "1st-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 elective courses of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "1st-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 elective courses of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "1st-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 elective courses of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   }
+  ],
+  "nese": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "CSC1001"
+       ],
+       [
+        "MAT1001"
+       ]
+      ]
+     },
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "CHM1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "URM2010"
+       ]
+      ]
+     },
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "STA2001"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ENGG1120"
+       ],
+       [
+        "PHYS1110",
+        "PHYS1111"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 Summer",
+    "items": [
+     {
+      "block": "2nd-field-trips",
+      "courses": [
+       [
+        "COOP1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "ECE2001"
+       ],
+       [
+        "ENE3050"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "GRMD2105"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "ENE3004"
+       ],
+       [
+        "ENE3005"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ASEI2010"
+       ],
+       [
+        "GRMD2104"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 Summer",
+    "items": [
+     {
+      "block": "2nd-field-trips",
+      "courses": [
+       [
+        "COOP2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "1st-electives",
+      "count": 3,
+      "units": 9,
+      "note": "3 elective courses of the 1st major"
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ASEI3010"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "1st-research",
+      "courses": [
+       [
+        "ERG4902"
+       ]
+      ]
+     },
+     {
+      "block": "1st-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 elective courses of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "1st-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 elective courses of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "1st-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 elective courses of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   }
+  ],
+  "phy": [
+   {
+    "term": "Y1 T1",
+    "items": [
+     {
+      "block": "school-package",
+      "courses": [
+       [
+        "MAT1001"
+       ],
+       [
+        "URM2010"
+       ],
+       [
+        "CSC1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 T2",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "MAT1002"
+       ],
+       [
+        "STA2001"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ENGG1120"
+       ],
+       [
+        "PHYS1110",
+        "PHYS1111"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y1 Summer",
+    "items": [
+     {
+      "block": "2nd-field-trips",
+      "courses": [
+       [
+        "COOP1001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T1",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "PHY1010"
+       ],
+       [
+        "PHY1910"
+       ],
+       [
+        "PHY2610"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "GRMD2105"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 T2",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "PHY2002"
+       ],
+       [
+        "PHY2020"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ASEI2010"
+       ],
+       [
+        "GRMD2104"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y2 Summer",
+    "items": [
+     {
+      "block": "2nd-field-trips",
+      "courses": [
+       [
+        "COOP2001"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T1",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "PHY3410"
+       ],
+       [
+        "PHY3002",
+        "PHY3310"
+       ]
+      ]
+     },
+     {
+      "block": "2nd-required",
+      "courses": [
+       [
+        "ASEI3010"
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "term": "Y3 T2",
+    "items": [
+     {
+      "block": "1st-required",
+      "courses": [
+       [
+        "PHY2650"
+       ],
+       [
+        "PHY3110"
+       ]
+      ]
+     },
+     {
+      "block": "1st-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 2,
+      "units": 6,
+      "note": "2 elective courses of the 2nd major"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T1",
+    "items": [
+     {
+      "block": "1st-research",
+      "courses": [
+       [
+        "PHY4270"
+       ]
+      ]
+     },
+     {
+      "block": "1st-electives",
+      "count": 2,
+      "units": 5,
+      "note": "2 elective courses of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   },
+   {
+    "term": "Y4 T2",
+    "items": [
+     {
+      "block": "1st-research",
+      "courses": [
+       [
+        "PHY4280"
+       ]
+      ]
+     },
+     {
+      "block": "1st-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 1st major"
+     },
+     {
+      "block": "2nd-electives",
+      "count": 1,
+      "units": 3,
+      "note": "1 elective course of the 2nd major"
+     }
+    ]
+   }
+  ]
+ },
+ "units": {
+  "ASEI2010": 3,
+  "ASEI3010": 3,
+  "ENGG1120": 3,
+  "GRMD2104": 3,
+  "GRMD2105": 3,
+  "PHYS1110": 3,
+  "PHYS1111": 3,
+  "COOP1001": 1,
+  "COOP2001": 2,
+  "URM4150": 3
+ },
+ "notes": [
+  "The 1st major is taken at CUHK(SZ); the 2nd major (Aerospace Science and Earth Informatics) is offered by CUHK (Hong Kong).",
+  "Students normally spend four regular terms at CUHK; at least three if they join Co-op or a term-time exchange.",
+  "Optional Co-op@CUHK (5 units) from Year 2: COOP4001 (1 unit) in Year 3 Summer and Year 4 Term 1, during full-time work terms.",
+  "Substitute/equivalent/alternative courses may be taken at CUHK or CUHK(SZ); a course and its substitute count only once, and CUHK grades are transferred for GPA.",
+  "Courses used for the 1st major cannot also count toward the 2nd major, and vice versa.",
+  "The 3 field-trip units (item 3(a)(ii)) appear in the pattern as COOP1001 (Y1 Summer) and COOP2001 (Y2 Summer) but may be offered in other terms.",
+  "Year 1 Terms 1 and 2 may be taken at 19 units (approved overload).",
+  "Major GPA (DSBDT): all School Package, 1st-major Required, Research Component and Elective courses, plus ENGG1120, GRMD2105 and PHYS1110 or PHYS1111.",
+  "Major GPA (Urban Management): 1st-major Required, Research Component and Elective courses, plus ESSC2020 (as printed), GRMD2104, GRMD2105 and URM2010.",
+  "Major GPA (ECE): 1st-major Required, Research Component and Elective courses at 2000 level and above, plus GRMD2104 and GRMD2105.",
+  "Major GPA (NESE): 1st-major Required, Research Component and Elective courses at 2000 level and above, plus GRMD2104.",
+  "Major GPA (Physics): 1st-major Required (excluding PHY1910), Research Component and Elective courses, plus CSC1001, MAT1001 and PHYS1110 or 1111.",
+  "Opting out to the 1st major only is possible in very special circumstances, is irrevocable, and then the single-major scheme applies."
+ ],
+ "review": [
+  "CUHK (Hong Kong) courses (ASEI, CHEM, COOP, EEEN, EESC, ENGG, GRMD, MAEG, MATH, PHYS, STAT codes) are not in SIS; top-level units for ASEI2010, ASEI3010, ENGG1120, GRMD2104, GRMD2105, PHYS1110/1111 (3 each), COOP1001 (1) and COOP2001 (2) are read from the course pattern tables; the other CUHK field-trip and elective courses have no stated units.",
+  "URM4150 (Urban Management required) is not in SIS; 3 units taken from the UM pattern (Y3 T2: URM4020, 4150 = 6 units).",
+  "CUHK(SZ) electives not in SIS and without stated units, kept as printed: ECE4152 (ECE elective; also in the ECE single-major scheme), PHY3960 (Physics elective and 2nd-major areas), URM3130, URM4110, URM4120, URM4160 (UM electives).",
+  "ECE 1st-major elective list prints '4520, 3007, 3350, 4006, 4007, 4220' with the subject prefix missing after the ECE codes; expanded as MAT3007, MAT3350, MAT4006, MAT4007, MAT4220 (as in the ECE single-major Math group; ECE3007/3350/4220 do not exist).",
+  "Pattern typos read as intended: Physics Y1 T2 'STAT2001' -> STA2001; NESE Y1 T2 'PHYS1110 or 11111' -> PHYS1111.",
+  "Explanatory note 6 (UM Major GPA) prints 'ESSC2020', probably EESC2020; kept as printed in notes. The notes skip number 10.",
+  "Physics pattern Y4 T1 gives 2 elective courses for 5 units (1st-major total still 57); kept as printed.",
+  "The general 'X' course pattern (pages 10-11) is not included; each 1st major has its own pattern, which is used per variant.",
+  "2nd-major area lists overlap with 1st-major courses (e.g. STA2001, MAT1002); per note 11 a course counts for one major only, which the one-block rule covers."
+ ]
+}

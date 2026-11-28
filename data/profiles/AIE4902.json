@@ -1,0 +1,37 @@
+{
+  "code": "AIE4902",
+  "summary": "Capstone project II: completion, evaluation and presentation of the capstone.",
+  "topics": [
+    "research-project"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE4901",
+      "kind": "inferred",
+      "note": ""
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE4901"
+    ]
+  ],
+  "intensity": {
+    "math": 2,
+    "coding": 4,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": []
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

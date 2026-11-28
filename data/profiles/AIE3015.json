@@ -1,0 +1,44 @@
+{
+  "code": "AIE3015",
+  "summary": "AI privacy and security: adversarial examples, data poisoning, model stealing, differential privacy and federated learning. Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "security-privacy",
+    "machine-learning",
+    "ethics"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "inferred",
+      "note": ""
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE3007"
+    ]
+  ],
+  "intensity": {
+    "math": 3,
+    "coding": 3,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "Programming Differential Privacy (free book)",
+        "url": "https://programming-dp.com/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

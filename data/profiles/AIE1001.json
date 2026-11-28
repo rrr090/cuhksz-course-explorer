@@ -1,0 +1,43 @@
+{
+  "code": "AIE1001",
+  "summary": "First programming course of the major, in Python: variables, control flow, functions, data structures, files, basic OOP, and small AI-flavoured programs.",
+  "topics": [
+    "programming"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 4,
+    "theory": 1
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Install Python and VS Code; write a few small scripts",
+      "Practise loops, lists and dicts until they feel natural"
+    ],
+    "resources": [
+      {
+        "title": "Harvard CS50P: Introduction to Programming with Python",
+        "url": "https://cs50.harvard.edu/python/"
+      },
+      {
+        "title": "The official Python tutorial",
+        "url": "https://docs.python.org/3/tutorial/"
+      },
+      {
+        "title": "MIT: The Missing Semester (shell, git, tools)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

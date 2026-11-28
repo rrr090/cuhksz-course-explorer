@@ -1,0 +1,59 @@
+{
+  "code": "CSC4100",
+  "summary": "Natural language processing: language models, word embeddings, sequence models, transformers and pretraining, and NLP tasks.",
+  "topics": [
+    "nlp",
+    "deep-learning",
+    "machine-learning"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "DDA4220",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE3007"
+    ]
+  ],
+  "intensity": {
+    "math": 3,
+    "coding": 4,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "PyTorch and basic deep learning"
+    ],
+    "resources": [
+      {
+        "title": "Stanford CS224n (NLP with deep learning)",
+        "url": "https://web.stanford.edu/class/cs224n/"
+      },
+      {
+        "title": "Jurafsky & Martin: Speech and Language Processing, 3rd ed. draft",
+        "url": "https://web.stanford.edu/~jurafsky/slp3/"
+      },
+      {
+        "title": "Hugging Face LLM course",
+        "url": "https://huggingface.co/learn/llm-course"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

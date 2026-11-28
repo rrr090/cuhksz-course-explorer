@@ -1,0 +1,49 @@
+{
+  "code": "CHM4342",
+  "summary": "AI for chemistry: machine learning on molecules and materials: representations, property prediction, generative design. Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "chemistry",
+    "machine-learning",
+    "deep-learning"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "CHM1001",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE3007"
+    ]
+  ],
+  "intensity": {
+    "math": 3,
+    "coding": 4,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "White: Deep Learning for Molecules and Materials (free)",
+        "url": "https://dmol.pub/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

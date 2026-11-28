@@ -1,0 +1,48 @@
+{
+  "code": "AIE3206",
+  "summary": "AI agents and simulations: LLM-based agents, tool use, multi-agent systems and agent-based simulation. Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "agents",
+    "reinforcement-learning",
+    "nlp"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "inferred",
+      "note": ""
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE3007"
+    ]
+  ],
+  "intensity": {
+    "math": 2,
+    "coding": 4,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "Hugging Face AI Agents course",
+        "url": "https://huggingface.co/learn/agents-course"
+      },
+      {
+        "title": "Mesa: agent-based modelling in Python",
+        "url": "https://mesa.readthedocs.io/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

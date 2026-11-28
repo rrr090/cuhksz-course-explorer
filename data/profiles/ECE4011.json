@@ -1,0 +1,44 @@
+{
+  "code": "ECE4011",
+  "summary": "Robotics and intelligent systems: perception, planning and learning for autonomous robots. Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "robotics",
+    "control",
+    "machine-learning"
+  ],
+  "prereqs": [
+    {
+      "code": "ECE3060",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 3,
+    "coding": 3,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "Lynch & Park: Modern Robotics (free book + videos)",
+        "url": "https://hades.mech.northwestern.edu/index.php/Modern_Robotics"
+      },
+      {
+        "title": "Tedrake: Underactuated Robotics (MIT, free)",
+        "url": "https://underactuated.mit.edu/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

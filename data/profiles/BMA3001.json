@@ -1,0 +1,42 @@
+{
+  "code": "BMA3001",
+  "summary": "Data analytics for business: data cleaning, visualisation, regression and classification applied to business decisions. Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "statistics",
+    "machine-learning",
+    "business"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE2040",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 2,
+    "coding": 3,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "pandas basics"
+    ],
+    "resources": [
+      {
+        "title": "An Introduction to Statistical Learning (with Python), free",
+        "url": "https://www.statlearning.com/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

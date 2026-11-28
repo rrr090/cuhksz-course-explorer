@@ -1,0 +1,119 @@
+{
+  "format": 1,
+  "id": "bio",
+  "programme": "Biological Sciences",
+  "school": "MED",
+  "kind": "single",
+  "cohort": "2023-24 and thereafter",
+  "updated": "2026-01-21",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-02/Study%20Scheme%20-%20BIO_2023-24%20and%20thereafter_1st%282026%29_260121_3.pdf",
+  "variant_label": null,
+  "variants": [
+    {
+      "id": "default",
+      "label": "Biological Sciences",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 22,
+          "rule": "all",
+          "courses": [["BIO1001"], ["CHM1001"], ["CSC1001"], ["CSC1002"], ["MAT1001"], ["MAT2040"], ["PHY1001"], ["STA2001"]]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 34,
+          "rule": "all",
+          "courses": [
+            ["BIO2001"], ["BIO2002"], ["BIO2004"], ["BIO2101"], ["BIO2104"], ["BIO3001"], ["BIO3002"], ["BIO3003"],
+            ["BIO3101"], ["BIO4901"], ["BIO4902"], ["CHM2317"]
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 16,
+          "rule": "units",
+          "note": "16 units from the list",
+          "courses": [
+            ["BIM2005"], ["BIM3001"], ["BIM3007"], ["BIM3019"], ["BIO2102"], ["BIO2203"], ["BIO2205"], ["BIO3201"],
+            ["BIO4203", "BSC6015"], ["BIO3204"], ["BIO3206"], ["BIO3207"], ["BIO3208"], ["BIO3210"], ["BIO3211"],
+            ["BIO3213"], ["BIO3214"], ["BIO3301"], ["BIO3901"], ["BIO3902"], ["BIO3903"], ["BIO3904"], ["BIO4102"],
+            ["BIO4105"], ["BIO4106"], ["BIO4107"], ["BIO4201", "BSC6026"], ["BIO4202", "BSC6027"], ["BIO4204", "BSC6007"],
+            ["BIO4205"], ["BME3320"], ["CHM1002"], ["CHM2002"], ["CHM2338"], ["MAT1002"], ["PHM2004"], ["PHM3005"],
+            ["PHM3015"], ["PHM3017"], ["PHM3018"]
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "default": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CHM1001"], ["CSC1001"], ["MAT1001"]]}]},
+      {
+        "term": "Y1 T2",
+        "items": [
+          {"block": "school-package", "courses": [["BIO1001"], ["CSC1002"], ["MAT2040"], ["PHY1001"]]}
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {"block": "required", "courses": [["BIO2001"], ["BIO2002"], ["BIO2101"], ["CHM2317"]]}
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {"block": "school-package", "courses": [["STA2001"]]},
+          {"block": "required", "courses": [["BIO2004"], ["BIO2104"]]}
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {"block": "required", "courses": [["BIO3001"], ["BIO3002"], ["BIO3101"]]},
+          {"block": "electives", "units": 3, "note": "0-3 units of Major Electives"}
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {"block": "required", "courses": [["BIO3003"]]},
+          {"block": "electives", "units": 6, "note": "3-6 units of Major Electives"}
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {"block": "required", "courses": [["BIO4901"]]},
+          {"block": "electives", "units": 6, "note": "3-6 units of Major Electives"}
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {"block": "required", "courses": [["BIO4902"]]},
+          {"block": "electives", "units": 6, "note": "3-6 units of Major Electives"}
+        ]
+      }
+    ]
+  },
+  "units": {
+    "BSC6026": 2,
+    "BSC6027": 3,
+    "BSC6015": 3,
+    "BSC6007": 3
+  },
+  "notes": [
+    "All major required and major elective courses at 2000 level and above count toward the major GPA.",
+    "BIO4201, 4202, 4203, 4204 are equivalent with postgraduate BSC6026, 6027, 6015, 6007 (listed as alternatives)."
+  ],
+  "review": [
+    "BSC6026, BSC6027, BSC6015, BSC6007 (printed in brackets after BIO4201-4204) are postgraduate codes not in SIS; units from the scheme course list.",
+    "Pattern elective slots are ranges (0-3, 3-6 units); 'units' holds the upper bound and the note the range."
+  ]
+}

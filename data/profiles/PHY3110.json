@@ -1,0 +1,49 @@
+{
+  "code": "PHY3110",
+  "summary": "Classical mechanics: Newtonian review, Lagrangian and Hamiltonian mechanics, central forces, rigid bodies, oscillations and canonical transformations.",
+  "topics": [
+    "physics"
+  ],
+  "prereqs": [
+    {
+      "code": "PHY1001",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "MAT1002",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "PHY1001"
+    ]
+  ],
+  "intensity": {
+    "math": 5,
+    "coding": 0,
+    "theory": 4
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Differential equations, multivariable calculus"
+    ],
+    "resources": [
+      {
+        "title": "David Tong: Classical Dynamics lecture notes",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/dynamics.html"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

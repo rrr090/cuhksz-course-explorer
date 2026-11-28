@@ -1,0 +1,33 @@
+{
+  "code": "AIE3001",
+  "summary": "AI and human-computer interaction: designing interactive AI systems, user studies and human-AI collaboration. Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "hci",
+    "cognition"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 3,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "Nielsen Norman Group articles on UX",
+        "url": "https://www.nngroup.com/articles/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

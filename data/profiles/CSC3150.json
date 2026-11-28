@@ -1,0 +1,50 @@
+{
+  "code": "CSC3150",
+  "summary": "Operating systems: processes and threads, scheduling, synchronisation, memory management, file systems and design trade-offs.",
+  "topics": [
+    "systems",
+    "programming"
+  ],
+  "prereqs": [
+    {
+      "code": "CSC3200",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "CSC3060",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "CSC3200"
+    ]
+  ],
+  "intensity": {
+    "math": 2,
+    "coding": 4,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "C programming and pointers"
+    ],
+    "resources": [
+      {
+        "title": "Operating Systems: Three Easy Pieces (free)",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

@@ -1,0 +1,296 @@
+{
+  "format": 1,
+  "id": "eco",
+  "programme": "Economics",
+  "school": "SME",
+  "kind": "single",
+  "cohort": "2026-27 and thereafter",
+  "updated": "2026-01-21",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-06/study_scheme_-_econ_2026-27_and_thereafter_1st2026_260121_0.pdf",
+  "variant_label": "Stream",
+  "variants": [
+    {
+      "id": "be",
+      "label": "Business Economics Stream",
+      "total_units": 69,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "Required School Package",
+          "units": 27,
+          "rule": "all",
+          "courses": [["ACT2111"], ["ACT4253"], ["DMS2030"], ["ECO2011"], ["ECO2121H", "STA2001", "STA2001H"], ["FIN2010"], ["MGT2020"], ["MIS2051"], ["MKT2010"]]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 21,
+          "rule": "all",
+          "courses": [["ECO2021"], ["ECO3011"], ["ECO3021"], ["ECO3080"], ["ECO3090"], ["ECO3121"], ["MAT1001"]]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 21,
+          "rule": "units",
+          "note": "21 units from the list, at least 12 units from ECO courses",
+          "courses": [["ACT2121"], ["ACT3153"], ["BMA2010"], ["DMS3002"], ["DMS3003"], ["ECO3110"], ["ECO3150"], ["ECO3160"], ["ECO3211"], ["ECO3230"], ["ECO3390"], ["ECO3410"], ["ECO3420"], ["ECO3430"], ["ECO3460"], ["ECO3470"], ["ECO3480"], ["ECO3610"], ["ECO3620"], ["ECO3630"], ["ECO3650"], ["ECO3710"], ["ECO4001"], ["ECO4002"], ["ECO4121"], ["ECO4270"], ["ECO4280"], ["ECO4312"], ["ECO4313"], ["FIN3080"], ["FIN4060"], ["FIN4080"], ["FIN4110"], ["FIN4210"], ["FIN4560"], ["IDE2000"], ["IDE2097"], ["IDE3000"], ["IDE4000"], ["MAT1002B", "MAT1002"], ["MAT2040"], ["MGT3010"], ["MGT3250"], ["MGT4210"], ["MKT3020"], ["MKT4120"], ["STA2002"], ["STA3010"], ["STA3020"], ["STA4003"], ["STA4030"]],
+          "limits": [
+            {
+              "label": "ECO courses",
+              "min_units": 12,
+              "patterns": ["^ECO"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "es",
+      "label": "Economic Science Stream (Honours Track)",
+      "total_units": 63,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "Required School Package",
+          "units": 6,
+          "rule": "all",
+          "courses": [["ECO3011"], ["STA2001", "STA2001H"]]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 36,
+          "rule": "all",
+          "courses": [["BMA2010"], ["ECO3021"], ["ECO3080"], ["ECO3090"], ["ECO3121"], ["ECO3211"], ["ECO4121"], ["MAT1001"], ["MAT1002B", "MAT1002"], ["MAT2040"], ["SME4001"], ["STA2002", "STA2002H"]]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 21,
+          "rule": "units",
+          "note": "21 units from the list",
+          "courses": [["ACT2111"], ["ACT2121"], ["ACT3011"], ["ACT3121"], ["ACT3131"], ["ACT3311"], ["ACT3321"], ["ACT4111"], ["ACT4311"], ["ACT4321"], ["ACT6305"], ["ACT6311"], ["ACT6315"], ["DMS3002"], ["DMS3003"], ["ECO3110"], ["ECO3150"], ["ECO3160"], ["ECO3230"], ["ECO3390"], ["ECO3410"], ["ECO3420"], ["ECO3430"], ["ECO3460"], ["ECO3470"], ["ECO3480"], ["ECO3610"], ["ECO3620"], ["ECO3630"], ["ECO3650"], ["ECO3710"], ["ECO4001"], ["ECO4002"], ["ECO6211"], ["ECO6213"], ["ECO6221"], ["ECO6223"], ["ECO6231"], ["ECO6233"], ["FIN3080"], ["FIN3090"], ["FIN3380"], ["FIN4060"], ["FIN4080"], ["FIN4110"], ["FIN4210"], ["FIN4560"], ["FIN6202"], ["FIN6203"], ["FIN6204"], ["MAT2002"], ["MAT2050"], ["MAT3006"], ["MAT3007"], ["MAT3093"], ["MAT3280"], ["MAT3300"], ["STA3020"], ["STA4030"]]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "be": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ACT2111"], ["ECO2011"]]
+          },
+          {
+            "block": "required",
+            "courses": [["MAT1001"]]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ECO2121H"], ["FIN2010"], ["DMS2030", "MGT2020", "MIS2051", "MKT2010"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["DMS2030", "MGT2020", "MIS2051", "MKT2010"]]
+          },
+          {
+            "block": "required",
+            "courses": [["ECO2021"], ["ECO3121"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["DMS2030", "MGT2020", "MIS2051", "MKT2010"]]
+          },
+          {
+            "block": "required",
+            "courses": [["ECO3011"], ["ECO3021"]]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["DMS2030", "MGT2020", "MIS2051", "MKT2010"]]
+          },
+          {
+            "block": "required",
+            "courses": [["ECO3080"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["ECO3090"]]
+          },
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "electives",
+            "count": 3,
+            "units": 9,
+            "note": "Any three elective courses"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ACT4253"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      }
+    ],
+    "es": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["MAT1001"], ["BMA2010"]]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ECO3011"], ["STA2001", "STA2001H"]]
+          },
+          {
+            "block": "required",
+            "courses": [["MAT1002B", "MAT1002"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["ECO3121"], ["MAT2040"], ["STA2002", "STA2002H"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["ECO3021"], ["ECO3211"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["ECO3080"], ["ECO4121"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["ECO3090"], ["SME4001"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      }
+    ]
+  },
+  "units": {
+    "SME4001": 3
+  },
+  "notes": ["Students must specialize in one of the two streams.", "Business Economics: students who passed STA2001 or STA2001H can be exempted from ECO2121H.", "Students who passed MAT1002 can be exempted from MAT1002B.", "Economic Science: STA2001H may replace STA2001 and STA2002H may replace STA2002.", "Business Economics major GPA: FIN3080, 4060, 4080, 4110, 4210, MAT1001, MAT1002B (or 1002), MAT2040 and ECO courses at 2000 level and above.", "Economic Science major GPA: ECO3011, STA2001, all Major Required courses, and Major Electives with ACT, ECO or FIN codes.", "Economic Science: graduate (MPhil-PhD) courses count only for Year 3+ students with cumulative GPA 3.00+ and approval of the offering unit, or by special approval of the Graduate School Dean."],
+  "review": ["SME4001 is not in SIS; units 3 inferred from the Required total (36 units, 12 courses) and the pattern (ECO3090 + SME4001 = 6).", "Economic Science electives: graduate courses ECO6211, 6213, 6221, 6223, 6231, 6233 and FIN6202, 6203, 6204 are not in SIS (as printed; units not stated).", "Exemptions are encoded as alternative options in the entry (ECO2121H/STA2001/STA2001H, MAT1002B/MAT1002); the PDF does not say whether exempted units must be made up elsewhere."]
+}

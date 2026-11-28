@@ -1,0 +1,2433 @@
+{
+  "format": 1,
+  "id": "mus-perf",
+  "programme": "Music Performance",
+  "school": "MUS",
+  "kind": "single",
+  "cohort": "2026-27 and thereafter",
+  "updated": "2026-07-20",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-11/study_scheme_-_music_performance_2026-27_and_thereafter_3rd2026_20260720_1.pdf",
+  "variant_label": "Concentration",
+  "variants": [
+    {
+      "id": "voice",
+      "label": "Voice Concentration",
+      "total_units": 71,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 11,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1005"
+            ],
+            [
+              "MUS1007"
+            ],
+            [
+              "MUS1110"
+            ],
+            [
+              "MUS1112"
+            ],
+            [
+              "MUS2112"
+            ],
+            [
+              "MUS3110"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 60,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1001"
+            ],
+            [
+              "MUS1002"
+            ],
+            [
+              "MUS1003"
+            ],
+            [
+              "MUS1004"
+            ],
+            [
+              "MUS1006"
+            ],
+            [
+              "MUS1200"
+            ],
+            [
+              "MUS1211"
+            ],
+            [
+              "MUS2001"
+            ],
+            [
+              "MUS2002"
+            ],
+            [
+              "MUS2005"
+            ],
+            [
+              "MUS2006"
+            ],
+            [
+              "MUS2200"
+            ],
+            [
+              "MUS2212"
+            ],
+            [
+              "MUS3001"
+            ],
+            [
+              "MUS3002"
+            ],
+            [
+              "MUS3007"
+            ],
+            [
+              "MUS3008"
+            ],
+            [
+              "MUS3112"
+            ],
+            [
+              "MUS3113"
+            ],
+            [
+              "MUS3200"
+            ],
+            [
+              "MUS3211"
+            ],
+            [
+              "MUS3212"
+            ],
+            [
+              "MUS3221"
+            ],
+            [
+              "MUS3222"
+            ],
+            [
+              "MUS4001"
+            ],
+            [
+              "MUS4002"
+            ],
+            [
+              "MUS4007"
+            ],
+            [
+              "MUS4008"
+            ],
+            [
+              "MUS4111"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "label": "Strings Concentration",
+      "total_units": 71,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 11,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1005"
+            ],
+            [
+              "MUS1007"
+            ],
+            [
+              "MUS1110"
+            ],
+            [
+              "MUS1112"
+            ],
+            [
+              "MUS2112"
+            ],
+            [
+              "MUS3110"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 60,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1001"
+            ],
+            [
+              "MUS1002"
+            ],
+            [
+              "MUS1003"
+            ],
+            [
+              "MUS1004"
+            ],
+            [
+              "MUS1006"
+            ],
+            [
+              "MUS1010"
+            ],
+            [
+              "MUS1011"
+            ],
+            [
+              "MUS2001"
+            ],
+            [
+              "MUS2002"
+            ],
+            [
+              "MUS2003"
+            ],
+            [
+              "MUS2004"
+            ],
+            [
+              "MUS2005"
+            ],
+            [
+              "MUS2006"
+            ],
+            [
+              "MUS2010"
+            ],
+            [
+              "MUS2011"
+            ],
+            [
+              "MUS2311"
+            ],
+            [
+              "MUS3001"
+            ],
+            [
+              "MUS3002"
+            ],
+            [
+              "MUS3007"
+            ],
+            [
+              "MUS3008"
+            ],
+            [
+              "MUS3010"
+            ],
+            [
+              "MUS3112"
+            ],
+            [
+              "MUS3113"
+            ],
+            [
+              "MUS3300"
+            ],
+            [
+              "MUS3311"
+            ],
+            [
+              "MUS4001"
+            ],
+            [
+              "MUS4002"
+            ],
+            [
+              "MUS4007"
+            ],
+            [
+              "MUS4008"
+            ],
+            [
+              "MUS4111"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "woodwinds",
+      "label": "Woodwinds Concentration",
+      "total_units": 71,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 11,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1005"
+            ],
+            [
+              "MUS1007"
+            ],
+            [
+              "MUS1110"
+            ],
+            [
+              "MUS1112"
+            ],
+            [
+              "MUS2112"
+            ],
+            [
+              "MUS3110"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 60,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1001"
+            ],
+            [
+              "MUS1002"
+            ],
+            [
+              "MUS1003"
+            ],
+            [
+              "MUS1004"
+            ],
+            [
+              "MUS1006"
+            ],
+            [
+              "MUS1010"
+            ],
+            [
+              "MUS1011"
+            ],
+            [
+              "MUS2001"
+            ],
+            [
+              "MUS2002"
+            ],
+            [
+              "MUS2003"
+            ],
+            [
+              "MUS2004"
+            ],
+            [
+              "MUS2005"
+            ],
+            [
+              "MUS2006"
+            ],
+            [
+              "MUS2010"
+            ],
+            [
+              "MUS2011"
+            ],
+            [
+              "MUS2411"
+            ],
+            [
+              "MUS3001"
+            ],
+            [
+              "MUS3002"
+            ],
+            [
+              "MUS3007"
+            ],
+            [
+              "MUS3008"
+            ],
+            [
+              "MUS3010"
+            ],
+            [
+              "MUS3112"
+            ],
+            [
+              "MUS3113"
+            ],
+            [
+              "MUS3400"
+            ],
+            [
+              "MUS3411"
+            ],
+            [
+              "MUS4001"
+            ],
+            [
+              "MUS4002"
+            ],
+            [
+              "MUS4007"
+            ],
+            [
+              "MUS4008"
+            ],
+            [
+              "MUS4111"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "brass",
+      "label": "Brass Concentration",
+      "total_units": 71,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 11,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1005"
+            ],
+            [
+              "MUS1007"
+            ],
+            [
+              "MUS1110"
+            ],
+            [
+              "MUS1112"
+            ],
+            [
+              "MUS2112"
+            ],
+            [
+              "MUS3110"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 60,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1001"
+            ],
+            [
+              "MUS1002"
+            ],
+            [
+              "MUS1003"
+            ],
+            [
+              "MUS1004"
+            ],
+            [
+              "MUS1006"
+            ],
+            [
+              "MUS1010"
+            ],
+            [
+              "MUS1011"
+            ],
+            [
+              "MUS2001"
+            ],
+            [
+              "MUS2002"
+            ],
+            [
+              "MUS2003"
+            ],
+            [
+              "MUS2004"
+            ],
+            [
+              "MUS2005"
+            ],
+            [
+              "MUS2006"
+            ],
+            [
+              "MUS2010"
+            ],
+            [
+              "MUS2011"
+            ],
+            [
+              "MUS2511"
+            ],
+            [
+              "MUS3001"
+            ],
+            [
+              "MUS3002"
+            ],
+            [
+              "MUS3007"
+            ],
+            [
+              "MUS3008"
+            ],
+            [
+              "MUS3010"
+            ],
+            [
+              "MUS3112"
+            ],
+            [
+              "MUS3113"
+            ],
+            [
+              "MUS3500"
+            ],
+            [
+              "MUS3511"
+            ],
+            [
+              "MUS4001"
+            ],
+            [
+              "MUS4002"
+            ],
+            [
+              "MUS4007"
+            ],
+            [
+              "MUS4008"
+            ],
+            [
+              "MUS4111"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "piano",
+      "label": "Piano Concentration",
+      "total_units": 69,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 11,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1005"
+            ],
+            [
+              "MUS1007"
+            ],
+            [
+              "MUS1110"
+            ],
+            [
+              "MUS1112"
+            ],
+            [
+              "MUS2112"
+            ],
+            [
+              "MUS3110"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 58,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1001"
+            ],
+            [
+              "MUS1002"
+            ],
+            [
+              "MUS1003"
+            ],
+            [
+              "MUS1004"
+            ],
+            [
+              "MUS1008"
+            ],
+            [
+              "MUS1111"
+            ],
+            [
+              "MUS2001"
+            ],
+            [
+              "MUS2002"
+            ],
+            [
+              "MUS2003"
+            ],
+            [
+              "MUS2004"
+            ],
+            [
+              "MUS2610"
+            ],
+            [
+              "MUS2611"
+            ],
+            [
+              "MUS2612"
+            ],
+            [
+              "MUS2613"
+            ],
+            [
+              "MUS3001"
+            ],
+            [
+              "MUS3002"
+            ],
+            [
+              "MUS3112"
+            ],
+            [
+              "MUS3113"
+            ],
+            [
+              "MUS3600"
+            ],
+            [
+              "MUS3601"
+            ],
+            [
+              "MUS3610"
+            ],
+            [
+              "MUS3611"
+            ],
+            [
+              "MUS4001"
+            ],
+            [
+              "MUS4002"
+            ],
+            [
+              "MUS4111"
+            ],
+            [
+              "MUS4611"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "conducting",
+      "label": "Conducting Concentration",
+      "total_units": 69,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 11,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1005"
+            ],
+            [
+              "MUS1007"
+            ],
+            [
+              "MUS1110"
+            ],
+            [
+              "MUS1112"
+            ],
+            [
+              "MUS2112"
+            ],
+            [
+              "MUS3110"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 58,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1006"
+            ],
+            [
+              "MUS1008"
+            ],
+            [
+              "MUS1021"
+            ],
+            [
+              "MUS1022"
+            ],
+            [
+              "MUS1111"
+            ],
+            [
+              "MUS1220"
+            ],
+            [
+              "MUS1221"
+            ],
+            [
+              "MUS1605"
+            ],
+            [
+              "MUS1606"
+            ],
+            [
+              "MUS2005"
+            ],
+            [
+              "MUS2006"
+            ],
+            [
+              "MUS2021"
+            ],
+            [
+              "MUS2022"
+            ],
+            [
+              "MUS2023"
+            ],
+            [
+              "MUS2024"
+            ],
+            [
+              "MUS2025"
+            ],
+            [
+              "MUS2026"
+            ],
+            [
+              "MUS2328"
+            ],
+            [
+              "MUS2605"
+            ],
+            [
+              "MUS2606"
+            ],
+            [
+              "MUS2703"
+            ],
+            [
+              "MUS2704"
+            ],
+            [
+              "MUS2802"
+            ],
+            [
+              "MUS2803"
+            ],
+            [
+              "MUS3021"
+            ],
+            [
+              "MUS3022"
+            ],
+            [
+              "MUS3023"
+            ],
+            [
+              "MUS3024"
+            ],
+            [
+              "MUS3025"
+            ],
+            [
+              "MUS3026"
+            ],
+            [
+              "MUS3210"
+            ],
+            [
+              "MUS3703"
+            ],
+            [
+              "MUS4021"
+            ],
+            [
+              "MUS4022"
+            ],
+            [
+              "MUS4023"
+            ],
+            [
+              "MUS4024"
+            ],
+            [
+              "MUS4029"
+            ],
+            [
+              "MUS4030"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "percussion",
+      "label": "Percussion Concentration",
+      "total_units": 71,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 11,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1005"
+            ],
+            [
+              "MUS1007"
+            ],
+            [
+              "MUS1110"
+            ],
+            [
+              "MUS1112"
+            ],
+            [
+              "MUS2112"
+            ],
+            [
+              "MUS3110"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 60,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1001"
+            ],
+            [
+              "MUS1002"
+            ],
+            [
+              "MUS1003"
+            ],
+            [
+              "MUS1004"
+            ],
+            [
+              "MUS1006"
+            ],
+            [
+              "MUS1010"
+            ],
+            [
+              "MUS1011"
+            ],
+            [
+              "MUS2001"
+            ],
+            [
+              "MUS2002"
+            ],
+            [
+              "MUS2003"
+            ],
+            [
+              "MUS2004"
+            ],
+            [
+              "MUS2005"
+            ],
+            [
+              "MUS2006"
+            ],
+            [
+              "MUS2010"
+            ],
+            [
+              "MUS2011"
+            ],
+            [
+              "MUS2702"
+            ],
+            [
+              "MUS2706"
+            ],
+            [
+              "MUS3001"
+            ],
+            [
+              "MUS3002"
+            ],
+            [
+              "MUS3007"
+            ],
+            [
+              "MUS3008"
+            ],
+            [
+              "MUS3010"
+            ],
+            [
+              "MUS3112"
+            ],
+            [
+              "MUS3113"
+            ],
+            [
+              "MUS3900"
+            ],
+            [
+              "MUS4001"
+            ],
+            [
+              "MUS4002"
+            ],
+            [
+              "MUS4007"
+            ],
+            [
+              "MUS4008"
+            ],
+            [
+              "MUS4111"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "strings": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1005"
+              ],
+              [
+                "MUS1007"
+              ],
+              [
+                "MUS1110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1001"
+              ],
+              [
+                "MUS1010"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1002"
+              ],
+              [
+                "MUS1003"
+              ],
+              [
+                "MUS1006"
+              ],
+              [
+                "MUS1011"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS2112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1004"
+              ],
+              [
+                "MUS2001"
+              ],
+              [
+                "MUS2005"
+              ],
+              [
+                "MUS2010"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2002"
+              ],
+              [
+                "MUS2003"
+              ],
+              [
+                "MUS2006"
+              ],
+              [
+                "MUS2011"
+              ],
+              [
+                "MUS2311"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS3110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2004"
+              ],
+              [
+                "MUS3001"
+              ],
+              [
+                "MUS3007"
+              ],
+              [
+                "MUS3010"
+              ],
+              [
+                "MUS3112"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS3002"
+              ],
+              [
+                "MUS3008"
+              ],
+              [
+                "MUS3113"
+              ],
+              [
+                "MUS3300"
+              ],
+              [
+                "MUS3311"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS4001"
+              ],
+              [
+                "MUS4007"
+              ],
+              [
+                "MUS4111"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS4002"
+              ],
+              [
+                "MUS4008"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "woodwinds": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1005"
+              ],
+              [
+                "MUS1007"
+              ],
+              [
+                "MUS1110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1001"
+              ],
+              [
+                "MUS1010"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1002"
+              ],
+              [
+                "MUS1003"
+              ],
+              [
+                "MUS1006"
+              ],
+              [
+                "MUS1011"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS2112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1004"
+              ],
+              [
+                "MUS2001"
+              ],
+              [
+                "MUS2005"
+              ],
+              [
+                "MUS2010"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2002"
+              ],
+              [
+                "MUS2003"
+              ],
+              [
+                "MUS2006"
+              ],
+              [
+                "MUS2011"
+              ],
+              [
+                "MUS2411"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS3110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2004"
+              ],
+              [
+                "MUS3001"
+              ],
+              [
+                "MUS3007"
+              ],
+              [
+                "MUS3010"
+              ],
+              [
+                "MUS3112"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS3002"
+              ],
+              [
+                "MUS3008"
+              ],
+              [
+                "MUS3113"
+              ],
+              [
+                "MUS3400"
+              ],
+              [
+                "MUS3411"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS4001"
+              ],
+              [
+                "MUS4007"
+              ],
+              [
+                "MUS4111"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS4002"
+              ],
+              [
+                "MUS4008"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "brass": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1005"
+              ],
+              [
+                "MUS1007"
+              ],
+              [
+                "MUS1110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1001"
+              ],
+              [
+                "MUS1010"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1002"
+              ],
+              [
+                "MUS1003"
+              ],
+              [
+                "MUS1006"
+              ],
+              [
+                "MUS1011"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS2112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1004"
+              ],
+              [
+                "MUS2001"
+              ],
+              [
+                "MUS2005"
+              ],
+              [
+                "MUS2010"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2002"
+              ],
+              [
+                "MUS2003"
+              ],
+              [
+                "MUS2006"
+              ],
+              [
+                "MUS2011"
+              ],
+              [
+                "MUS2511"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS3110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2004"
+              ],
+              [
+                "MUS3001"
+              ],
+              [
+                "MUS3007"
+              ],
+              [
+                "MUS3010"
+              ],
+              [
+                "MUS3112"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS3002"
+              ],
+              [
+                "MUS3008"
+              ],
+              [
+                "MUS3113"
+              ],
+              [
+                "MUS3500"
+              ],
+              [
+                "MUS3511"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS4001"
+              ],
+              [
+                "MUS4007"
+              ],
+              [
+                "MUS4111"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS4002"
+              ],
+              [
+                "MUS4008"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "voice": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1005"
+              ],
+              [
+                "MUS1007"
+              ],
+              [
+                "MUS1110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1001"
+              ],
+              [
+                "MUS1200"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1002"
+              ],
+              [
+                "MUS1003"
+              ],
+              [
+                "MUS1006"
+              ],
+              [
+                "MUS1211"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS2112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1004"
+              ],
+              [
+                "MUS2001"
+              ],
+              [
+                "MUS2005"
+              ],
+              [
+                "MUS2200"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2002"
+              ],
+              [
+                "MUS2006"
+              ],
+              [
+                "MUS2212"
+              ],
+              [
+                "MUS3211"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS3110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS3001"
+              ],
+              [
+                "MUS3007"
+              ],
+              [
+                "MUS3112"
+              ],
+              [
+                "MUS3212"
+              ],
+              [
+                "MUS3221"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS3002"
+              ],
+              [
+                "MUS3008"
+              ],
+              [
+                "MUS3113"
+              ],
+              [
+                "MUS3200"
+              ],
+              [
+                "MUS3222"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS4001"
+              ],
+              [
+                "MUS4007"
+              ],
+              [
+                "MUS4111"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS4002"
+              ],
+              [
+                "MUS4008"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "piano": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1005"
+              ],
+              [
+                "MUS1007"
+              ],
+              [
+                "MUS1110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1001"
+              ],
+              [
+                "MUS2612"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1002"
+              ],
+              [
+                "MUS1008"
+              ],
+              [
+                "MUS1111"
+              ],
+              [
+                "MUS2613"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS2112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1003"
+              ],
+              [
+                "MUS2001"
+              ],
+              [
+                "MUS2610"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1004"
+              ],
+              [
+                "MUS2002"
+              ],
+              [
+                "MUS3610"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS3110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2003"
+              ],
+              [
+                "MUS2611"
+              ],
+              [
+                "MUS3001"
+              ],
+              [
+                "MUS3112"
+              ],
+              [
+                "MUS3600"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2004"
+              ],
+              [
+                "MUS3002"
+              ],
+              [
+                "MUS3113"
+              ],
+              [
+                "MUS3601"
+              ],
+              [
+                "MUS3611"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS4001"
+              ],
+              [
+                "MUS4111"
+              ],
+              [
+                "MUS4611"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS4002"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "conducting": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1005"
+              ],
+              [
+                "MUS1007"
+              ],
+              [
+                "MUS1110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1021"
+              ],
+              [
+                "MUS1605"
+              ],
+              [
+                "MUS2023"
+              ],
+              [
+                "MUS2802"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1006"
+              ],
+              [
+                "MUS1008"
+              ],
+              [
+                "MUS1022"
+              ],
+              [
+                "MUS1111"
+              ],
+              [
+                "MUS1606"
+              ],
+              [
+                "MUS2024"
+              ],
+              [
+                "MUS2803"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS2112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1220"
+              ],
+              [
+                "MUS2005"
+              ],
+              [
+                "MUS2021"
+              ],
+              [
+                "MUS2605"
+              ],
+              [
+                "MUS2703"
+              ],
+              [
+                "MUS3023"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1221"
+              ],
+              [
+                "MUS2006"
+              ],
+              [
+                "MUS2022"
+              ],
+              [
+                "MUS2606"
+              ],
+              [
+                "MUS2704"
+              ],
+              [
+                "MUS3024"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS3110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2025"
+              ],
+              [
+                "MUS2328"
+              ],
+              [
+                "MUS3021"
+              ],
+              [
+                "MUS4023"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2026"
+              ],
+              [
+                "MUS3022"
+              ],
+              [
+                "MUS3210"
+              ],
+              [
+                "MUS3703"
+              ],
+              [
+                "MUS4024"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS3025"
+              ],
+              [
+                "MUS4021"
+              ],
+              [
+                "MUS4029"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS3026"
+              ],
+              [
+                "MUS4022"
+              ],
+              [
+                "MUS4030"
+              ]
+            ]
+          }
+        ]
+      }
+    ],
+    "percussion": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1005"
+              ],
+              [
+                "MUS1007"
+              ],
+              [
+                "MUS1110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1001"
+              ],
+              [
+                "MUS1010"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1002"
+              ],
+              [
+                "MUS1003"
+              ],
+              [
+                "MUS1006"
+              ],
+              [
+                "MUS1011"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS2112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1004"
+              ],
+              [
+                "MUS2001"
+              ],
+              [
+                "MUS2005"
+              ],
+              [
+                "MUS2010"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2002"
+              ],
+              [
+                "MUS2003"
+              ],
+              [
+                "MUS2006"
+              ],
+              [
+                "MUS2011"
+              ],
+              [
+                "MUS2702"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS3110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2004"
+              ],
+              [
+                "MUS3001"
+              ],
+              [
+                "MUS3007"
+              ],
+              [
+                "MUS3010"
+              ],
+              [
+                "MUS3112"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2706"
+              ],
+              [
+                "MUS3002"
+              ],
+              [
+                "MUS3008"
+              ],
+              [
+                "MUS3113"
+              ],
+              [
+                "MUS3900"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS4001"
+              ],
+              [
+                "MUS4007"
+              ],
+              [
+                "MUS4111"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS4002"
+              ],
+              [
+                "MUS4008"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "units": {
+    "MUS4029": 1,
+    "MUS4030": 1
+  },
+  "notes": [
+    "Students are advised to fulfil the 13-15 units of Free Electives for graduation with Free Elective courses from this programme's course list.",
+    "Major GPA: all MUS courses at 2000 level and above listed in the School Package and Major Required.",
+    "Piano and Conducting concentrations require 69 units; the other concentrations require 71."
+  ],
+  "review": [
+    "MUS4029 and MUS4030 (Practical Training VII/VIII) are not in SIS; units (1 each) taken from the scheme course list."
+  ]
+}

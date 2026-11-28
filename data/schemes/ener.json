@@ -1,0 +1,109 @@
+{
+  "format": 1,
+  "id": "ener",
+  "programme": "New Energy Science and Engineering",
+  "school": "SSE",
+  "kind": "single",
+  "cohort": "2025-26 and thereafter",
+  "updated": "2026-07-20",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-09/study_scheme_-_ener_2025-26_and_thereafter_3rd2026_20260720_2.pdf",
+  "variant_label": "Stream",
+  "variants": [
+    {
+      "id": "new-energy-science",
+      "label": "New Energy Science Stream",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package", "label": "School Package", "units": 22, "rule": "all",
+          "courses": [["CHM1001", "CHM1011"], ["CSC1005", "CSC1001", "CSC1003"], ["CSC1006", "CSC1002", "CSC1004"],
+                      ["MAT1001"], ["MAT1002"], ["MAT2040", "MAT2042"], ["STA2001", "STA2001H"], ["PHY1001", "PHY1011"]]
+        },
+        {
+          "id": "required", "label": "Required Courses", "units": 26, "rule": "all",
+          "courses": [["CHM2002"], ["CHM3520"], ["ENE3002"], ["ENE3004"], ["ENE3005"], ["ENE3006"], ["ERG4901"],
+                      ["PHY2001"], ["PHY3007"]]
+        },
+        {
+          "id": "electives", "label": "Elective Courses", "units": 24, "rule": "units",
+          "note": "24 units from the groups: Physics and Materials Foundation; Green Energy and Environment; Energy Engineering; Artificial Intelligence; Experimentation and Practice",
+          "courses": [["CHM3540"], ["ENE4003"], ["MSE3002"], ["MSE3007"], ["MSE4005"], ["PHY3002"],
+                      ["ENE4001"], ["ENE4005"], ["ENE4007"],
+                      ["ECE2001"], ["ENE3001"], ["ENE3050"], ["ENE4011"],
+                      ["CHM4342"], ["ECE4006"], ["ECE4010"], ["ERG2010"], ["MAT3007"], ["MSE3001"], ["PHY3260"],
+                      ["CHM1002"], ["CHM3418"], ["ENE3014"], ["ENE3015"], ["ERG4902"]]
+        }
+      ]
+    },
+    {
+      "id": "intelligent-energy",
+      "label": "Intelligent Energy Engineering Stream",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package", "label": "School Package", "units": 22, "rule": "all",
+          "courses": [["CHM1001", "CHM1011"], ["CSC1005", "CSC1001", "CSC1003"], ["CSC1006", "CSC1002", "CSC1004"],
+                      ["MAT1001"], ["MAT1002"], ["MAT2040", "MAT2042"], ["STA2001", "STA2001H"], ["PHY1001", "PHY1011"]]
+        },
+        {
+          "id": "required", "label": "Required Courses", "units": 32, "rule": "all",
+          "courses": [["ECE1811"], ["ECE2001"], ["ECE3040"], ["ECE4010"], ["ENE3050"], ["ENE4003"], ["ENE4008"],
+                      ["ENE4011"], ["ERG4901"], ["MAT2002"], ["PHY2001"]]
+        },
+        {
+          "id": "electives", "label": "Elective Courses", "units": 18, "rule": "units",
+          "note": "18 units from the groups: Energy Engineering; Math and Physics Foundation; Energy Science; Energy Conversion and Green Engineering; AI and Control",
+          "courses": [["ENE4007"], ["ENE4010"], ["ENE4012"], ["ENE4013"], ["ERG4902"],
+                      ["MAT3007"], ["PHY2002"], ["PHY2010"], ["PHY3002"],
+                      ["CHM2002"], ["CHM3540"], ["ENE3004"], ["ENE3005"], ["ENE3006"], ["PHY3007"],
+                      ["ENE3001"], ["ENE3003"], ["ENE4001"], ["ENE4005"],
+                      ["CHM4342"], ["CSC3002"], ["ECE3060"], ["ECE3250"], ["ECE3300"], ["ECE4320"], ["ECE4513"],
+                      ["ENE4009"], ["ERG2010"]]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "new-energy-science": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CHM1001", "CHM1011"], ["CSC1005", "CSC1001", "CSC1003"], ["MAT1001"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["CSC1006", "CSC1002", "CSC1004"], ["MAT1002"], ["MAT2040", "MAT2042"], ["PHY1001", "PHY1011"]]}]},
+      {"term": "Y2 T1", "items": [{"block": "school-package", "courses": [["STA2001", "STA2001H"]]},
+                                  {"block": "required", "courses": [["CHM3520"]]}]},
+      {"term": "Y2 T2", "items": [{"block": "required", "courses": [["ENE3005"], ["PHY2001"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One elective course"}]},
+      {"term": "Y3 T1", "items": [{"block": "required", "courses": [["CHM2002"], ["ENE3004"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One elective course"}]},
+      {"term": "Y3 T2", "items": [{"block": "required", "courses": [["ENE3002"], ["ENE3006"], ["PHY3007"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One to two elective courses (3-6 units)"}]},
+      {"term": "Y4 T1", "items": [{"block": "required", "courses": [["ERG4901"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One to two elective courses (3-6 units)"}]},
+      {"term": "Y4 T2", "items": [{"block": "electives", "count": 2, "units": 6, "note": "Two to three elective courses (6-9 units)"}]}
+    ],
+    "intelligent-energy": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CHM1001", "CHM1011"], ["CSC1005", "CSC1001", "CSC1003"], ["MAT1001"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["CSC1006", "CSC1002", "CSC1004"], ["MAT1002"], ["MAT2040", "MAT2042"], ["PHY1001", "PHY1011"]]}]},
+      {"term": "Y2 T1", "items": [{"block": "school-package", "courses": [["STA2001", "STA2001H"]]},
+                                  {"block": "required", "courses": [["ECE1811"], ["ECE2001"]]}]},
+      {"term": "Y2 T2", "items": [{"block": "required", "courses": [["MAT2002"], ["PHY2001"]]}]},
+      {"term": "Y3 T1", "items": [{"block": "required", "courses": [["ECE4010"], ["ENE3050"], ["ENE4008"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One elective course"}]},
+      {"term": "Y3 T2", "items": [{"block": "required", "courses": [["ECE3040"], ["ENE4011"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One to two elective courses (3-6 units)"}]},
+      {"term": "Y4 T1", "items": [{"block": "required", "courses": [["ENE4003"], ["ERG4901"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One to two elective courses (3-6 units)"}]},
+      {"term": "Y4 T2", "items": [{"block": "electives", "count": 1, "units": 3, "note": "One to three elective courses (3-9 units)"}]}
+    ]
+  },
+  "units": {"ECE4320": 3, "ERG2010": 3},
+  "notes": [
+    "Students must specialize in one of the two streams (New Energy Science or Intelligent Energy Engineering).",
+    "CSC1001 + CSC1002 or CSC1003 + CSC1004 may replace CSC1005 + CSC1006.",
+    "MAT2042 may replace MAT2040, STA2001H may replace STA2001, CHM1011 may replace CHM1001, PHY1011 may replace PHY1001.",
+    "All Major Required and Major Elective courses at 2000 level and above count toward the major GPA."
+  ],
+  "review": [
+    "ECE4320 and ERG2010 are not in SIS; units (3 each) taken from the scheme's course list.",
+    "Pattern elective items given as ranges in the PDF (e.g. one to two courses, 3-6 units) use the low end for count/units; the range is in the item note."
+  ]
+}

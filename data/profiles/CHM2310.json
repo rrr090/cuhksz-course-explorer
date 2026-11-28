@@ -1,0 +1,40 @@
+{
+  "code": "CHM2310",
+  "summary": "Organic chemistry I: bonding and structure, stereochemistry, reaction mechanisms and the main classes of organic reactions.",
+  "topics": [
+    "chemistry"
+  ],
+  "prereqs": [
+    {
+      "code": "CHM1001",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 0,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Review CHM1001 bonding"
+    ],
+    "resources": [
+      {
+        "title": "OpenStax Organic Chemistry",
+        "url": "https://openstax.org/details/books/organic-chemistry"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

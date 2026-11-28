@@ -1,0 +1,325 @@
+{
+  "format": 1,
+  "id": "gbs",
+  "programme": "Global Business Studies",
+  "school": "SME",
+  "kind": "single",
+  "cohort": "2026-27 and thereafter",
+  "updated": "2026-01-21",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-06/study_scheme_-_gbs_2026-27_and_thereafter_1st2027_260121_0.pdf",
+  "variant_label": "Stream",
+  "variants": [
+    {
+      "id": "gbm",
+      "label": "Global Business Management Stream",
+      "total_units": 60,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "Required School Package",
+          "units": 27,
+          "rule": "all",
+          "courses": [["ACT2111"], ["ACT4253"], ["DMS2030"], ["ECO2011"], ["ECO2121", "ECO2121H", "STA2001", "STA2001H"], ["FIN2010"], ["MGT2020"], ["MIS2051"], ["MKT2010"]]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 18,
+          "rule": "all",
+          "courses": [["MAT1005", "MAT1001"], ["MGT3010"], ["MGT3210"], ["MGT3250"], ["MGT3260"], ["MGT4230"]]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 15,
+          "rule": "units",
+          "note": "15 units: at least one quantitative-orientation course (a), at least one practice-orientation course (b), rest from (a), (b) or (c)",
+          "courses": [["BMA3301"], ["MGT3780"], ["MGT4187"], ["MIS3011"], ["IDE3002"], ["MGT4020"], ["MGT4030"], ["MGT4188"], ["MGT4210"], ["MGT4250"], ["ECO2021"], ["ECO3010"], ["ECO3011"], ["ECO3021"], ["ECO3121"], ["ECO3160"], ["ECO3230"], ["FIN3080"], ["FIN4060"], ["MIS2011"], ["MIS3012"], ["IDE2000"], ["IDE2097"], ["IDE3005"], ["MGT3070"], ["MGT3080"], ["MGT3090"], ["MGT3650"], ["MGT3680"], ["MGT4080"], ["MGT4130"], ["MGT4189"], ["MGT4310"], ["MGT4312"], ["MGT4313"], ["MGT4320"], ["MGT4321"], ["MGT4560"], ["MKT3020"], ["MKT3050"], ["MKT4120"], ["STA2002"], ["STA3010"], ["STA3020"]],
+          "limits": [
+            {
+              "label": "(a) quantitative-orientation",
+              "min_count": 1,
+              "courses": ["BMA3301", "MGT3780", "MGT4187", "MIS3011"]
+            },
+            {
+              "label": "(b) practice-orientation",
+              "min_count": 1,
+              "courses": ["IDE3002", "MGT4020", "MGT4030", "MGT4188", "MGT4210", "MGT4250"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gsclm",
+      "label": "Global Supply Chain and Logistics Management Stream",
+      "total_units": 66,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "Required School Package",
+          "units": 27,
+          "rule": "all",
+          "courses": [["ACT2111"], ["ACT4253"], ["DMS2030"], ["ECO2011"], ["ECO2121", "ECO2121H", "STA2001", "STA2001H"], ["FIN2010"], ["MGT2020"], ["MIS2051"], ["MKT2010"]]
+        },
+        {
+          "id": "required",
+          "label": "Major Required Courses",
+          "units": 21,
+          "rule": "all",
+          "courses": [["DMS3002"], ["DMS3003"], ["ECO3121"], ["IDE4110"], ["MAT1001"], ["MAT1002B", "MAT1002"], ["MGT4270"]]
+        },
+        {
+          "id": "exchange",
+          "label": "Major Electives: exchange courses",
+          "units": 12,
+          "rule": "text",
+          "note": "CBS1st, CBS2nd, UBC1st and UBC2nd (12 units) are required; taken at Copenhagen Business School and the University of British Columbia and transferred back as major electives"
+        },
+        {
+          "id": "electives",
+          "label": "Major Electives: at least two of",
+          "units": 6,
+          "rule": "units",
+          "note": "At least two courses (6 units) from the list",
+          "courses": [["CSC1001"], ["CSC1002"], ["DMS4312"], ["DMS4313"], ["ECO2021"], ["ECO3160"], ["ECO3480"], ["FIN3080"], ["FIN4110"], ["FIN4210"], ["MAT2040"], ["MAT3007"], ["MAT3300"], ["MGT3210"], ["MGT3250"], ["MGT4010"], ["MKT3020"], ["MKT4120"], ["STA2002"], ["STA4003"]],
+          "limits": [
+            {
+              "label": "at least two courses",
+              "min_count": 2,
+              "courses": ["CSC1001", "CSC1002", "DMS4312", "DMS4313", "ECO2021", "ECO3160", "ECO3480", "FIN3080", "FIN4110", "FIN4210", "MAT2040", "MAT3007", "MAT3300", "MGT3210", "MGT3250", "MGT4010", "MKT3020", "MKT4120", "STA2002", "STA4003"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "gbm": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ACT2111"], ["ECO2011"]]
+          },
+          {
+            "block": "required",
+            "courses": [["MAT1005", "MAT1001"]]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ECO2121"], ["FIN2010"], ["MGT2020"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["MKT2010"]]
+          },
+          {
+            "block": "required",
+            "courses": [["MGT3260"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["DMS2030"]]
+          },
+          {
+            "block": "required",
+            "courses": [["MGT3010"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["MGT3250"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["MIS2051"]]
+          },
+          {
+            "block": "required",
+            "courses": [["MGT3210"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["MGT4230"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ACT4253"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      }
+    ],
+    "gsclm": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ACT2111"], ["ECO2011"]]
+          },
+          {
+            "block": "required",
+            "courses": [["MAT1001"]]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ECO2121"], ["FIN2010"], ["MKT2010"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["MGT2020"], ["MIS2051"]]
+          },
+          {
+            "block": "required",
+            "courses": [["ECO3121"], ["MAT1002B", "MAT1002"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["DMS2030"]]
+          },
+          {
+            "block": "required",
+            "courses": [["DMS3002"], ["DMS3003"]]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "exchange",
+            "count": 2,
+            "units": 6,
+            "note": "CBS1st, CBS2nd (Copenhagen Business School)"
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "CBS Elective"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "exchange",
+            "count": 2,
+            "units": 6,
+            "note": "UBC1st, UBC2nd (University of British Columbia)"
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "UBC Elective"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["IDE4110"], ["MGT4270"]]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ACT4253"]]
+          }
+        ]
+      }
+    ]
+  },
+  "units": {},
+  "notes": ["Students must specialize in one of the two streams.", "Students who passed STA2001, STA2001H or ECO2121H are exempted from ECO2121.", "Global Business Management: students who passed MAT1001 are exempted from MAT1005.", "Global Supply Chain and Logistics Management: students who passed MAT1002 can be exempted from MAT1002B.", "Global Supply Chain and Logistics Management students study two semesters at Copenhagen Business School and the University of British Columbia (Year 3); some major electives are transferred from there.", "Only courses marked # in the PDF count toward the major GPA (GBM: MGT2020, the Major Required courses except MAT1005, and most MGT/ECO/FIN/IDE/MKT electives; GSCLM: DMS2030, all Major Required courses, ECO3160, 3480, FIN3080, 4110, 4210, MKT3020, 4120)."],
+  "review": ["GSCLM: CBS1st, CBS2nd, UBC1st, UBC2nd are not course codes, so they are a text block (12 units).", "GSCLM pattern: 'CBS Elective' and 'UBC Elective' (Y3) are mapped to the 'at least two of' elective block; the PDF says some major electives are transferred from CBS/UBC, so these may not be courses from the CUHK-SZ list.", "Major-GPA # marks are per course in the PDF and only summarized in notes.", "GBM elective (a): BMA3301 is not in SIS (as printed; possibly BMA3001 Data Analytics for Business).", "Exemptions are encoded as alternative options in the entry (ECO2121/ECO2121H/STA2001/STA2001H, MAT1005/MAT1001, MAT1002B/MAT1002); the PDF does not say whether exempted units must be made up elsewhere."]
+}

@@ -1,0 +1,358 @@
+{
+  "format": 1,
+  "id": "mus-comp",
+  "programme": "Music Composition and Theory",
+  "school": "MUS",
+  "kind": "single",
+  "cohort": "2026-27 and thereafter",
+  "updated": "2026-07-20",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-08/study_scheme_-_music_composition_and_theory_2026-27_and_thereafter_3rd2026_20260720_0.pdf",
+  "variant_label": null,
+  "variants": [
+    {
+      "id": "default",
+      "label": "Music Composition and Theory",
+      "total_units": 70,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 11,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1005"
+            ],
+            [
+              "MUS1007"
+            ],
+            [
+              "MUS1110"
+            ],
+            [
+              "MUS1112"
+            ],
+            [
+              "MUS2112"
+            ],
+            [
+              "MUS3110"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 59,
+          "rule": "all",
+          "courses": [
+            [
+              "MUS1006"
+            ],
+            [
+              "MUS1601"
+            ],
+            [
+              "MUS1602"
+            ],
+            [
+              "MUS2005"
+            ],
+            [
+              "MUS2006"
+            ],
+            [
+              "MUS2328"
+            ],
+            [
+              "MUS2350"
+            ],
+            [
+              "MUS2351"
+            ],
+            [
+              "MUS2601"
+            ],
+            [
+              "MUS2602"
+            ],
+            [
+              "MUS2703"
+            ],
+            [
+              "MUS2704"
+            ],
+            [
+              "MUS3111"
+            ],
+            [
+              "MUS3112"
+            ],
+            [
+              "MUS3113"
+            ],
+            [
+              "MUS3188"
+            ],
+            [
+              "MUS3210"
+            ],
+            [
+              "MUS3350"
+            ],
+            [
+              "MUS3351"
+            ],
+            [
+              "MUS3701"
+            ],
+            [
+              "MUS3703"
+            ],
+            [
+              "MUS3704"
+            ],
+            [
+              "MUS3939"
+            ],
+            [
+              "MUS4112"
+            ],
+            [
+              "MUS4333"
+            ],
+            [
+              "MUS4334"
+            ],
+            [
+              "MUS4350"
+            ],
+            [
+              "MUS4351"
+            ],
+            [
+              "MUS4506"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "default": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1005"
+              ],
+              [
+                "MUS1007"
+              ],
+              [
+                "MUS1110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1601"
+              ],
+              [
+                "MUS2350"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS1112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS1006"
+              ],
+              [
+                "MUS1602"
+              ],
+              [
+                "MUS2351"
+              ],
+              [
+                "MUS3111"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS2112"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2005"
+              ],
+              [
+                "MUS2601"
+              ],
+              [
+                "MUS2703"
+              ],
+              [
+                "MUS3350"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2006"
+              ],
+              [
+                "MUS2602"
+              ],
+              [
+                "MUS2704"
+              ],
+              [
+                "MUS3351"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "MUS3110"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS2328"
+              ],
+              [
+                "MUS3112"
+              ],
+              [
+                "MUS4350"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS3113"
+              ],
+              [
+                "MUS3210"
+              ],
+              [
+                "MUS3703"
+              ],
+              [
+                "MUS3704"
+              ],
+              [
+                "MUS4351"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS3188"
+              ],
+              [
+                "MUS3939"
+              ],
+              [
+                "MUS4333"
+              ],
+              [
+                "MUS4506"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MUS3701"
+              ],
+              [
+                "MUS4112"
+              ],
+              [
+                "MUS4334"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "units": {},
+  "notes": [
+    "All MUS courses at 2000 level and above in the School Package and Major Required count toward the major GPA."
+  ],
+  "review": [
+    "Recommended Course Pattern Y3 T1 prints units as '27' (School Package and Major Required run together); read as 2 + 7, which matches SIS units."
+  ]
+}

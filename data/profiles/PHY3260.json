@@ -1,0 +1,49 @@
+{
+  "code": "PHY3260",
+  "summary": "Statistical physics foundations for AI: entropy, free energy, Boltzmann distribution, variational and mean-field methods, and their role in deep generative models.",
+  "topics": [
+    "physics",
+    "probability",
+    "generative-models"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    },
+    {
+      "code": "AIE2040",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 5,
+    "coding": 2,
+    "theory": 5
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "David Tong: Statistical Physics lecture notes",
+        "url": "https://www.damtp.cam.ac.uk/user/tong/statphys.html"
+      },
+      {
+        "title": "Dive into Deep Learning (free, with code)",
+        "url": "https://d2l.ai/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

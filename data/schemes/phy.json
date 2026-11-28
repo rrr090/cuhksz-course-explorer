@@ -1,0 +1,114 @@
+{
+  "format": 1,
+  "id": "phy",
+  "programme": "Physics",
+  "school": "SSE",
+  "kind": "single",
+  "cohort": "2025-26 and thereafter",
+  "updated": "2026-07-20",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-08/study_scheme_-_phy_2025-26_and_thereafter_3rd2026_20260720_0.pdf",
+  "variant_label": "Stream",
+  "variants": [
+    {
+      "id": "physics",
+      "label": "Physics Stream",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package", "label": "School Package", "units": 22, "rule": "all",
+          "courses": [["CHM1001", "CHM1011"], ["CSC1005", "CSC1001", "CSC1003"], ["CSC1006", "CSC1002", "CSC1004"],
+                      ["MAT1001", "MAT1011"], ["MAT1002", "MAT1012"], ["MAT2040", "MAT2042"], ["PHY1001", "PHY1011"],
+                      ["STA2001", "STA2001H"]]
+        },
+        {
+          "id": "required", "label": "Required Courses", "units": 38, "rule": "all",
+          "courses": [["PHY1010"], ["PHY1210"], ["PHY1910"], ["PHY1920"], ["PHY2020"], ["PHY2210"], ["PHY2610"],
+                      ["PHY2650"], ["PHY2910"], ["PHY3110"], ["PHY3310"], ["PHY3410"], ["PHY4001"], ["PHY4240"],
+                      ["PHY4270"], ["PHY4510"]]
+        },
+        {
+          "id": "electives", "label": "Elective Courses", "units": 12, "rule": "units",
+          "note": "12 units from the list; up to 6 units may be substituted by approved courses of other programmes",
+          "courses": [["BIO1001"], ["CHM3540"], ["MSE3001"], ["PHY2002"], ["PHY2010"], ["PHY3002"], ["PHY3006"],
+                      ["PHY3007"], ["PHY3120"], ["PHY3210"], ["PHY3220"], ["PHY3230"], ["PHY3240"], ["PHY3250"],
+                      ["PHY3260"], ["PHY3320"], ["PHY3420"], ["PHY3421"], ["PHY3610"], ["PHY3650"], ["PHY3710"],
+                      ["PHY3810"], ["PHY3820"], ["PHY3950"], ["PHY3960"], ["PHY4002"], ["PHY4003"], ["PHY4004"],
+                      ["PHY4210"], ["PHY4230"], ["PHY4250"], ["PHY4280"], ["PHY4610"], ["PHY4650"], ["PHY4720"],
+                      ["PHY4810"], ["PHY4820"], ["PHY4830"], ["PHY4960"]]
+        }
+      ]
+    },
+    {
+      "id": "applied-physics-ai",
+      "label": "Applied Physics and AI Stream",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package", "label": "School Package", "units": 22, "rule": "all",
+          "courses": [["CHM1001", "CHM1011"], ["CSC1005", "CSC1001", "CSC1003"], ["CSC1006", "CSC1002", "CSC1004"],
+                      ["MAT1001", "MAT1011"], ["MAT1002", "MAT1012"], ["MAT2040", "MAT2042"], ["PHY1001", "PHY1011"],
+                      ["STA2001", "STA2001H"]]
+        },
+        {
+          "id": "required", "label": "Required Courses", "units": 38, "rule": "all",
+          "courses": [["ECE4010"], ["MAT2240"], ["PHY1010"], ["PHY1210"], ["PHY1910"], ["PHY2020"], ["PHY2610"],
+                      ["PHY2650"], ["PHY3110"], ["PHY3260"], ["PHY3310"], ["PHY3410"], ["PHY4270"], ["PHY4510"]]
+        },
+        {
+          "id": "electives", "label": "Elective Courses", "units": 12, "rule": "units",
+          "note": "12 units from the list; up to 6 units may be substituted by approved courses of other programmes",
+          "courses": [["BIO1001"], ["CHM3540"], ["CSC3002"], ["CSC3100"], ["ECE2050"], ["MSE3001"], ["PHY2002"],
+                      ["PHY2010"], ["PHY3002"], ["PHY3006"], ["PHY3007"], ["PHY3120"], ["PHY3210"], ["PHY3220"],
+                      ["PHY3230"], ["PHY3240"], ["PHY3250"], ["PHY3320"], ["PHY3420"], ["PHY3421"], ["PHY3610"],
+                      ["PHY3650"], ["PHY3710"], ["PHY3810"], ["PHY3820"], ["PHY3950"], ["PHY3960"], ["PHY4002"],
+                      ["PHY4003"], ["PHY4004"], ["PHY4210"], ["PHY4230"], ["PHY4250"], ["PHY4280"], ["PHY4610"],
+                      ["PHY4650"], ["PHY4720"], ["PHY4810"], ["PHY4820"], ["PHY4830"], ["PHY4960"]]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "physics": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CHM1001", "CHM1011"], ["CSC1005", "CSC1001", "CSC1003"], ["MAT1001"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["CSC1006", "CSC1002", "CSC1004"], ["MAT1002"], ["MAT2040", "MAT2042"], ["PHY1001", "PHY1011"]]}]},
+      {"term": "Y2 T1", "items": [{"block": "school-package", "courses": [["STA2001", "STA2001H"]]},
+                                  {"block": "required", "courses": [["PHY1010"], ["PHY1210"], ["PHY1910"], ["PHY2610"]]}]},
+      {"term": "Y2 T2", "items": [{"block": "required", "courses": [["PHY2020"], ["PHY2650"], ["PHY3110"], ["PHY1920"], ["PHY2210"]]}]},
+      {"term": "Y3 T1", "items": [{"block": "required", "courses": [["PHY3310"], ["PHY3410"], ["PHY2910"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One to two elective courses (3-6 units)"}]},
+      {"term": "Y3 T2", "items": [{"block": "required", "courses": [["PHY4001"], ["PHY4510"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One to two elective courses (3-6 units)"}]},
+      {"term": "Y4 T1", "items": [{"block": "required", "courses": [["PHY4240"], ["PHY4270"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One to two elective courses (3-6 units)"}]},
+      {"term": "Y4 T2", "items": [{"block": "electives", "count": 1, "units": 3, "note": "One to two elective courses (3-6 units)"}]}
+    ],
+    "applied-physics-ai": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CHM1001", "CHM1011"], ["CSC1005", "CSC1001", "CSC1003"], ["MAT1001"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["CSC1006", "CSC1002", "CSC1004"], ["MAT1002"], ["MAT2040", "MAT2042"], ["PHY1001", "PHY1011"]]}]},
+      {"term": "Y2 T1", "items": [{"block": "school-package", "courses": [["STA2001", "STA2001H"]]},
+                                  {"block": "required", "courses": [["PHY1010"], ["PHY1210"], ["PHY1910"], ["PHY2610"]]}]},
+      {"term": "Y2 T2", "items": [{"block": "required", "courses": [["PHY2020"], ["PHY2650"], ["PHY3110"]]}]},
+      {"term": "Y3 T1", "items": [{"block": "required", "courses": [["PHY3260"], ["PHY3310"], ["PHY3410"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One to two elective courses (3-6 units)"}]},
+      {"term": "Y3 T2", "items": [{"block": "required", "courses": [["ECE4010"], ["MAT2240"], ["PHY4510"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One to two elective courses (3-6 units)"}]},
+      {"term": "Y4 T1", "items": [{"block": "required", "courses": [["PHY4270"]]},
+                                  {"block": "electives", "count": 1, "units": 3, "note": "One to two elective courses (3-6 units)"}]},
+      {"term": "Y4 T2", "items": [{"block": "electives", "count": 1, "units": 3, "note": "One to two elective courses (3-6 units)"}]}
+    ]
+  },
+  "units": {"PHY3960": 3, "PHY4250": 1, "PHY4610": 3, "PHY4820": 3, "PHY4830": 3},
+  "notes": [
+    "Students must specialize in one of the two streams (Physics or Applied Physics and AI).",
+    "With Programme approval, up to 6 elective units may be replaced by relevant courses (typically 3000 or 4000 level) of other programmes.",
+    "CSC1001 + CSC1002 or CSC1003 + CSC1004 may replace CSC1005 + CSC1006.",
+    "MAT1011 + MAT1012 may replace MAT1001 + MAT1002; MAT2042 may replace MAT2040, STA2001H may replace STA2001, CHM1011 may replace CHM1001, PHY1011 may replace PHY1001.",
+    "PHY1001/PHY1011, MAT1001/1011, MAT1002/1012 and all Major Required and Major Elective courses at 2000 level and above count toward the major GPA."
+  ],
+  "review": [
+    "PHY3960, PHY4250, PHY4610, PHY4820, PHY4830 are not in SIS; units taken from the scheme's course list (PHY4250 1, others 3).",
+    "Pattern elective items given as ranges in the PDF (one to two courses, 3-6 units) use the low end for count/units; the range is in the item note.",
+    "Elective substitution (up to 6 units of other programmes' courses, with approval) cannot be checked automatically; only the listed pool is encoded."
+  ]
+}

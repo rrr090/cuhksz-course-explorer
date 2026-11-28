@@ -1,0 +1,60 @@
+{
+  "code": "AIE3100",
+  "summary": "Software development with LLM coding assistants: prompting, code review, testing and building real projects with AI tools. Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "software-engineering",
+    "programming",
+    "nlp",
+    "agents"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE1001",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "CSC3200",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE1001"
+    ]
+  ],
+  "intensity": {
+    "math": 1,
+    "coding": 5,
+    "theory": 1
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Use git daily; build a small project end to end"
+    ],
+    "resources": [
+      {
+        "title": "MIT: The Missing Semester (shell, git, tools)",
+        "url": "https://missing.csail.mit.edu/"
+      },
+      {
+        "title": "Learn Git Branching (interactive)",
+        "url": "https://learngitbranching.js.org/"
+      },
+      {
+        "title": "Software Engineering at Google (free book)",
+        "url": "https://abseil.io/resources/swe-book"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

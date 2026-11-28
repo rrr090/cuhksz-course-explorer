@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "id": "sse-mat-fin",
+  "programme": "Mathematics and Applied Mathematics & Finance",
+  "school": "SSE",
+  "kind": "double",
+  "cohort": "2026-27 and thereafter",
+  "updated": "2026-06-03",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-06/study_scheme_-_mat_fin_double_major_programme_2026-27_and_thereafter_senate_20260603.pdf",
+  "variant_label": null,
+  "variants": [
+    {
+      "id": "default",
+      "label": "Mathematics and Applied Mathematics & Finance",
+      "total_units": 90,
+      "blocks": [
+        {
+          "id": "school-package", "label": "School Package", "units": 9, "rule": "all",
+          "courses": [["FIN2010"], ["MAT1001", "MAT1011"], ["MAT1002", "MAT1012"]]
+        },
+        {
+          "id": "required-1st", "label": "Required Courses (1st Major: Mathematics and Applied Mathematics)", "units": 30, "rule": "all",
+          "group": "1st major",
+          "courses": [["CSC1005"], ["MAT2001"], ["MAT2040", "MAT2042"], ["MAT2050", "MAT2060"], ["MAT3040", "MAT3042"],
+                      ["MAT3280"], ["MAT4001"], ["STA2001H"], ["STA2002H"], ["STA4001"]]
+        },
+        {
+          "id": "required-2nd", "label": "Required Courses (2nd Major: Finance)", "units": 24, "rule": "all",
+          "group": "2nd major",
+          "courses": [["ACT2111"], ["ECO2011"], ["ECO2021"], ["ECO3121"], ["FIN3080"], ["FIN3380"], ["FIN4110"], ["FIN4210"]]
+        },
+        {
+          "id": "electives-1st", "label": "Elective Courses (1st Major: Mathematics and Applied Mathematics)", "units": 12, "rule": "units",
+          "group": "1st major",
+          "note": "At least 12 units from the list",
+          "courses": [["CSC1006"], ["FMA4200"], ["FMA4800"], ["MAT3004"], ["MAT3006"], ["MAT3007"], ["MAT3220"], ["MAT3240"],
+                      ["MAT3250"], ["MAT3300"], ["MAT4220"], ["MAT4240"], ["MAT4500"], ["MAT6610"], ["MAT6710"], ["MAT6810"],
+                      ["RMS4060"]]
+        },
+        {
+          "id": "electives-2nd", "label": "Elective Courses (2nd Major: Finance)", "units": 12, "rule": "units",
+          "group": "2nd major",
+          "note": "At least 12 units from the list",
+          "courses": [["ECO3080"], ["ECO3090"], ["FIN3030"], ["FIN3060"], ["FIN3070"], ["FIN3090"], ["FIN3210"], ["FIN3340"],
+                      ["FIN4050"], ["FIN4060"], ["FIN4080"], ["FIN4120"], ["FIN4220"], ["FIN4230"], ["FIN4231"], ["FIN4560"],
+                      ["STA3020"], ["STA4003"]]
+        },
+        {
+          "id": "capstone", "label": "Research Component/Capstone Course/Final Year Project", "units": 3, "rule": "all",
+          "group": "1st major",
+          "courses": [["MAT4400"]]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "default": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["MAT1001", "MAT1011"]]},
+                                  {"block": "required-2nd", "courses": [["ACT2111"], ["ECO2011"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["FIN2010"], ["MAT1002", "MAT1012"]]},
+                                  {"block": "required-1st", "courses": [["MAT2040", "MAT2042"]]}]},
+      {"term": "Y2 T1", "items": [{"block": "required-1st", "courses": [["CSC1005"], ["MAT2050", "MAT2060"], ["STA2001H"]]},
+                                  {"block": "required-2nd", "courses": [["ECO2021"]]}]},
+      {"term": "Y2 T2", "items": [{"block": "required-2nd", "courses": [["ECO3121"], ["FIN3380"]]},
+                                  {"block": "required-1st", "courses": [["MAT2001"], ["STA2002H"]]}]},
+      {"term": "Y3 T1", "items": [{"block": "required-2nd", "courses": [["FIN3080"], ["FIN4210"]]},
+                                  {"block": "required-1st", "courses": [["MAT3040", "MAT3042"]]},
+                                  {"block": "electives-1st", "count": 1, "units": 3, "note": "Any one major elective course (either major)"}]},
+      {"term": "Y3 T2", "items": [{"block": "required-2nd", "courses": [["FIN4110"]]},
+                                  {"block": "required-1st", "courses": [["MAT3280"], ["MAT4001"]]},
+                                  {"block": "capstone", "courses": [["MAT4400"]]}]},
+      {"term": "Y4 T1", "items": [{"block": "required-1st", "courses": [["STA4001"]]},
+                                  {"block": "electives-1st", "count": 4, "units": 12, "note": "Any four major elective courses (either major)"}]},
+      {"term": "Y4 T2", "items": [{"block": "electives-1st", "count": 3, "units": 9, "note": "Any three major elective courses (either major)"}]}
+    ]
+  },
+  "units": {},
+  "notes": [
+    "All School Package courses, 1st-major Required and Elective courses at 2000 level and above, the capstone MAT4400, and ECO3121 count toward the major GPA.",
+    "Students may (with approval, irrevocably) opt out of the double major and complete the 1st major (Mathematics and Applied Mathematics) single-major scheme instead."
+  ],
+  "review": [
+    "MAT6610, MAT6710 and MAT6810 (1st/2nd-major Mathematics elective list) are not in SIS (likely postgraduate courses); the PDF gives no units, so they are listed without units.",
+    "The pattern says only \"Major Elective(s): N courses\" without naming the major; these items are attached to electives-1st but may be taken from either major's elective list."
+  ]
+}

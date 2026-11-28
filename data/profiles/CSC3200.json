@@ -1,0 +1,51 @@
+{
+  "code": "CSC3200",
+  "summary": "Data structures (lists, stacks, queues, trees, heaps, hash tables, graphs) and advanced programming, probably in C++ (check the syllabus), with complexity analysis.",
+  "topics": [
+    "data-structures",
+    "algorithms",
+    "programming"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE1001",
+      "kind": "inferred",
+      "note": ""
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE1001"
+    ]
+  ],
+  "intensity": {
+    "math": 2,
+    "coding": 5,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "If the course uses C++: learn pointers, references and classes beforehand",
+      "Practise easy LeetCode problems"
+    ],
+    "resources": [
+      {
+        "title": "LearnCpp.com (C++ from scratch)",
+        "url": "https://www.learncpp.com/"
+      },
+      {
+        "title": "MIT OCW 6.006 Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

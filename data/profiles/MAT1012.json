@@ -1,0 +1,54 @@
+{
+  "code": "MAT1012",
+  "summary": "Honours Calculus II: multivariable calculus and series with rigorous proofs, continuing MAT1011.",
+  "topics": [
+    "calculus"
+  ],
+  "prereqs": [
+    {
+      "code": "MAT1011",
+      "kind": "inferred",
+      "note": "one of MAT1011 / MAT1001"
+    },
+    {
+      "code": "MAT1001",
+      "kind": "inferred",
+      "note": "one of MAT1011 / MAT1001"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "MAT1011",
+      "MAT1001"
+    ]
+  ],
+  "intensity": {
+    "math": 5,
+    "coding": 0,
+    "theory": 5
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Comfort with epsilon-delta arguments from MAT1011"
+    ],
+    "resources": [
+      {
+        "title": "MIT OCW 18.02SC Multivariable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+      },
+      {
+        "title": "Book of Proof (Hammack, free)",
+        "url": "https://www.people.vcu.edu/~rhammack/BookOfProof/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

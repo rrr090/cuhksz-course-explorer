@@ -1,0 +1,46 @@
+{
+  "code": "CSC4160",
+  "summary": "Cloud computing: cloud architecture, virtualisation, cloud services, big-data analytics and programming toolkits.",
+  "topics": [
+    "cloud",
+    "systems"
+  ],
+  "prereqs": [
+    {
+      "code": "CSC3200",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    },
+    {
+      "code": "CSC3150",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 4,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Linux, Docker basics"
+    ],
+    "resources": [
+      {
+        "title": "MIT: The Missing Semester (shell, git, tools)",
+        "url": "https://missing.csail.mit.edu/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

@@ -1,0 +1,42 @@
+{
+  "code": "MAT2040",
+  "summary": "Linear algebra: linear systems, matrices, vector spaces, determinants, linear maps, orthogonality, eigenvalues, quadratic forms and (if time) the SVD. Probably the single most-used maths course in AI.",
+  "topics": [
+    "linear-algebra"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 4,
+    "coding": 1,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Watch the 3Blue1Brown series for geometric intuition before term starts"
+    ],
+    "resources": [
+      {
+        "title": "3Blue1Brown: Essence of Linear Algebra",
+        "url": "https://www.3blue1brown.com/topics/linear-algebra"
+      },
+      {
+        "title": "MIT OCW 18.06 Linear Algebra (Strang)",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      },
+      {
+        "title": "Mathematics for Machine Learning (free book)",
+        "url": "https://mml-book.github.io/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

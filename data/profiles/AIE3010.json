@@ -1,0 +1,59 @@
+{
+  "code": "AIE3010",
+  "summary": "Generative AI: autoregressive models and transformers, VAEs, GANs, diffusion models and large language models, with hands-on projects. Seen from the scheme title only so far; details are a best guess until a syllabus is available.",
+  "topics": [
+    "generative-models",
+    "deep-learning",
+    "nlp"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3007",
+      "kind": "inferred",
+      "note": ""
+    },
+    {
+      "code": "MAT2040",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE3007"
+    ]
+  ],
+  "intensity": {
+    "math": 4,
+    "coding": 4,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Build a tiny GPT following Karpathy"
+    ],
+    "resources": [
+      {
+        "title": "Karpathy: Neural Networks Zero to Hero",
+        "url": "https://karpathy.ai/zero-to-hero.html"
+      },
+      {
+        "title": "Hugging Face diffusion models class",
+        "url": "https://github.com/huggingface/diffusion-models-class"
+      },
+      {
+        "title": "Dive into Deep Learning (free, with code)",
+        "url": "https://d2l.ai/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

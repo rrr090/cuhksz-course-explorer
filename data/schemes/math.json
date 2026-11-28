@@ -1,0 +1,1520 @@
+{
+  "format": 1,
+  "id": "math",
+  "programme": "Mathematics and Applied Mathematics",
+  "school": "SSE",
+  "kind": "single",
+  "cohort": "2025-26 and thereafter",
+  "updated": "2026-07-20",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-08/study_scheme_-_math_2025-26_and_thereafter_3rd2026_20260720_0.pdf",
+  "variant_label": "Stream",
+  "variants": [
+    {
+      "id": "pure",
+      "label": "Pure Mathematics Stream",
+      "total_units": 70,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 22,
+          "rule": "all",
+          "courses": [
+            [
+              "CHM1001",
+              "CHM1011"
+            ],
+            [
+              [
+                "CSC1005",
+                "CSC1006"
+              ],
+              [
+                "CSC1001",
+                "CSC1002"
+              ],
+              [
+                "CSC1003",
+                "CSC1004"
+              ]
+            ],
+            [
+              [
+                "MAT1011",
+                "MAT1012"
+              ],
+              [
+                "MAT1001",
+                "MAT1002"
+              ]
+            ],
+            [
+              "MAT2042",
+              "MAT2040"
+            ],
+            [
+              "PHY1001",
+              "PHY1011"
+            ],
+            [
+              "STA2001H"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 27,
+          "rule": "all",
+          "courses": [
+            [
+              "MAT2001"
+            ],
+            [
+              "MAT2050",
+              "MAT2060"
+            ],
+            [
+              "MAT3004"
+            ],
+            [
+              "MAT3006"
+            ],
+            [
+              "MAT3040",
+              "MAT3042"
+            ],
+            [
+              "MAT3253"
+            ],
+            [
+              "MAT4002"
+            ],
+            [
+              "MAT4033"
+            ],
+            [
+              "MAT4220"
+            ]
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 21,
+          "rule": "units",
+          "note": "21 units selected from the list",
+          "courses": [
+            [
+              "BIO1001"
+            ],
+            [
+              "CSC3001"
+            ],
+            [
+              "FMA4800"
+            ],
+            [
+              "MAT2240"
+            ],
+            [
+              "MAT3005"
+            ],
+            [
+              "MAT3007"
+            ],
+            [
+              "MAT3093"
+            ],
+            [
+              "MAT3220"
+            ],
+            [
+              "MAT3240"
+            ],
+            [
+              "MAT3250"
+            ],
+            [
+              "MAT3280"
+            ],
+            [
+              "MAT3300"
+            ],
+            [
+              "MAT3340"
+            ],
+            [
+              "MAT3350"
+            ],
+            [
+              "MAT4001"
+            ],
+            [
+              "MAT4003"
+            ],
+            [
+              "MAT4004"
+            ],
+            [
+              "MAT4006"
+            ],
+            [
+              "MAT4007"
+            ],
+            [
+              "MAT4010"
+            ],
+            [
+              "MAT4080"
+            ],
+            [
+              "MAT4400"
+            ],
+            [
+              "MAT4500"
+            ],
+            [
+              "MAT4600"
+            ],
+            [
+              "MAT5110"
+            ],
+            [
+              "MAT5120"
+            ],
+            [
+              "MAT5140"
+            ],
+            [
+              "MAT5210"
+            ],
+            [
+              "MAT5320"
+            ],
+            [
+              "MAT6110"
+            ],
+            [
+              "MAT6115"
+            ],
+            [
+              "MAT6230"
+            ],
+            [
+              "MAT6330"
+            ],
+            [
+              "PHY4221"
+            ],
+            [
+              "STA4001"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "applied",
+      "label": "Applied Mathematics Stream",
+      "total_units": 70,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 22,
+          "rule": "all",
+          "courses": [
+            [
+              "CHM1001",
+              "CHM1011"
+            ],
+            [
+              [
+                "CSC1005",
+                "CSC1006"
+              ],
+              [
+                "CSC1001",
+                "CSC1002"
+              ],
+              [
+                "CSC1003",
+                "CSC1004"
+              ]
+            ],
+            [
+              [
+                "MAT1011",
+                "MAT1012"
+              ],
+              [
+                "MAT1001",
+                "MAT1002"
+              ]
+            ],
+            [
+              "MAT2042",
+              "MAT2040"
+            ],
+            [
+              "PHY1001",
+              "PHY1011"
+            ],
+            [
+              "STA2001H"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 27,
+          "rule": "all",
+          "courses": [
+            [
+              "MAT2001"
+            ],
+            [
+              "MAT2050",
+              "MAT2060"
+            ],
+            [
+              "MAT3006"
+            ],
+            [
+              "MAT3007"
+            ],
+            [
+              "MAT3040",
+              "MAT3042"
+            ],
+            [
+              "MAT3253"
+            ],
+            [
+              "MAT3300"
+            ],
+            [
+              "MAT4001"
+            ],
+            [
+              "MAT4220"
+            ]
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 21,
+          "rule": "units",
+          "note": "21 units selected from the list",
+          "courses": [
+            [
+              "BIM3001"
+            ],
+            [
+              "BIO1001"
+            ],
+            [
+              "CHM2002"
+            ],
+            [
+              "CSC3001"
+            ],
+            [
+              "CSC3002"
+            ],
+            [
+              "CSC3100"
+            ],
+            [
+              "DDA3020"
+            ],
+            [
+              "FMA4800"
+            ],
+            [
+              "MAT2240"
+            ],
+            [
+              "MAT3004"
+            ],
+            [
+              "MAT3093"
+            ],
+            [
+              "MAT3220"
+            ],
+            [
+              "MAT3240"
+            ],
+            [
+              "MAT3250"
+            ],
+            [
+              "MAT3280"
+            ],
+            [
+              "MAT3340"
+            ],
+            [
+              "MAT3350"
+            ],
+            [
+              "MAT4002"
+            ],
+            [
+              "MAT4003"
+            ],
+            [
+              "MAT4004"
+            ],
+            [
+              "MAT4006"
+            ],
+            [
+              "MAT4007"
+            ],
+            [
+              "MAT4010"
+            ],
+            [
+              "MAT4033"
+            ],
+            [
+              "MAT4240"
+            ],
+            [
+              "MAT4400"
+            ],
+            [
+              "MAT4500"
+            ],
+            [
+              "MAT4600"
+            ],
+            [
+              "MAT5140"
+            ],
+            [
+              "MAT5620"
+            ],
+            [
+              "MAT6110"
+            ],
+            [
+              "MAT6115"
+            ],
+            [
+              "MAT6610"
+            ],
+            [
+              "PHY2001"
+            ],
+            [
+              "PHY3002"
+            ],
+            [
+              "PHY3110"
+            ],
+            [
+              "PHY3310"
+            ],
+            [
+              "PHY4221"
+            ],
+            [
+              "PHY4510"
+            ],
+            [
+              "STA4001"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "financial",
+      "label": "Financial Mathematics Stream",
+      "total_units": 70,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 22,
+          "rule": "all",
+          "courses": [
+            [
+              "CHM1001",
+              "CHM1011"
+            ],
+            [
+              [
+                "CSC1005",
+                "CSC1006"
+              ],
+              [
+                "CSC1001",
+                "CSC1002"
+              ],
+              [
+                "CSC1003",
+                "CSC1004"
+              ]
+            ],
+            [
+              [
+                "MAT1011",
+                "MAT1012"
+              ],
+              [
+                "MAT1001",
+                "MAT1002"
+              ]
+            ],
+            [
+              "MAT2042",
+              "MAT2040"
+            ],
+            [
+              "PHY1001",
+              "PHY1011"
+            ],
+            [
+              "STA2001H"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 27,
+          "rule": "all",
+          "courses": [
+            [
+              "ECO3121"
+            ],
+            [
+              "FIN3080"
+            ],
+            [
+              "MAT2001"
+            ],
+            [
+              "MAT2050",
+              "MAT2060"
+            ],
+            [
+              "MAT3040",
+              "MAT3042"
+            ],
+            [
+              "MAT3280"
+            ],
+            [
+              "MAT4001"
+            ],
+            [
+              "STA2002H"
+            ],
+            [
+              "STA4001"
+            ]
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 21,
+          "rule": "units",
+          "note": "21 units selected from the list",
+          "courses": [
+            [
+              "BIO1001"
+            ],
+            [
+              "CSC3100"
+            ],
+            [
+              "DDA3600"
+            ],
+            [
+              "ECO2011"
+            ],
+            [
+              "ECO3410"
+            ],
+            [
+              "FIN2010"
+            ],
+            [
+              "FIN4110"
+            ],
+            [
+              "FIN4120"
+            ],
+            [
+              "FMA4200"
+            ],
+            [
+              "FMA4800"
+            ],
+            [
+              "MAT2240"
+            ],
+            [
+              "MAT3006"
+            ],
+            [
+              "MAT3007"
+            ],
+            [
+              "MAT3220"
+            ],
+            [
+              "MAT3240"
+            ],
+            [
+              "MAT3250"
+            ],
+            [
+              "MAT3300"
+            ],
+            [
+              "MAT3340"
+            ],
+            [
+              "MAT4220"
+            ],
+            [
+              "MAT4240"
+            ],
+            [
+              "MAT4400"
+            ],
+            [
+              "MAT4500"
+            ],
+            [
+              "MAT6610"
+            ],
+            [
+              "MAT6710"
+            ],
+            [
+              "MAT6810"
+            ],
+            [
+              "RMS4001"
+            ],
+            [
+              "RMS4050"
+            ],
+            [
+              "RMS4060"
+            ],
+            [
+              "STA4004"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "modeling-ai",
+      "label": "Mathematical Modeling and AI Stream",
+      "total_units": 70,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "School Package",
+          "units": 22,
+          "rule": "all",
+          "courses": [
+            [
+              "CHM1001",
+              "CHM1011"
+            ],
+            [
+              [
+                "CSC1005",
+                "CSC1006"
+              ],
+              [
+                "CSC1001",
+                "CSC1002"
+              ],
+              [
+                "CSC1003",
+                "CSC1004"
+              ]
+            ],
+            [
+              [
+                "MAT1011",
+                "MAT1012"
+              ],
+              [
+                "MAT1001",
+                "MAT1002"
+              ]
+            ],
+            [
+              "MAT2042",
+              "MAT2040"
+            ],
+            [
+              "PHY1001",
+              "PHY1011"
+            ],
+            [
+              "STA2001H"
+            ]
+          ]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 27,
+          "rule": "all",
+          "courses": [
+            [
+              "CSC3100"
+            ],
+            [
+              "MAT2001"
+            ],
+            [
+              "MAT2050",
+              "MAT2060"
+            ],
+            [
+              "MAT2240"
+            ],
+            [
+              "MAT3007"
+            ],
+            [
+              "MAT3040",
+              "MAT3042"
+            ],
+            [
+              "MAT3300"
+            ],
+            [
+              "MAT3340"
+            ],
+            [
+              "MAT4001"
+            ]
+          ]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 21,
+          "rule": "units",
+          "note": "21 units selected from the list",
+          "courses": [
+            [
+              "AIE3002"
+            ],
+            [
+              "BIM2005"
+            ],
+            [
+              "BIM3001"
+            ],
+            [
+              "BIO1001"
+            ],
+            [
+              "BME3320"
+            ],
+            [
+              "CSC3001"
+            ],
+            [
+              "CSC3002"
+            ],
+            [
+              "DDA3020"
+            ],
+            [
+              "DDA4210"
+            ],
+            [
+              "DDA4250"
+            ],
+            [
+              "ECE4513"
+            ],
+            [
+              "ERG2010"
+            ],
+            [
+              "FMA4800"
+            ],
+            [
+              "MAT3006"
+            ],
+            [
+              "MAT3220"
+            ],
+            [
+              "MAT3240"
+            ],
+            [
+              "MAT3250"
+            ],
+            [
+              "MAT3253"
+            ],
+            [
+              "MAT3280"
+            ],
+            [
+              "MAT3350"
+            ],
+            [
+              "MAT4002"
+            ],
+            [
+              "MAT4003"
+            ],
+            [
+              "MAT4004"
+            ],
+            [
+              "MAT4006"
+            ],
+            [
+              "MAT4007"
+            ],
+            [
+              "MAT4010"
+            ],
+            [
+              "MAT4033"
+            ],
+            [
+              "MAT4220"
+            ],
+            [
+              "MAT4240"
+            ],
+            [
+              "MAT4400"
+            ],
+            [
+              "MAT4500"
+            ],
+            [
+              "MAT4600"
+            ],
+            [
+              "MAT6610"
+            ],
+            [
+              "MAT6630"
+            ],
+            [
+              "PHY2650"
+            ],
+            [
+              "STA4001"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "pure": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "CHM1001",
+                "CHM1011"
+              ],
+              [
+                "CSC1005",
+                "CSC1001",
+                "CSC1003"
+              ],
+              [
+                "MAT1011",
+                "MAT1001"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "CSC1006",
+                "CSC1002",
+                "CSC1004"
+              ],
+              [
+                "MAT1012",
+                "MAT1002"
+              ],
+              [
+                "PHY1001",
+                "PHY1011"
+              ],
+              [
+                "MAT2042",
+                "MAT2040"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "STA2001H"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT2001"
+              ],
+              [
+                "MAT2050",
+                "MAT2060"
+              ],
+              [
+                "MAT3040",
+                "MAT3042"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT3004"
+              ],
+              [
+                "MAT3253"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT3006"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Major Elective(s): two courses"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT4002"
+              ],
+              [
+                "MAT4220"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Major Elective(s): one course"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT4033"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Major Elective(s): two courses"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Major Elective(s): two courses"
+          }
+        ]
+      }
+    ],
+    "applied": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "CHM1001",
+                "CHM1011"
+              ],
+              [
+                "CSC1005",
+                "CSC1001",
+                "CSC1003"
+              ],
+              [
+                "MAT1011",
+                "MAT1001"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "CSC1006",
+                "CSC1002",
+                "CSC1004"
+              ],
+              [
+                "MAT1012",
+                "MAT1002"
+              ],
+              [
+                "PHY1001",
+                "PHY1011"
+              ],
+              [
+                "MAT2042",
+                "MAT2040"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "STA2001H"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT2001"
+              ],
+              [
+                "MAT2050",
+                "MAT2060"
+              ],
+              [
+                "MAT3040",
+                "MAT3042"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT3253"
+              ],
+              [
+                "MAT4001"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT3006"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Major Elective(s): two courses"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT3007"
+              ],
+              [
+                "MAT3300"
+              ],
+              [
+                "MAT4220"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "electives",
+            "count": 3,
+            "units": 9,
+            "note": "Major Elective(s): three courses"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Major Elective(s): two courses"
+          }
+        ]
+      }
+    ],
+    "financial": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "CHM1001",
+                "CHM1011"
+              ],
+              [
+                "CSC1005",
+                "CSC1001",
+                "CSC1003"
+              ],
+              [
+                "MAT1011",
+                "MAT1001"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "CSC1006",
+                "CSC1002",
+                "CSC1004"
+              ],
+              [
+                "MAT1012",
+                "MAT1002"
+              ],
+              [
+                "PHY1001",
+                "PHY1011"
+              ],
+              [
+                "MAT2042",
+                "MAT2040"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "STA2001H"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT2001"
+              ],
+              [
+                "MAT2050",
+                "MAT2060"
+              ],
+              [
+                "MAT3040",
+                "MAT3042"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT4001"
+              ],
+              [
+                "STA2002H"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "ECO3121"
+              ],
+              [
+                "FIN3080"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Major Elective(s): one course"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT3280"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Major Elective(s): two courses"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "STA4001"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Major Elective(s): two courses"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Major Elective(s): two courses"
+          }
+        ]
+      }
+    ],
+    "modeling-ai": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "CHM1001",
+                "CHM1011"
+              ],
+              [
+                "CSC1005",
+                "CSC1001",
+                "CSC1003"
+              ],
+              [
+                "MAT1011",
+                "MAT1001"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "CSC1006",
+                "CSC1002",
+                "CSC1004"
+              ],
+              [
+                "MAT1012",
+                "MAT1002"
+              ],
+              [
+                "PHY1001",
+                "PHY1011"
+              ],
+              [
+                "MAT2042",
+                "MAT2040"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [
+              [
+                "STA2001H"
+              ]
+            ]
+          },
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT2001"
+              ],
+              [
+                "MAT2050",
+                "MAT2060"
+              ],
+              [
+                "MAT3040",
+                "MAT3042"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT2240"
+              ],
+              [
+                "MAT4001"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "CSC3100"
+              ],
+              [
+                "MAT3007"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Major Elective(s): one course"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [
+              [
+                "MAT3300"
+              ],
+              [
+                "MAT3340"
+              ]
+            ]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Major Elective(s): one course"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "electives",
+            "count": 3,
+            "units": 9,
+            "note": "Major Elective(s): three courses"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Major Elective(s): two courses"
+          }
+        ]
+      }
+    ]
+  },
+  "units": {
+    "MAT4080": 3,
+    "MAT5110": 3,
+    "MAT5120": 3,
+    "MAT5140": 3,
+    "MAT5210": 3,
+    "MAT5320": 3,
+    "MAT5620": 3,
+    "MAT6110": 3,
+    "MAT6115": 3,
+    "MAT6230": 3,
+    "MAT6330": 3,
+    "MAT6610": 3,
+    "MAT6630": 3,
+    "MAT6710": 3,
+    "MAT6810": 3,
+    "AIE3002": 3,
+    "ERG2010": 3
+  },
+  "notes": [
+    "MAT1001 + MAT1002 may replace MAT1011 + MAT1012; MAT2040 may replace MAT2042; MAT2060 may replace MAT2050; MAT3042 may replace MAT3040.",
+    "CSC1001 + CSC1002 or CSC1003 + CSC1004 may replace CSC1005 + CSC1006; CHM1011 may replace CHM1001; PHY1011 may replace PHY1001.",
+    "Major GPA (all streams): MAT1001/1011, MAT1002/1012, MAT courses at 2000 level and above, plus the stream's listed non-MAT required/elective courses (see note [h] of the scheme).",
+    "Postgraduate (MPhil-PhD) courses in the elective lists need Year 3+, cumulative GPA 3.00+ and course-unit approval (or Graduate School Dean's special approval); they count toward cumulative and major GPA."
+  ],
+  "review": [
+    "MAT4080, AIE3002, ERG2010 and the MAT5xxx/6xxx postgraduate electives are not in SIS; units (3 each) taken from the scheme course list."
+  ]
+}

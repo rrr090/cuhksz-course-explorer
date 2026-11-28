@@ -1,0 +1,39 @@
+{
+  "code": "MSE2002",
+  "summary": "Physics foundation for materials: atomic, molecular and crystal structure, thermodynamics and phase transitions.",
+  "topics": [
+    "physics",
+    "materials"
+  ],
+  "prereqs": [
+    {
+      "code": "PHY1001",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 3,
+    "coding": 0,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "OpenStax University Physics vol. 2",
+        "url": "https://openstax.org/details/books/university-physics-volume-2"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

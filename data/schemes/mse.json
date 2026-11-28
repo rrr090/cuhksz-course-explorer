@@ -1,0 +1,124 @@
+{
+  "format": 1,
+  "id": "mse",
+  "programme": "Materials Science and Engineering",
+  "school": "SSE",
+  "kind": "single",
+  "cohort": "2024-25 and thereafter",
+  "updated": "2025-09-07",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2025-09/Study%20Scheme%20-%20MSE_2024-25%20and%20thereafter_Circular%28AB2025_C047%29_0.pdf",
+  "variant_label": "Stream",
+  "variants": [
+    {
+      "id": "advanced-materials",
+      "label": "Advanced Materials Stream",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package", "label": "School Package", "units": 22, "rule": "all",
+          "courses": [["CHM1001", "CHM1011"], ["CSC1005", "CSC1001", "CSC1003"], ["CSC1006", "CSC1002", "CSC1004"],
+                      ["MAT1001"], ["MAT1002"], ["MAT2040", "MAT2042"], ["PHY1001", "PHY1011"], ["STA2001", "STA2001H"]]
+        },
+        {
+          "id": "required", "label": "Required Courses", "units": 33, "rule": "all",
+          "courses": [["CHM3520"], ["MSE2001"], ["MSE2002"], ["MSE2003"], ["MSE2012"], ["MSE3003"], ["MSE3005"],
+                      ["MSE3306"], ["MSE4020"], ["MSE4610"], ["MSE4620"], ["MSE4640"]]
+        },
+        {
+          "id": "electives-a", "label": "Elective Courses (a)", "units": 6, "rule": "units",
+          "note": "6 units from list (a) (part of the 17 elective units)",
+          "courses": [["BIO2004"], ["CHM2002"], ["CHM2110"], ["CHM2210"], ["CHM2310"], ["CHM4422"], ["CHM4630"],
+                      ["MSE3011"], ["MSE3013"], ["MSE3407"], ["MSE3408"], ["MSE4450"], ["MSE4550"], ["MSE4560"],
+                      ["PHY2010"]]
+        },
+        {
+          "id": "electives-b", "label": "Elective Courses (b)", "units": 11, "rule": "units",
+          "note": "11 units from list (b) (part of the 17 elective units)",
+          "courses": [["CHM2118"], ["CHM3418"], ["CHM3540"], ["CHM4342"], ["CSC3002"], ["CSC3100"], ["ECE2050"],
+                      ["ECE3060"], ["ECE4006"], ["ECE4010"], ["ECE4306"], ["ENE3002"], ["ENE3005"], ["ENE3006"],
+                      ["ERG2010"], ["MAT3007"], ["MSE2021"], ["MSE3001"], ["MSE3002"], ["MSE3007"], ["MSE3009"],
+                      ["MSE3022"], ["MSE3404"], ["MSE4005"], ["MSE4630"], ["MSE4650"], ["MSE4660"], ["PHY1010"],
+                      ["PHY1910"], ["PHY1920"], ["PHY2020"], ["PHY2610"], ["PHY2650"], ["PHY3002"], ["PHY3006"],
+                      ["PHY3007"], ["PHY3260"], ["PHY3410"], ["PHY4001"], ["PHY4003"]]
+        }
+      ]
+    },
+    {
+      "id": "intelligent-materials",
+      "label": "Intelligent Materials Stream",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package", "label": "School Package", "units": 22, "rule": "all",
+          "courses": [["CHM1001", "CHM1011"], ["CSC1005", "CSC1001", "CSC1003"], ["CSC1006", "CSC1002", "CSC1004"],
+                      ["MAT1001"], ["MAT1002"], ["MAT2040", "MAT2042"], ["PHY1001", "PHY1011"], ["STA2001", "STA2001H"]]
+        },
+        {
+          "id": "required", "label": "Required Courses", "units": 33, "rule": "all",
+          "courses": [["CSC3100"], ["ECE3060"], ["ECE4010"], ["MSE2001"], ["MSE2002"], ["MSE2003"], ["MSE2012"],
+                      ["MSE3003"], ["MSE3306"], ["MSE4020"], ["MSE4650"], ["MSE4660"]]
+        },
+        {
+          "id": "electives-a", "label": "Elective Courses (a)", "units": 6, "rule": "units",
+          "note": "6 units from list (a) (part of the 17 elective units)",
+          "courses": [["BIO2004"], ["CHM2002"], ["CHM2110"], ["CHM2210"], ["CHM2310"], ["CHM4422"], ["CHM4630"],
+                      ["MSE3011"], ["MSE3013"], ["MSE3407"], ["MSE3408"], ["MSE4450"], ["MSE4550"], ["MSE4560"],
+                      ["PHY2010"]]
+        },
+        {
+          "id": "electives-b", "label": "Elective Courses (b)", "units": 11, "rule": "units",
+          "note": "11 units from list (b) (part of the 17 elective units)",
+          "courses": [["CHM2118"], ["CHM3418"], ["CHM3520"], ["CHM3540"], ["CHM4342"], ["CSC3002"], ["ECE2050"],
+                      ["ECE4006"], ["ECE4306"], ["ENE3002"], ["ENE3005"], ["ENE3006"], ["ERG2010"], ["MAT3007"],
+                      ["MSE2021"], ["MSE3001"], ["MSE3002"], ["MSE3005"], ["MSE3007"], ["MSE3009"], ["MSE3022"],
+                      ["MSE3404"], ["MSE4005"], ["MSE4610"], ["MSE4620"], ["MSE4630"], ["MSE4640"], ["PHY1010"],
+                      ["PHY1910"], ["PHY1920"], ["PHY2020"], ["PHY2610"], ["PHY2650"], ["PHY3002"], ["PHY3006"],
+                      ["PHY3007"], ["PHY3260"], ["PHY3410"], ["PHY4001"], ["PHY4003"]]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "advanced-materials": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CHM1001", "CHM1011"], ["CSC1005", "CSC1001", "CSC1003"], ["MAT1001"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["CSC1006", "CSC1002", "CSC1004"], ["MAT1002"], ["MAT2040", "MAT2042"], ["PHY1001", "PHY1011"]]}]},
+      {"term": "Y2 T1", "items": [{"block": "school-package", "courses": [["STA2001", "STA2001H"]]},
+                                  {"block": "required", "courses": [["CHM3520"], ["MSE2001"], ["MSE2002"]]}]},
+      {"term": "Y2 T2", "items": [{"block": "required", "courses": [["MSE2003"], ["MSE2012"]]},
+                                  {"block": "electives-a", "count": 1, "units": 3, "note": "One course from list (a)"}]},
+      {"term": "Y3 T1", "items": [{"block": "required", "courses": [["MSE3005"], ["MSE3306"]]},
+                                  {"block": "electives-b", "count": 2, "units": 6, "note": "Two courses from list (b)"}]},
+      {"term": "Y3 T2", "items": [{"block": "required", "courses": [["MSE3003"], ["MSE4620"], ["MSE4640"]]},
+                                  {"block": "electives-a", "count": 1, "units": 3, "note": "One course from list (a)"}]},
+      {"term": "Y4 T1", "items": [{"block": "required", "courses": [["MSE4610"]]},
+                                  {"block": "electives-b", "count": 2, "units": 5, "note": "Two courses from list (b), 5 units"}]},
+      {"term": "Y4 T2", "items": [{"block": "required", "courses": [["MSE4020"]]}]}
+    ],
+    "intelligent-materials": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["CHM1001", "CHM1011"], ["CSC1005", "CSC1001", "CSC1003"], ["MAT1001"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["CSC1006", "CSC1002", "CSC1004"], ["MAT1002"], ["MAT2040", "MAT2042"], ["PHY1001", "PHY1011"]]}]},
+      {"term": "Y2 T1", "items": [{"block": "school-package", "courses": [["STA2001", "STA2001H"]]},
+                                  {"block": "required", "courses": [["CSC3100"], ["MSE2001"], ["MSE2002"]]}]},
+      {"term": "Y2 T2", "items": [{"block": "required", "courses": [["MSE2003"], ["MSE2012"], ["ECE4010"]]}]},
+      {"term": "Y3 T1", "items": [{"block": "required", "courses": [["ECE3060"], ["MSE3306"]]},
+                                  {"block": "electives-b", "count": 2, "units": 6, "note": "Two courses from list (b)"}]},
+      {"term": "Y3 T2", "items": [{"block": "required", "courses": [["MSE3003"], ["MSE4650"]]},
+                                  {"block": "electives-a", "count": 2, "units": 6, "note": "Two courses from list (a)"}]},
+      {"term": "Y4 T1", "items": [{"block": "required", "courses": [["MSE4660"]]},
+                                  {"block": "electives-b", "count": 2, "units": 5, "note": "Two courses from list (b), 5 units"}]},
+      {"term": "Y4 T2", "items": [{"block": "required", "courses": [["MSE4020"]]}]}
+    ]
+  },
+  "units": {"ERG2010": 3, "MSE3407": 3, "MSE3408": 3, "MSE4450": 3, "MSE4550": 3, "MSE4560": 3},
+  "notes": [
+    "Students must specialize in one of the two streams (Advanced Materials or Intelligent Materials).",
+    "CSC1001 + CSC1002 or CSC1003 + CSC1004 may replace CSC1005 + CSC1006.",
+    "MAT2042 may replace MAT2040, STA2001H may replace STA2001, CHM1011 may replace CHM1001, PHY1011 may replace PHY1001.",
+    "CHM1001/CHM1011 and all Major Required and Major Elective courses at 2000 level and above count toward the major GPA.",
+    "Some courses were renamed from 2025-26 term 1 (MSE2012, MSE2021, MSE3009, MSE3022, ENE3006, ECE4006) (same course codes)."
+  ],
+  "review": [
+    "ERG2010, MSE3407, MSE3408, MSE4450, MSE4550, MSE4560 are not in SIS; units (3 each) taken from the scheme's course list."
+  ]
+}

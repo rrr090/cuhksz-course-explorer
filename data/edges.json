@@ -1,0 +1,1034 @@
+[
+ {
+  "from": "ACT2111",
+  "to": "ACT4244",
+  "type": "similar",
+  "weight": 0.557
+ },
+ {
+  "from": "ACT2111",
+  "to": "FIN2010",
+  "type": "similar",
+  "weight": 0.355
+ },
+ {
+  "from": "ACT4244",
+  "to": "BMA3001",
+  "type": "similar",
+  "weight": 0.327
+ },
+ {
+  "from": "ACT4244",
+  "to": "MKT4180",
+  "type": "similar",
+  "weight": 0.376
+ },
+ {
+  "from": "AIE1001",
+  "to": "CSC3150",
+  "type": "similar",
+  "weight": 0.329
+ },
+ {
+  "from": "AIE1001",
+  "to": "CSC3200",
+  "type": "similar",
+  "weight": 0.311
+ },
+ {
+  "from": "AIE1001",
+  "to": "CSC4001",
+  "type": "similar",
+  "weight": 0.309
+ },
+ {
+  "from": "AIE1001",
+  "to": "ECE4310",
+  "type": "similar",
+  "weight": 0.3
+ },
+ {
+  "from": "AIE1003",
+  "to": "AIE1004",
+  "type": "similar",
+  "weight": 0.3
+ },
+ {
+  "from": "AIE1003",
+  "to": "AIE3015",
+  "type": "similar",
+  "weight": 0.253
+ },
+ {
+  "from": "AIE1901",
+  "to": "AIE1902",
+  "type": "similar",
+  "weight": 1.0
+ },
+ {
+  "from": "AIE1901",
+  "to": "AIE1903",
+  "type": "similar",
+  "weight": 0.949
+ },
+ {
+  "from": "AIE1901",
+  "to": "AIE1904",
+  "type": "similar",
+  "weight": 1.0
+ },
+ {
+  "from": "AIE1901",
+  "to": "AIE4901",
+  "type": "similar",
+  "weight": 0.328
+ },
+ {
+  "from": "AIE1902",
+  "to": "AIE1903",
+  "type": "similar",
+  "weight": 0.949
+ },
+ {
+  "from": "AIE1902",
+  "to": "AIE1904",
+  "type": "similar",
+  "weight": 1.0
+ },
+ {
+  "from": "AIE1902",
+  "to": "AIE4901",
+  "type": "similar",
+  "weight": 0.328
+ },
+ {
+  "from": "AIE1903",
+  "to": "AIE1904",
+  "type": "similar",
+  "weight": 0.949
+ },
+ {
+  "from": "AIE1903",
+  "to": "AIE2083",
+  "type": "similar",
+  "weight": 0.439
+ },
+ {
+  "from": "AIE1904",
+  "to": "AIE4901",
+  "type": "similar",
+  "weight": 0.328
+ },
+ {
+  "from": "AIE2040",
+  "to": "PHY3260",
+  "type": "similar",
+  "weight": 0.262
+ },
+ {
+  "from": "AIE2040",
+  "to": "STA2001H",
+  "type": "similar",
+  "weight": 0.748
+ },
+ {
+  "from": "AIE2040",
+  "to": "STA2002H",
+  "type": "similar",
+  "weight": 0.712
+ },
+ {
+  "from": "AIE2040",
+  "to": "STA4001",
+  "type": "similar",
+  "weight": 0.3
+ },
+ {
+  "from": "AIE2081",
+  "to": "AIE2082",
+  "type": "similar",
+  "weight": 0.875
+ },
+ {
+  "from": "AIE2081",
+  "to": "AIE2083",
+  "type": "similar",
+  "weight": 0.794
+ },
+ {
+  "from": "AIE2081",
+  "to": "AIE4901",
+  "type": "similar",
+  "weight": 0.622
+ },
+ {
+  "from": "AIE2081",
+  "to": "AIE4902",
+  "type": "similar",
+  "weight": 0.6
+ },
+ {
+  "from": "AIE2082",
+  "to": "AIE2083",
+  "type": "similar",
+  "weight": 0.883
+ },
+ {
+  "from": "AIE2082",
+  "to": "AIE4100",
+  "type": "similar",
+  "weight": 0.6
+ },
+ {
+  "from": "AIE2082",
+  "to": "AIE4901",
+  "type": "similar",
+  "weight": 0.6
+ },
+ {
+  "from": "AIE2082",
+  "to": "AIE4902",
+  "type": "similar",
+  "weight": 0.6
+ },
+ {
+  "from": "AIE2083",
+  "to": "AIE4100",
+  "type": "similar",
+  "weight": 0.6
+ },
+ {
+  "from": "AIE2083",
+  "to": "AIE4901",
+  "type": "similar",
+  "weight": 0.6
+ },
+ {
+  "from": "AIE2083",
+  "to": "AIE4902",
+  "type": "similar",
+  "weight": 0.6
+ },
+ {
+  "from": "AIE3001",
+  "to": "CSC4130",
+  "type": "similar",
+  "weight": 0.796
+ },
+ {
+  "from": "AIE3002",
+  "to": "CSC4012",
+  "type": "similar",
+  "weight": 0.699
+ },
+ {
+  "from": "AIE3002",
+  "to": "PHY3410",
+  "type": "similar",
+  "weight": 0.477
+ },
+ {
+  "from": "AIE3003",
+  "to": "AIE3004",
+  "type": "similar",
+  "weight": 0.24
+ },
+ {
+  "from": "AIE3004",
+  "to": "AIE3007",
+  "type": "similar",
+  "weight": 0.308
+ },
+ {
+  "from": "AIE3004",
+  "to": "BMA3001",
+  "type": "similar",
+  "weight": 0.342
+ },
+ {
+  "from": "AIE3004",
+  "to": "DDA4210",
+  "type": "similar",
+  "weight": 0.305
+ },
+ {
+  "from": "AIE3004",
+  "to": "ECO3080",
+  "type": "similar",
+  "weight": 0.308
+ },
+ {
+  "from": "AIE3005",
+  "to": "CSC3185",
+  "type": "similar",
+  "weight": 0.224
+ },
+ {
+  "from": "AIE3005",
+  "to": "MAT2040",
+  "type": "similar",
+  "weight": 0.3
+ },
+ {
+  "from": "AIE3005",
+  "to": "MAT2042",
+  "type": "similar",
+  "weight": 0.3
+ },
+ {
+  "from": "AIE3006",
+  "to": "AIE3201",
+  "type": "similar",
+  "weight": 0.469
+ },
+ {
+  "from": "AIE3006",
+  "to": "AIE3202",
+  "type": "similar",
+  "weight": 0.432
+ },
+ {
+  "from": "AIE3006",
+  "to": "AIE3206",
+  "type": "similar",
+  "weight": 0.268
+ },
+ {
+  "from": "AIE3007",
+  "to": "BMA3001",
+  "type": "similar",
+  "weight": 0.312
+ },
+ {
+  "from": "AIE3007",
+  "to": "DDA4210",
+  "type": "similar",
+  "weight": 0.475
+ },
+ {
+  "from": "AIE3007",
+  "to": "DDA4250",
+  "type": "similar",
+  "weight": 0.246
+ },
+ {
+  "from": "AIE3007",
+  "to": "ECO3080",
+  "type": "similar",
+  "weight": 0.532
+ },
+ {
+  "from": "AIE3010",
+  "to": "AIE3203",
+  "type": "similar",
+  "weight": 0.318
+ },
+ {
+  "from": "AIE3010",
+  "to": "CHM4342",
+  "type": "similar",
+  "weight": 0.232
+ },
+ {
+  "from": "AIE3010",
+  "to": "CSC4100",
+  "type": "similar",
+  "weight": 0.348
+ },
+ {
+  "from": "AIE3010",
+  "to": "DDA4220",
+  "type": "similar",
+  "weight": 0.262
+ },
+ {
+  "from": "AIE3012",
+  "to": "DDA4230",
+  "type": "similar",
+  "weight": 0.62
+ },
+ {
+  "from": "AIE3100",
+  "to": "AIE3206",
+  "type": "similar",
+  "weight": 0.272
+ },
+ {
+  "from": "AIE3100",
+  "to": "CSC4001",
+  "type": "similar",
+  "weight": 0.35
+ },
+ {
+  "from": "AIE3100",
+  "to": "ECE4310",
+  "type": "similar",
+  "weight": 0.261
+ },
+ {
+  "from": "AIE3201",
+  "to": "AIE3203",
+  "type": "similar",
+  "weight": 0.284
+ },
+ {
+  "from": "AIE3201",
+  "to": "ECE4513",
+  "type": "similar",
+  "weight": 0.321
+ },
+ {
+  "from": "AIE3201",
+  "to": "ECE4520",
+  "type": "similar",
+  "weight": 0.3
+ },
+ {
+  "from": "AIE3202",
+  "to": "ECE3060",
+  "type": "similar",
+  "weight": 0.308
+ },
+ {
+  "from": "AIE3202",
+  "to": "ECE4011",
+  "type": "similar",
+  "weight": 0.318
+ },
+ {
+  "from": "AIE3203",
+  "to": "CSC4100",
+  "type": "similar",
+  "weight": 0.27
+ },
+ {
+  "from": "AIE3203",
+  "to": "DDA4220",
+  "type": "similar",
+  "weight": 0.407
+ },
+ {
+  "from": "AIE3203",
+  "to": "ECE4513",
+  "type": "similar",
+  "weight": 0.26
+ },
+ {
+  "from": "AIE3203",
+  "to": "ECE4520",
+  "type": "similar",
+  "weight": 0.257
+ },
+ {
+  "from": "AIE3901",
+  "to": "AIE3902",
+  "type": "similar",
+  "weight": 0.884
+ },
+ {
+  "from": "AIE3901",
+  "to": "AIE4901",
+  "type": "similar",
+  "weight": 0.265
+ },
+ {
+  "from": "AIE3902",
+  "to": "AIE4901",
+  "type": "similar",
+  "weight": 0.221
+ },
+ {
+  "from": "AIE4100",
+  "to": "AIE4901",
+  "type": "similar",
+  "weight": 0.6
+ },
+ {
+  "from": "AIE4100",
+  "to": "AIE4902",
+  "type": "similar",
+  "weight": 0.6
+ },
+ {
+  "from": "AIE4901",
+  "to": "AIE4902",
+  "type": "similar",
+  "weight": 0.887
+ },
+ {
+  "from": "BMA3001",
+  "to": "DDA4210",
+  "type": "similar",
+  "weight": 0.305
+ },
+ {
+  "from": "BMA3001",
+  "to": "ECO3080",
+  "type": "similar",
+  "weight": 0.407
+ },
+ {
+  "from": "BMA3001",
+  "to": "MKT3310",
+  "type": "similar",
+  "weight": 0.405
+ },
+ {
+  "from": "BMA3001",
+  "to": "MKT4180",
+  "type": "similar",
+  "weight": 0.335
+ },
+ {
+  "from": "BMA3011",
+  "to": "CSC4001",
+  "type": "similar",
+  "weight": 0.245
+ },
+ {
+  "from": "CHM1001",
+  "to": "CHM2210",
+  "type": "similar",
+  "weight": 0.71
+ },
+ {
+  "from": "CHM1001",
+  "to": "CHM2310",
+  "type": "similar",
+  "weight": 0.707
+ },
+ {
+  "from": "CHM1001",
+  "to": "CHM4342",
+  "type": "similar",
+  "weight": 0.3
+ },
+ {
+  "from": "CHM1001",
+  "to": "MSE2001",
+  "type": "similar",
+  "weight": 0.425
+ },
+ {
+  "from": "CHM2210",
+  "to": "CHM2310",
+  "type": "similar",
+  "weight": 0.722
+ },
+ {
+  "from": "CHM2210",
+  "to": "CHM4342",
+  "type": "similar",
+  "weight": 0.405
+ },
+ {
+  "from": "CHM2210",
+  "to": "MSE2001",
+  "type": "similar",
+  "weight": 0.364
+ },
+ {
+  "from": "CHM2310",
+  "to": "CHM4342",
+  "type": "similar",
+  "weight": 0.303
+ },
+ {
+  "from": "CHM2310",
+  "to": "MSE2001",
+  "type": "similar",
+  "weight": 0.563
+ },
+ {
+  "from": "CHM4342",
+  "to": "CSC4100",
+  "type": "similar",
+  "weight": 0.308
+ },
+ {
+  "from": "CSC3001",
+  "to": "CSC4120",
+  "type": "similar",
+  "weight": 0.329
+ },
+ {
+  "from": "CSC3050",
+  "to": "CSC3060",
+  "type": "similar",
+  "weight": 0.39
+ },
+ {
+  "from": "CSC3050",
+  "to": "CSC3150",
+  "type": "similar",
+  "weight": 0.221
+ },
+ {
+  "from": "CSC3050",
+  "to": "ECE3300",
+  "type": "similar",
+  "weight": 0.24
+ },
+ {
+  "from": "CSC3050",
+  "to": "ECE4320",
+  "type": "similar",
+  "weight": 0.3
+ },
+ {
+  "from": "CSC3060",
+  "to": "CSC3150",
+  "type": "similar",
+  "weight": 0.457
+ },
+ {
+  "from": "CSC3150",
+  "to": "CSC3170",
+  "type": "similar",
+  "weight": 0.235
+ },
+ {
+  "from": "CSC3160",
+  "to": "CSC4100",
+  "type": "similar",
+  "weight": 0.242
+ },
+ {
+  "from": "CSC3170",
+  "to": "CSC4240",
+  "type": "similar",
+  "weight": 0.326
+ },
+ {
+  "from": "CSC3200",
+  "to": "CSC4120",
+  "type": "similar",
+  "weight": 0.232
+ },
+ {
+  "from": "CSC4001",
+  "to": "ECE4310",
+  "type": "similar",
+  "weight": 0.455
+ },
+ {
+  "from": "CSC4005",
+  "to": "CSC4107",
+  "type": "similar",
+  "weight": 0.503
+ },
+ {
+  "from": "CSC4005",
+  "to": "CSC4160",
+  "type": "similar",
+  "weight": 0.238
+ },
+ {
+  "from": "CSC4005",
+  "to": "ECE3300",
+  "type": "similar",
+  "weight": 0.3
+ },
+ {
+  "from": "CSC4012",
+  "to": "MAT2040",
+  "type": "similar",
+  "weight": 0.31
+ },
+ {
+  "from": "CSC4012",
+  "to": "MAT2042",
+  "type": "similar",
+  "weight": 0.312
+ },
+ {
+  "from": "CSC4012",
+  "to": "PHY3410",
+  "type": "similar",
+  "weight": 0.604
+ },
+ {
+  "from": "CSC4100",
+  "to": "DDA4220",
+  "type": "similar",
+  "weight": 0.458
+ },
+ {
+  "from": "CSC4107",
+  "to": "ECE3300",
+  "type": "similar",
+  "weight": 0.273
+ },
+ {
+  "from": "CSC4140",
+  "to": "MAT2040",
+  "type": "similar",
+  "weight": 0.305
+ },
+ {
+  "from": "CSC4140",
+  "to": "MAT2042",
+  "type": "similar",
+  "weight": 0.305
+ },
+ {
+  "from": "CSC4220",
+  "to": "DDA3005",
+  "type": "similar",
+  "weight": 0.753
+ },
+ {
+  "from": "CSC4220",
+  "to": "MAT2040",
+  "type": "similar",
+  "weight": 0.381
+ },
+ {
+  "from": "CSC4220",
+  "to": "MAT2041",
+  "type": "similar",
+  "weight": 0.717
+ },
+ {
+  "from": "CSC4220",
+  "to": "MAT2042",
+  "type": "similar",
+  "weight": 0.4
+ },
+ {
+  "from": "DDA3005",
+  "to": "MAT2040",
+  "type": "similar",
+  "weight": 0.382
+ },
+ {
+  "from": "DDA3005",
+  "to": "MAT2041",
+  "type": "similar",
+  "weight": 0.707
+ },
+ {
+  "from": "DDA3005",
+  "to": "MAT2042",
+  "type": "similar",
+  "weight": 0.366
+ },
+ {
+  "from": "DDA3005",
+  "to": "MAT3007",
+  "type": "similar",
+  "weight": 0.24
+ },
+ {
+  "from": "DDA4210",
+  "to": "ECO3080",
+  "type": "similar",
+  "weight": 0.472
+ },
+ {
+  "from": "DDA4210",
+  "to": "ECO3090",
+  "type": "similar",
+  "weight": 0.225
+ },
+ {
+  "from": "DDA4220",
+  "to": "DDA4250",
+  "type": "similar",
+  "weight": 0.267
+ },
+ {
+  "from": "DDA4220",
+  "to": "ECE4513",
+  "type": "similar",
+  "weight": 0.24
+ },
+ {
+  "from": "DDA4220",
+  "to": "ECE4520",
+  "type": "similar",
+  "weight": 0.296
+ },
+ {
+  "from": "DDA4230",
+  "to": "STA4001",
+  "type": "similar",
+  "weight": 0.232
+ },
+ {
+  "from": "DDA4250",
+  "to": "MAT3007",
+  "type": "similar",
+  "weight": 0.238
+ },
+ {
+  "from": "ECE3060",
+  "to": "ECE4011",
+  "type": "similar",
+  "weight": 0.422
+ },
+ {
+  "from": "ECE3060",
+  "to": "ECE4310",
+  "type": "similar",
+  "weight": 0.281
+ },
+ {
+  "from": "ECE3300",
+  "to": "ECE4320",
+  "type": "similar",
+  "weight": 0.267
+ },
+ {
+  "from": "ECE4011",
+  "to": "ECE4310",
+  "type": "similar",
+  "weight": 0.282
+ },
+ {
+  "from": "ECE4513",
+  "to": "ECE4520",
+  "type": "similar",
+  "weight": 0.339
+ },
+ {
+  "from": "ECO3080",
+  "to": "ECO3090",
+  "type": "similar",
+  "weight": 0.47
+ },
+ {
+  "from": "ECO3090",
+  "to": "FIN2010",
+  "type": "similar",
+  "weight": 0.301
+ },
+ {
+  "from": "ECO3090",
+  "to": "FIN3090",
+  "type": "similar",
+  "weight": 0.416
+ },
+ {
+  "from": "FIN2010",
+  "to": "FIN3090",
+  "type": "similar",
+  "weight": 0.324
+ },
+ {
+  "from": "FIN2010",
+  "to": "MGT2020",
+  "type": "similar",
+  "weight": 0.264
+ },
+ {
+  "from": "MAT1001",
+  "to": "MAT1002",
+  "type": "similar",
+  "weight": 0.868
+ },
+ {
+  "from": "MAT1001",
+  "to": "MAT1011",
+  "type": "similar",
+  "weight": 0.723
+ },
+ {
+  "from": "MAT1001",
+  "to": "MAT1012",
+  "type": "similar",
+  "weight": 0.742
+ },
+ {
+  "from": "MAT1002",
+  "to": "MAT1011",
+  "type": "similar",
+  "weight": 0.721
+ },
+ {
+  "from": "MAT1002",
+  "to": "MAT1012",
+  "type": "similar",
+  "weight": 0.788
+ },
+ {
+  "from": "MAT1011",
+  "to": "MAT1012",
+  "type": "similar",
+  "weight": 0.753
+ },
+ {
+  "from": "MAT2040",
+  "to": "MAT2041",
+  "type": "similar",
+  "weight": 0.477
+ },
+ {
+  "from": "MAT2040",
+  "to": "MAT2042",
+  "type": "similar",
+  "weight": 0.86
+ },
+ {
+  "from": "MAT2040",
+  "to": "MAT3007",
+  "type": "similar",
+  "weight": 0.333
+ },
+ {
+  "from": "MAT2041",
+  "to": "MAT2042",
+  "type": "similar",
+  "weight": 0.459
+ },
+ {
+  "from": "MAT2042",
+  "to": "MAT3007",
+  "type": "similar",
+  "weight": 0.329
+ },
+ {
+  "from": "MGT2020",
+  "to": "MGT4230",
+  "type": "similar",
+  "weight": 0.425
+ },
+ {
+  "from": "MKT3310",
+  "to": "MKT4180",
+  "type": "similar",
+  "weight": 0.481
+ },
+ {
+  "from": "MSE2001",
+  "to": "MSE2002",
+  "type": "similar",
+  "weight": 0.279
+ },
+ {
+  "from": "MSE2002",
+  "to": "PHY1001",
+  "type": "similar",
+  "weight": 0.3
+ },
+ {
+  "from": "MSE2002",
+  "to": "PHY1010",
+  "type": "similar",
+  "weight": 0.367
+ },
+ {
+  "from": "MSE2002",
+  "to": "PHY3002",
+  "type": "similar",
+  "weight": 0.31
+ },
+ {
+  "from": "MSE2002",
+  "to": "PHY3110",
+  "type": "similar",
+  "weight": 0.307
+ },
+ {
+  "from": "PHY1001",
+  "to": "PHY1010",
+  "type": "similar",
+  "weight": 0.65
+ },
+ {
+  "from": "PHY1001",
+  "to": "PHY2020",
+  "type": "similar",
+  "weight": 0.308
+ },
+ {
+  "from": "PHY1001",
+  "to": "PHY3002",
+  "type": "similar",
+  "weight": 0.6
+ },
+ {
+  "from": "PHY1001",
+  "to": "PHY3110",
+  "type": "similar",
+  "weight": 0.766
+ },
+ {
+  "from": "PHY1001",
+  "to": "PHY3410",
+  "type": "similar",
+  "weight": 0.335
+ },
+ {
+  "from": "PHY1010",
+  "to": "PHY2020",
+  "type": "similar",
+  "weight": 0.358
+ },
+ {
+  "from": "PHY1010",
+  "to": "PHY3002",
+  "type": "similar",
+  "weight": 0.647
+ },
+ {
+  "from": "PHY1010",
+  "to": "PHY3110",
+  "type": "similar",
+  "weight": 0.6
+ },
+ {
+  "from": "PHY1010",
+  "to": "PHY3260",
+  "type": "similar",
+  "weight": 0.244
+ },
+ {
+  "from": "PHY2020",
+  "to": "PHY3002",
+  "type": "similar",
+  "weight": 0.314
+ },
+ {
+  "from": "PHY2020",
+  "to": "PHY3260",
+  "type": "similar",
+  "weight": 0.246
+ },
+ {
+  "from": "PHY2020",
+  "to": "PHY3410",
+  "type": "similar",
+  "weight": 0.461
+ },
+ {
+  "from": "PHY3002",
+  "to": "PHY3110",
+  "type": "similar",
+  "weight": 0.6
+ },
+ {
+  "from": "PHY3110",
+  "to": "PHY3410",
+  "type": "similar",
+  "weight": 0.32
+ },
+ {
+  "from": "STA2001H",
+  "to": "STA2002H",
+  "type": "similar",
+  "weight": 0.768
+ },
+ {
+  "from": "STA2001H",
+  "to": "STA4001",
+  "type": "similar",
+  "weight": 0.303
+ },
+ {
+  "from": "STA2002H",
+  "to": "STA4001",
+  "type": "similar",
+  "weight": 0.306
+ }
+]

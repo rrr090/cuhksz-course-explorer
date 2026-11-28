@@ -1,0 +1,29 @@
+{
+  "code": "AIE3905",
+  "summary": "AI and society in action: a community or industry project applying AI to social problems (# course).",
+  "topics": [
+    "research-project",
+    "ethics",
+    "social-science"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 2,
+    "theory": 1
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": []
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

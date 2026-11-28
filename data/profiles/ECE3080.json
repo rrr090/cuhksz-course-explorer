@@ -1,0 +1,37 @@
+{
+  "code": "ECE3080",
+  "summary": "Embedded systems on ARM Cortex microcontrollers: architecture, registers, memory and I/O, buses, interrupts and peripherals. The library guide is titled 'Microprocessor and Computer Systems', so content may have changed.",
+  "topics": [
+    "embedded",
+    "hardware",
+    "programming"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE1001",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 2,
+    "coding": 4,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "C programming"
+    ],
+    "resources": []
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

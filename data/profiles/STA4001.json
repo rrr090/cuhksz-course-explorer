@@ -1,0 +1,50 @@
+{
+  "code": "STA4001",
+  "summary": "Stochastic processes: Markov chains, Poisson processes, renewal theory, continuous-time Markov chains and Brownian motion.",
+  "topics": [
+    "probability"
+  ],
+  "prereqs": [
+    {
+      "code": "STA2001H",
+      "kind": "inferred",
+      "note": "one of STA2001H / AIE2040"
+    },
+    {
+      "code": "AIE2040",
+      "kind": "inferred",
+      "note": "one of STA2001H / AIE2040"
+    }
+  ],
+  "prereq_groups": [
+    [
+      "STA2001H",
+      "AIE2040"
+    ]
+  ],
+  "intensity": {
+    "math": 5,
+    "coding": 1,
+    "theory": 5
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Strong probability"
+    ],
+    "resources": [
+      {
+        "title": "Harvard Stat 110 Probability (Blitzstein)",
+        "url": "https://projects.iq.harvard.edu/stat110"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

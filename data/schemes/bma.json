@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "id": "bma",
+  "programme": "Big Data Management and Applications",
+  "school": "SME",
+  "kind": "single",
+  "cohort": "2026-27 and thereafter",
+  "updated": "2026-01-21",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-06/study_scheme_-_bma_2026-27_and_thereafter_1st2026_260121_0.pdf",
+  "variant_label": null,
+  "variants": [
+    {
+      "id": "default",
+      "label": "Big Data Management and Applications",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package", "label": "School Package", "units": 27, "rule": "all",
+          "courses": [["ACT2111"], ["ACT4253"], ["DMS2030"], ["ECO2011"], ["ECO2121H", "STA2001", "STA2001H"], ["FIN2010"],
+                      ["MGT2020"], ["MIS2051"], ["MKT2010"]]
+        },
+        {
+          "id": "required", "label": "Required Courses", "units": 21, "rule": "all",
+          "courses": [["BMA2010"], ["BMA2020"], ["BMA3001", "STA2002"], ["BMA3002"], ["MAT1001", "MAT1011"],
+                      ["MAT1002B", "MAT1002"], ["MAT2040"]]
+        },
+        {
+          "id": "electives", "label": "Elective Courses", "units": 24, "rule": "units",
+          "note": "24 units, at least 15 from list (a); the rest from (a) or (b)",
+          "courses": [["BMA3011"], ["BMA3020"], ["BMA3301"], ["BMA4001"], ["BMA4020"], ["BMA4311"], ["DDA4220"], ["DMS3002"],
+                      ["DMS3003"], ["DMS3210"], ["MIS2011"], ["MIS3011"], ["MIS3012"], ["MIS3302"],
+                      ["ACT4311"], ["ACT4321"], ["BMA4270"], ["BMA4280"], ["BMA4312"], ["BMA4313"], ["ECO2021"], ["ECO3080"],
+                      ["ERG3020"], ["FIN3090"], ["FIN4060"], ["IBA4315"], ["MGT3650"], ["MGT4187"], ["MGT4188"], ["MGT4230"],
+                      ["MIS2001"], ["MKT3060"], ["MKT3310"], ["MKT4180"], ["MKT4220"], ["STA4003"]],
+          "limits": [
+            {"label": "(a)", "min_units": 15,
+             "courses": ["BMA3011", "BMA3020", "BMA3301", "BMA4001", "BMA4020", "BMA4311", "DDA4220", "DMS3002", "DMS3003",
+                         "DMS3210", "MIS2011", "MIS3011", "MIS3012", "MIS3302"]}
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "default": [
+      {"term": "Y1 T1", "items": [{"block": "school-package", "courses": [["ACT2111"], ["ECO2011"]]},
+                                  {"block": "required", "courses": [["MAT1001", "MAT1011"]]}]},
+      {"term": "Y1 T2", "items": [{"block": "school-package", "courses": [["FIN2010"], ["ECO2121H", "STA2001", "STA2001H"]]},
+                                  {"block": "required", "courses": [["MAT1002B", "MAT1002"]]}]},
+      {"term": "Y2 T1", "items": [{"block": "school-package", "courses": [["MIS2051"]]},
+                                  {"block": "required", "courses": [["BMA2010"], ["BMA3001", "STA2002"], ["MAT2040"]]}]},
+      {"term": "Y2 T2", "items": [{"block": "school-package", "courses": [["DMS2030"], ["MKT2010"]]},
+                                  {"block": "required", "courses": [["BMA2020"]]}]},
+      {"term": "Y3 T1", "items": [{"block": "school-package", "courses": [["MGT2020"]]},
+                                  {"block": "required", "courses": [["BMA3002"]]},
+                                  {"block": "electives", "count": 2, "units": 6, "note": "Two elective courses"}]},
+      {"term": "Y3 T2", "items": [{"block": "school-package", "courses": [["ACT4253"]]},
+                                  {"block": "electives", "count": 2, "units": 6, "note": "Two elective courses"}]},
+      {"term": "Y4 T1", "items": [{"block": "electives", "count": 2, "units": 6, "note": "Two elective courses"}]},
+      {"term": "Y4 T2", "items": [{"block": "electives", "count": 2, "units": 6, "note": "Two elective courses"}]}
+    ]
+  },
+  "units": {"BMA3002": 3},
+  "notes": [
+    "ECO2121H may be replaced by STA2001 or STA2001H; MAT1001 by MAT1011; STA2002 may replace BMA3001.",
+    "Students who have passed MAT1002 are exempted from MAT1002B.",
+    "Major GPA counts BMA, DMS and MIS courses at 2000 level and above, plus STA2002, MAT1001, MAT1002B, ECO3080 and IBA4315."
+  ],
+  "review": [
+    "BMA3002 (Major Required) is not in SIS; 3 units taken from the 21-unit Required total and the Recommended Course Pattern (Y3 T1, 3 units).",
+    "Elective BMA courses BMA3011, 3020, 3301, 4001, 4020, 4311, 4270, 4280, 4312, 4313 are not in SIS and the scheme does not state their units.",
+    "Major GPA note: the PDF marks STA2002, MAT1001, MAT1002B, ECO3080 and IBA4315 with # (counted in major GPA); paraphrased in notes."
+  ]
+}

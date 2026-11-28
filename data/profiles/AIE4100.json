@@ -1,0 +1,29 @@
+{
+  "code": "AIE4100",
+  "summary": "Industrial practice / internship: credit for a supervised AI internship.",
+  "topics": [
+    "research-project"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 3,
+    "theory": 1
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Prepare a CV and GitHub portfolio in Year 2-3"
+    ],
+    "resources": []
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

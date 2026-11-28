@@ -1,0 +1,39 @@
+{
+  "code": "AIE1004",
+  "summary": "AI regulation and governance: how AI is regulated (China, EU AI Act, US), standards, risk classification and corporate governance.",
+  "topics": [
+    "policy",
+    "ethics"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE1003",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 0,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "EU AI Act explorer",
+        "url": "https://artificialintelligenceact.eu/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

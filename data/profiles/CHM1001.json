@@ -1,0 +1,34 @@
+{
+  "code": "CHM1001",
+  "summary": "General chemistry for science and engineering: atomic structure, periodicity, bonding, equilibria (acid/base), kinetics, thermochemistry.",
+  "topics": [
+    "chemistry"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 2,
+    "coding": 0,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "High-school chemistry review: moles, stoichiometry"
+    ],
+    "resources": [
+      {
+        "title": "OpenStax Chemistry 2e",
+        "url": "https://openstax.org/details/books/chemistry-2e"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

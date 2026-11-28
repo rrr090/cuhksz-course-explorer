@@ -1,0 +1,44 @@
+{
+  "code": "AIE3902",
+  "summary": "AI practicum II: continuation of the practicum with a larger or follow-up project.",
+  "topics": [
+    "research-project",
+    "machine-learning",
+    "software-engineering"
+  ],
+  "prereqs": [
+    {
+      "code": "AIE3901",
+      "kind": "inferred",
+      "note": ""
+    }
+  ],
+  "prereq_groups": [
+    [
+      "AIE3901"
+    ]
+  ],
+  "intensity": {
+    "math": 2,
+    "coding": 4,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "Full Stack Deep Learning",
+        "url": "https://fullstackdeeplearning.com/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

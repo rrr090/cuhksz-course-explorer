@@ -1,0 +1,44 @@
+{
+  "code": "ACT4244",
+  "summary": "AI for accounting practice: automation, anomaly/fraud detection and analytics in accounting and auditing.",
+  "topics": [
+    "accounting",
+    "machine-learning",
+    "business"
+  ],
+  "prereqs": [
+    {
+      "code": "ACT2111",
+      "kind": "inferred",
+      "note": ""
+    }
+  ],
+  "prereq_groups": [
+    [
+      "ACT2111"
+    ]
+  ],
+  "intensity": {
+    "math": 2,
+    "coding": 3,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "OpenStax Principles of Accounting vol. 1 (Financial)",
+        "url": "https://openstax.org/details/books/principles-financial-accounting"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

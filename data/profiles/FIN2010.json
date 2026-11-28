@@ -1,0 +1,39 @@
+{
+  "code": "FIN2010",
+  "summary": "Financial management: time value of money, valuation of bonds and stocks, risk and return, and corporate financial decisions.",
+  "topics": [
+    "finance",
+    "business"
+  ],
+  "prereqs": [
+    {
+      "code": "ACT2111",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 2,
+    "coding": 0,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": [
+      {
+        "title": "OpenStax Principles of Finance",
+        "url": "https://openstax.org/details/books/principles-finance"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

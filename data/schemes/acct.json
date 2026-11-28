@@ -1,0 +1,313 @@
+{
+  "format": 1,
+  "id": "acct",
+  "programme": "Professional Accountancy",
+  "school": "SME",
+  "kind": "single",
+  "cohort": "2026-2027 and thereafter",
+  "updated": "2026-01-21",
+  "source": "https://registry.cuhk.edu.cn/sites/default/files/2026-06/study_scheme_-_acct_2026-27_and_thereafter_1st2026_260121_0.pdf",
+  "variant_label": "Stream",
+  "variants": [
+    {
+      "id": "afr",
+      "label": "Accounting and Financial Reporting",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "Required School Package",
+          "units": 27,
+          "rule": "all",
+          "courses": [["ACT2111"], ["ACT4253"], ["DMS2030"], ["ECO2011"], ["ECO2121", "ECO2121H", "STA2001", "STA2001H"], ["FIN2010"], ["MGT2020"], ["MIS2051"], ["MKT2010"]]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 24,
+          "rule": "all",
+          "courses": [["ACT2121"], ["ACT3011"], ["ACT3121"], ["ACT3161"], ["ACT4111"], ["ACT4131"], ["ACT4213"], ["MAT1005", "MAT1010", "MAT1001"]]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 21,
+          "rule": "units",
+          "note": "12-21 units from major elective list (a), 0-9 units from list (b)",
+          "courses": [["ACT3131"], ["ACT3141"], ["ACT3153"], ["ACT3154"], ["ACT3181"], ["ACT3210"], ["ACT3311"], ["ACT3321"], ["ACT4112"], ["ACT4113"], ["ACT4121"], ["ACT4141"], ["ACT4211"], ["ACT4212"], ["ACT4214"], ["ACT4221"], ["ACT4231"], ["ACT4244"], ["ACT4252"], ["ACT4262"], ["ACT4263"], ["ACT4271"], ["ACT4311"], ["ACT4312"], ["ACT4313"], ["ACT4321"], ["BMA2010"], ["BMA2020"], ["BMA3001"], ["BMA3002"], ["DDA3020"], ["DMS3003"], ["ECO2021"], ["ECO3010"], ["ECO3011"], ["ECO3021"], ["ECO3080"], ["ECO3121"], ["ECO3211"], ["ECO3230"], ["ECO3410"], ["FIN2020"], ["FIN3080"], ["FIN4060"], ["FIN4080"], ["FIN4110"], ["FIN4120"], ["FIN4210"], ["FIN4231"], ["FIN4560"], ["FTE2001"], ["FTE4003"], ["MGT3010"], ["MGT3260"], ["MGT4188"], ["MIS2001"], ["MIS2011"], ["MIS3012"], ["STA2002"], ["STA3020"], ["STA4001"], ["STA4003"]],
+          "limits": [
+            {
+              "label": "(a) list",
+              "min_units": 12,
+              "courses": ["ACT3131", "ACT3141", "ACT3153", "ACT3154", "ACT3181", "ACT3210", "ACT3311", "ACT3321", "ACT4112", "ACT4113", "ACT4121", "ACT4141", "ACT4211", "ACT4212", "ACT4214", "ACT4221", "ACT4231", "ACT4244", "ACT4252", "ACT4262", "ACT4263", "ACT4271", "ACT4311", "ACT4312", "ACT4313", "ACT4321"]
+            },
+            {
+              "label": "(b) list",
+              "max_units": 9,
+              "courses": ["BMA2010", "BMA2020", "BMA3001", "BMA3002", "DDA3020", "DMS3003", "ECO2021", "ECO3010", "ECO3011", "ECO3021", "ECO3080", "ECO3121", "ECO3211", "ECO3230", "ECO3410", "FIN2020", "FIN3080", "FIN4060", "FIN4080", "FIN4110", "FIN4120", "FIN4210", "FIN4231", "FIN4560", "FTE2001", "FTE4003", "MGT3010", "MGT3260", "MGT4188", "MIS2001", "MIS2011", "MIS3012", "STA2002", "STA3020", "STA4001", "STA4003"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ada",
+      "label": "Accounting Data and Analytics",
+      "total_units": 72,
+      "blocks": [
+        {
+          "id": "school-package",
+          "label": "Required School Package",
+          "units": 27,
+          "rule": "all",
+          "courses": [["ACT2111"], ["ACT4253"], ["DMS2030"], ["ECO2011"], ["ECO2121", "ECO2121H", "STA2001", "STA2001H"], ["FIN2010"], ["MGT2020"], ["MIS2051"], ["MKT2010"]]
+        },
+        {
+          "id": "required",
+          "label": "Required Courses",
+          "units": 24,
+          "rule": "all",
+          "courses": [["ACT2121"], ["ACT3011"], ["ACT3121"], ["ACT3131"], ["ACT3161"], ["ACT4111"], ["ECO3121"], ["MAT1005", "MAT1010", "MAT1001"]]
+        },
+        {
+          "id": "electives",
+          "label": "Elective Courses",
+          "units": 21,
+          "rule": "units",
+          "note": "15-21 units from major elective list (a), 0-6 units from list (b)",
+          "courses": [["ACT3311"], ["ACT3321"], ["ACT4221"], ["ACT4244"], ["ACT4311"], ["ACT4321"], ["CSC1001"], ["DDA3020"], ["ECO3080"], ["ACT3141"], ["ACT3153"], ["ACT3154"], ["ACT3181"], ["ACT3210"], ["ACT4112"], ["ACT4113"], ["ACT4121"], ["ACT4131"], ["ACT4141"], ["ACT4211"], ["ACT4212"], ["ACT4213"], ["ACT4214"], ["ACT4231"], ["ACT4252"], ["ACT4262"], ["ACT4263"], ["ACT4271"], ["ACT4312"], ["ACT4313"], ["BMA2010"], ["BMA2020"], ["BMA3001"], ["BMA3002"], ["DMS3003"], ["ECO2021"], ["ECO3010"], ["ECO3011"], ["ECO3021"], ["ECO3211"], ["ECO3230"], ["ECO3410"], ["FIN2020"], ["FIN3080"], ["FIN4060"], ["FIN4080"], ["FIN4110"], ["FIN4120"], ["FIN4210"], ["FIN4231"], ["FIN4560"], ["FTE2001"], ["FTE4003"], ["MGT3010"], ["MGT3260"], ["MGT4188"], ["MIS2001"], ["MIS2011"], ["MIS3012"], ["STA2002"], ["STA3020"], ["STA4001"], ["STA4003"]],
+          "limits": [
+            {
+              "label": "(a) list",
+              "min_units": 15,
+              "courses": ["ACT3311", "ACT3321", "ACT4221", "ACT4244", "ACT4311", "ACT4321", "CSC1001", "DDA3020", "ECO3080"]
+            },
+            {
+              "label": "(b) list",
+              "max_units": 6,
+              "courses": ["ACT3141", "ACT3153", "ACT3154", "ACT3181", "ACT3210", "ACT4112", "ACT4113", "ACT4121", "ACT4131", "ACT4141", "ACT4211", "ACT4212", "ACT4213", "ACT4214", "ACT4231", "ACT4252", "ACT4262", "ACT4263", "ACT4271", "ACT4312", "ACT4313", "BMA2010", "BMA2020", "BMA3001", "BMA3002", "DMS3003", "ECO2021", "ECO3010", "ECO3011", "ECO3021", "ECO3211", "ECO3230", "ECO3410", "FIN2020", "FIN3080", "FIN4060", "FIN4080", "FIN4110", "FIN4120", "FIN4210", "FIN4231", "FIN4560", "FTE2001", "FTE4003", "MGT3010", "MGT3260", "MGT4188", "MIS2001", "MIS2011", "MIS3012", "STA2002", "STA3020", "STA4001", "STA4003"]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "specializations": [],
+  "pattern": {
+    "afr": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ACT2111"], ["ECO2011"]]
+          },
+          {
+            "block": "required",
+            "courses": [["MAT1005"]]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ECO2121"], ["FIN2010"], ["MKT2010"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["MGT2020"], ["MIS2051"]]
+          },
+          {
+            "block": "required",
+            "courses": [["ACT2121"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["DMS2030"]]
+          },
+          {
+            "block": "required",
+            "courses": [["ACT3011"], ["ACT3121"]]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["ACT4111"], ["ACT4131"]]
+          },
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["ACT3161"], ["ACT4213"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ACT4253"]]
+          },
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      }
+    ],
+    "ada": [
+      {
+        "term": "Y1 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ACT2111"], ["ECO2011"]]
+          },
+          {
+            "block": "required",
+            "courses": [["MAT1005"]]
+          }
+        ]
+      },
+      {
+        "term": "Y1 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ECO2121"], ["FIN2010"], ["MKT2010"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["MGT2020"], ["MIS2051"]]
+          },
+          {
+            "block": "required",
+            "courses": [["ACT2121"]]
+          }
+        ]
+      },
+      {
+        "term": "Y2 T2",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["DMS2030"]]
+          },
+          {
+            "block": "required",
+            "courses": [["ACT3011"], ["ACT3121"]]
+          }
+        ]
+      },
+      {
+        "term": "Y3 T1",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["ACT4111"], ["ECO3121"]]
+          },
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      },
+      {
+        "term": "Y3 T2",
+        "items": [
+          {
+            "block": "required",
+            "courses": [["ACT3131"], ["ACT3161"]]
+          },
+          {
+            "block": "electives",
+            "count": 1,
+            "units": 3,
+            "note": "Any one elective course"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T1",
+        "items": [
+          {
+            "block": "school-package",
+            "courses": [["ACT4253"]]
+          },
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      },
+      {
+        "term": "Y4 T2",
+        "items": [
+          {
+            "block": "electives",
+            "count": 2,
+            "units": 6,
+            "note": "Any two elective courses"
+          }
+        ]
+      }
+    ]
+  },
+  "units": {},
+  "notes": ["Students must specialize in one of the two streams.", "Students who passed STA2001, STA2001H or ECO2121H are exempted from ECO2121.", "Students who passed MAT1010 (or MAT1001) are exempted from MAT1005.", "DMS2051 has been replaced by MIS2051.", "Major GPA: ECO2011, 2021, 2121, 3010, 3011, 3021, 3080, 3121, 3211, 3230, 3410, FIN2010, 4060, 4080, 4210, MGT2020, 3010, 3260 and ACT courses at 2000 level and above."],
+  "review": ["Elective lists: ACT4112, ACT4113 and BMA3002 are not in SIS (as printed; likely new courses).", "Exemptions are encoded as alternative options in the entry (ECO2121/ECO2121H/STA2001/STA2001H, MAT1005/MAT1010/MAT1001); the PDF does not say whether exempted units must be made up elsewhere.", "DMS2051 (replaced by MIS2051) is only in notes, not an alternative option."]
+}

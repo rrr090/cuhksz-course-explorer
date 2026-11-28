@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>CUHK-SZ Course Explorer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11.5h4.5v-6h4v6h4.5V9"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+      <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.5-9-9.2C2 7.6 4 4.5 7.3 4.5c2 0 3.5 1 4.7 2.7 1.2-1.7 2.7-2.7 4.7-2.7C20 4.5 22 7.6 21 10.8 19.5 15.5 12 20 12 20z"/></symbol>
+      <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="16" rx="1.8"/><rect x="13.5" y="4" width="7" height="16" rx="1.8"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.5 3.5 5.3 3.5 8.5s-1.2 6-3.5 8.5c-2.3-2.5-3.5-5.3-3.5-8.5s1.2-6 3.5-8.5z"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14.5 4.5h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2h.01"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 16v4M16.5 18h4"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+      <symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.8"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 16.9h.01"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 5.5A2 2 0 0 1 6.5 3.5h13v15h-13a2 2 0 0 0-2 2z"/><path d="M4.5 20.5a2 2 0 0 1 2-2h13v2"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="shell">
+    <nav class="side" aria-label="Main">
+      <a class="brand" href="#/home" id="brand">
+        <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 11h14M9 16h14M9 21h9"/></svg></span>
+        <span class="brand-text"><b>Course Explorer</b><small>CUHK-SZ</small></span>
+      </a>
+      <div class="nav-list">
+        <a class="nav" href="#/home" data-route="home"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a>
+        <a class="nav" href="#/courses" data-route="courses"><svg class="ic"><use href="#i-search"/></svg><span>Courses</span></a>
+        <a class="nav" href="#/plan" data-route="plan"><svg class="ic"><use href="#i-plan"/></svg><span>My plan</span></a>
+        <a class="nav" href="#/advisor" data-route="advisor"><svg class="ic"><use href="#i-chat"/></svg><span>Advisor</span></a>
+        <a class="nav" href="#/saved" data-route="saved"><svg class="ic"><use href="#i-heart"/></svg><span>Saved</span><em class="count" id="saved-count" hidden></em></a>
+      </div>
+      <div class="side-foot">
+        <button class="nav" type="button" id="tour-start"><svg class="ic"><use href="#i-help"/></svg><span>Quick tour</span></button>
+        <button class="nav" type="button" id="lang-toggle"><svg class="ic"><use href="#i-globe"/></svg><span id="lang-label">中文</span></button>
+        <div class="who" id="who-wrap" hidden>
+          <span class="who-mail" id="who"></span>
+          <button class="icon-btn" type="button" id="logout" title="Sign out" aria-label="Sign out"><svg class="ic"><use href="#i-logout"/></svg></button>
+        </div>
+      </div>
+    </nav>
+
+    <main id="main">
+      <div class="boot" id="boot"><span class="spinner"></span><span>Loading courses…</span></div>
+
+      <!-- Home -->
+      <section id="view-home" class="view page"><div class="page-inner wide" id="home"></div></section>
+
+      <!-- Courses: every SIS course -->
+      <section id="view-catalogue" class="view page">
+        <div class="page-inner wide">
+          <header class="page-head">
+            <h1>Find a course</h1>
+            <p class="muted">Every undergraduate course in SIS, with the official prerequisites.</p>
+          </header>
+          <div class="search-box">
+            <svg class="ic"><use href="#i-search"/></svg>
+            <input id="cat-search" type="search" placeholder="Search by code, title or topic, e.g. machine learning" aria-label="Search courses">
+          </div>
+          <div class="filter-row">
+            <select id="cat-school" class="pill" aria-label="School"><option value="">All schools</option></select>
+            <select id="cat-subject" class="pill" aria-label="Subject"><option value="">All subjects</option></select>
+            <select id="cat-level" class="pill" aria-label="Level">
+              <option value="">Any level</option>
+              <option value="1000">1000-level</option><option value="2000">2000-level</option>
+              <option value="3000">3000-level</option><option value="4000">4000-level</option>
+              <option value="5000">5000+</option>
+            </select>
+            <label class="toggle" title="Uses every course in your plan"><input type="checkbox" id="cat-eligible"><svg class="ic"><use href="#i-check"/></svg><span>I can take it now</span></label>
+            <details class="pop more">
+              <summary class="pill"><svg class="ic"><use href="#i-filter"/></svg><span>More filters</span></summary>
+              <div class="pop-body">
+                <label class="field-row"><span>Career</span>
+                  <select id="cat-career">
+                    <option value="Undergraduate">Undergraduate</option>
+                    <option value="">All</option>
+                    <option value="Postgraduate Taught">Postgraduate</option>
+                  </select>
+                </label>
+                <label class="field-row"><span>Sort by</span>
+                  <select id="cat-sort"><option value="relevance">Best match</option><option value="code">Code</option><option value="units">Units</option></select>
+                </label>
+                <label class="check-row"><input type="checkbox" id="cat-noprereq"> <span>No prerequisites</span></label>
+                <label class="check-row"><input type="checkbox" id="cat-outline"> <span>Has a course outline</span></label>
+              </div>
+            </details>
+          </div>
+          <div class="list-head"><span id="cat-count" class="muted"></span><button class="link" type="button" id="cat-reset" hidden>Clear filters</button></div>
+          <div class="card-grid" id="cat-list"></div>
+          <button class="ghost wide-btn" type="button" id="cat-more" hidden>Show more</button>
+          <p class="muted small foot" id="generated"></p>
+        </div>
+      </section>
+
+      <!-- One course -->
+      <section id="view-course" class="view page"><div class="page-inner wide" id="course-page"></div></section>
+
+      <!-- Planner -->
+      <section id="view-planner" class="view">
+        <div class="planner-bar">
+          <h1>My plan</h1>
+          <div class="bar-fields">
+            <select id="plan-major" class="pill" aria-label="Major"></select>
+            <select id="plan-variant" class="pill" aria-label="Stream" hidden></select>
+            <select id="plan-stream" class="pill ai-only" aria-label="Stream">
+              <option value="none">No stream</option>
+              <option value="theory">AI Theory and Technology</option>
+              <option value="embodied">Embodied AI</option>
+              <option value="science">AI for Science</option>
+              <option value="business">AI for Business</option>
+            </select>
+            <label class="pill-label" title="Terms before this one count as done"><span>Next term</span> <select id="plan-now" class="pill"></select></label>
+          </div>
+          <div class="bar-actions">
+            <button type="button" class="ghost" id="shelf-toggle" aria-expanded="true"><svg class="ic"><use href="#i-plus"/></svg><span>Add courses</span></button>
+            <button type="button" id="plan-pattern" title="Adds the official recommended courses for your major plus the University Core"><svg class="ic"><use href="#i-sparkle"/></svg><span>Fill recommended plan</span></button>
+            <details class="pop menu">
+              <summary class="ghost button" aria-label="More"><svg class="ic"><use href="#i-dots"/></svg></summary>
+              <div class="pop-body menu-body">
+                <button class="ghost" type="button" id="plan-core">Add University Core only</button>
+                <button class="ghost" type="button" id="plan-export">Export plan</button>
+                <label class="ghost button">Import plan <input id="plan-import" type="file" accept="application/json" hidden></label>
+                <button class="ghost danger" type="button" id="plan-clear">Clear plan</button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <section class="plan-strip" id="plan-strip" aria-label="Plan summary"></section>
+        <div class="planner">
+          <aside class="shelf" id="shelf">
+            <div class="seg" role="tablist">
+              <button type="button" role="tab" data-shelf="search" aria-selected="true">Search</button>
+              <button type="button" role="tab" data-shelf="saved" aria-selected="false">Saved</button>
+            </div>
+            <div class="search-box small">
+              <svg class="ic"><use href="#i-search"/></svg>
+              <input id="shelf-search" type="search" placeholder="Search to add…" aria-label="Search courses to add">
+            </div>
+            <p class="muted small shelf-hint" id="shelf-hint">Drag a course into a term, or press +.</p>
+            <ol class="shelf-list" id="shelf-list"></ol>
+          </aside>
+          <div class="terms" id="terms"></div>
+        </div>
+      </section>
+
+      <!-- Advisor -->
+      <section id="view-advisor" class="view">
+        <div class="advisor">
+          <form class="adv-form" id="adv-form" autocomplete="off">
+            <h1>Advisor</h1>
+            <div class="seg adv-modes" role="tablist">
+              <button type="button" class="adv-mode" data-mode="form" aria-selected="true">Form</button>
+              <button type="button" class="adv-mode" data-mode="chat" aria-selected="false">Chat</button>
+            </div>
+            <label class="field">Programme <select id="adv-major" required></select></label>
+            <label class="field" id="adv-variant-wrap" hidden><span id="adv-variant-label">Stream</span> <select id="adv-variant"></select></label>
+            <label class="field">Planning for <select id="adv-term"></select></label>
+            <label class="field">Courses you have done
+              <textarea id="adv-done" rows="3" placeholder="CSC1003, MAT1001, ENG1001 …"></textarea>
+              <span class="muted small"><a href="#" id="adv-from-plan">Fill from my plan</a></span>
+            </label>
+            <label class="field">What are you interested in? (any language)
+              <textarea id="adv-interests" rows="2" placeholder="machine learning, robotics, a quant job, 金融科技"></textarea>
+            </label>
+            <details class="field fold-plain">
+              <summary>More options</summary>
+              <div class="fold-body">
+                <label class="field">Units next term <input id="adv-units" type="number" min="6" max="21" step="1" value="18"></label>
+                <label class="field">Leave out <input id="adv-avoid" placeholder="course codes"></label>
+                <label class="check-row"><input type="checkbox" id="adv-intl"> <span>International student (CLC Chinese instead of CHI1000)</span></label>
+              </div>
+            </details>
+            <button type="submit" id="adv-go"><svg class="ic"><use href="#i-sparkle"/></svg><span>Suggest courses</span></button>
+          </form>
+          <div class="adv-main">
+            <div id="adv-result" class="adv-result">
+              <div class="empty-state">
+                <div class="empty-icon"><svg class="ic"><use href="#i-sparkle"/></svg></div>
+                <h2>What should I take next term?</h2>
+                <p class="muted">Choose your programme, check the courses you have done, and press <b>Suggest courses</b>.</p>
+                <ol class="steps">
+                  <li>Required courses due this term come first.</li>
+                  <li>Then courses that open the most later courses.</li>
+                  <li>Then electives that match your interests.</li>
+                </ol>
+                <p class="muted small">Every suggestion meets the official SIS prerequisites.</p>
+              </div>
+            </div>
+            <div id="adv-chat" class="adv-chat" hidden>
+              <ol class="chat-log" id="chat-log" aria-live="polite"></ol>
+              <form class="chat-input" id="chat-form"><input id="chat-text" placeholder="Type a message…" autocomplete="off"><button type="submit">Send</button></form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Saved -->
+      <section id="view-saved" class="view page">
+        <div class="page-inner wide">
+          <header class="page-head with-seg">
+            <div>
+              <h1>Saved courses</h1>
+              <p class="muted">Courses you marked with the heart. They stay on this device.</p>
+            </div>
+            <nav class="seg page-seg" aria-label="Saved or compare">
+              <a href="#/saved" aria-current="page"><svg class="ic"><use href="#i-heart"/></svg><span>Saved</span> <em class="count saved-n" hidden></em></a>
+              <a href="#/compare"><svg class="ic"><use href="#i-compare"/></svg><span>Compare</span> <em class="count compare-n" hidden></em></a>
+            </nav>
+          </header>
+          <div class="list-head" id="saved-head"></div>
+          <div class="card-grid" id="saved-list"></div>
+        </div>
+      </section>
+
+      <!-- Compare -->
+      <section id="view-compare" class="view page">
+        <div class="page-inner wide">
+          <header class="page-head with-seg">
+            <div>
+              <h1>Compare courses</h1>
+              <p class="muted">Pick up to 4 courses to see them side by side. Shared topics are highlighted.</p>
+            </div>
+            <nav class="seg page-seg" aria-label="Saved or compare">
+              <a href="#/saved"><svg class="ic"><use href="#i-heart"/></svg><span>Saved</span> <em class="count saved-n" hidden></em></a>
+              <a href="#/compare" aria-current="page"><svg class="ic"><use href="#i-compare"/></svg><span>Compare</span> <em class="count compare-n" hidden></em></a>
+            </nav>
+          </header>
+          <div class="compare-pickers" id="compare-pickers"></div>
+          <div class="quick-add" id="compare-saved"></div>
+          <div class="compare-table-wrap"><table class="compare" id="compare-table"></table></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="term-menu" id="term-menu" role="menu" hidden></div>
+  <div class="peek-backdrop" id="peek-backdrop" hidden></div>
+  <div class="peek sub" id="peek" role="dialog" aria-label="Course preview" hidden></div>
+  <div class="tour" id="tour" hidden>
+    <div class="tour-spot" id="tour-spot"></div>
+    <div class="tour-tip" id="tour-tip" role="dialog" aria-modal="true" aria-labelledby="tour-title"></div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <datalist id="course-options"></datalist>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

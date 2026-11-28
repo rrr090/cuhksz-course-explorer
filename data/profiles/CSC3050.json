@@ -1,0 +1,46 @@
+{
+  "code": "CSC3050",
+  "summary": "Computer architecture: instruction set architecture, datapath and control, pipelining, memory hierarchy, I/O and multiprocessors.",
+  "topics": [
+    "architecture",
+    "hardware",
+    "systems"
+  ],
+  "prereqs": [
+    {
+      "code": "CSC3200",
+      "kind": "recommended",
+      "note": "helpful background, not enforced"
+    }
+  ],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 2,
+    "coding": 3,
+    "theory": 3
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Learn some C and binary/hex arithmetic"
+    ],
+    "resources": [
+      {
+        "title": "Nand2Tetris (build a computer from gates)",
+        "url": "https://www.nand2tetris.org/"
+      },
+      {
+        "title": "Berkeley CS61C Machine Structures",
+        "url": "https://cs61c.org/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

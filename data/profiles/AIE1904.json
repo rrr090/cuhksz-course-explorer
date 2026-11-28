@@ -1,0 +1,28 @@
+{
+  "code": "AIE1904",
+  "summary": "Seminar-style AI exploration course: talks, small projects and reflections that introduce AI research and applications at SAI.",
+  "topics": [
+    "research-project",
+    "communication"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 1,
+    "coding": 2,
+    "theory": 1
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [],
+    "resources": []
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}

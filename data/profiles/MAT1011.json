@@ -1,0 +1,38 @@
+{
+  "code": "MAT1011",
+  "summary": "Honours version of Calculus I: the same material treated with proofs (epsilon-delta limits, completeness of the reals), for students who want a solid base for advanced mathematics.",
+  "topics": [
+    "calculus"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 5,
+    "coding": 0,
+    "theory": 5
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Get used to reading and writing proofs (induction, contradiction)"
+    ],
+    "resources": [
+      {
+        "title": "Book of Proof (Hammack, free)",
+        "url": "https://www.people.vcu.edu/~rhammack/BookOfProof/"
+      },
+      {
+        "title": "MIT OCW 18.01SC Single Variable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/"
+      }
+    ]
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "medium",
+  "reviewed": false
+}

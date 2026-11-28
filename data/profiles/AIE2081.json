@@ -1,0 +1,29 @@
+{
+  "code": "AIE2081",
+  "summary": "Independent study under a faculty supervisor (# course: at most 6 units of # courses count toward the major).",
+  "topics": [
+    "research-project"
+  ],
+  "prereqs": [],
+  "prereq_groups": [],
+  "intensity": {
+    "math": 2,
+    "coding": 3,
+    "theory": 2
+  },
+  "assessment": [],
+  "textbooks": [],
+  "prep": {
+    "before": [
+      "Find a supervisor and agree on a topic before term"
+    ],
+    "resources": []
+  },
+  "sources": [
+    "library course guide",
+    "scheme title",
+    "general subject knowledge"
+  ],
+  "confidence": "low",
+  "reviewed": false
+}
