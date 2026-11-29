@@ -68,6 +68,13 @@ export function initAdvisor(X) {
     syncVariant();
   }
   renderForm();
+  // A major chosen in My plan after the page loaded: take it (and the plan's term and finished courses) when the Advisor opens.
+  addEventListener("hashchange", () => {
+    if (!location.hash.startsWith("#/advisor") || state.major) return;
+    state.term = null; state.done = null;
+    fromPlanner();
+    if (state.major) { save(); renderForm(); }
+  });
   $("#adv-major").addEventListener("change", async (e) => { state.major = e.target.value; state.variant = ""; await syncVariant(); save(); });
   $("#adv-variant").addEventListener("change", (e) => { state.variant = e.target.value; save(); });
   termSel.addEventListener("change", (e) => { state.term = Number(e.target.value); save(); });
