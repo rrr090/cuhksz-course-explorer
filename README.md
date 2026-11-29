@@ -16,8 +16,24 @@ their degree against their study scheme, and get next-term course suggestions.
   review the suggestions and hold the chat. It may only pick courses that passed the
   checks, and the server re-checks every pick.
 - **Compare**: up to 4 courses side by side.
+- **English and 中文** throughout, and a phone layout with a bottom tab bar.
 
 Everything is behind a `@link.cuhk.edu.cn` email login.
+
+The main page (`app/index.html`) is the classic layout (sidebar, Home, Courses, My plan,
+Advisor, Saved) in a dark theme (`app/theme-dark.css`). An alternative one-screen
+"workspace" view (`app/workspace.html`: the plan board fills the screen, everything else
+opens in a side drawer, Ctrl+K search) is linked from the sidebar.
+
+This is a student project, not an official CUHK-Shenzhen service. Course data comes from
+SIS and the registry and may be out of date: always check SIS before you enrol.
+
+## How it was built
+
+Built by talking to an AI coding assistant (Claude Code, by Anthropic) in natural
+language: the owner described what to build, tested it, reported problems and made the
+design decisions (for example, rejecting two redesigns before settling on the classic
+layout with the dark colours). The in-app AI advisor uses DeepSeek when a key is set.
 
 ## Run it locally
 
@@ -38,7 +54,13 @@ Settings go in a git-ignored `.env` (see `src/cuhksz_courses/web/settings.py`), 
 | `data/sis/<date>/` | SIS catalogue crawl + parsed requirements | no (university-internal) |
 | `data/schemes/*.json` | 40 study schemes in the generic format (`docs/scheme-format.md`), converted from the registry PDFs | yes (public documents) |
 | `data/scheme.json` | the hand-built AI scheme | yes |
+| `data/profiles/*.json` | course profiles for the AI major (topics, intensity, prep), written from the library guides, scheme titles and general subject knowledge | yes |
+| `data/libguides.json` | links to the library's course guides and their recommended books (the guides' own text stays in the git-ignored `data/cache/`) | yes |
 | `raw/` | crawl pages, PDFs | no |
+| `materials/`, `data/bb/` | the owner's own Blackboard course material | no (never published) |
+
+No SIS data is in this repository. The website's data is built locally and deployed
+from a separate private repository.
 
 Refresh the pieces:
 
@@ -60,8 +82,10 @@ The bundle contains SIS data. Push it to a **private** repository only, then fol
 
 ## Known gaps
 
-- Next term's class timetable is not loaded: the SIS Class Search crawler
-  (`sis classes`) did not work against the real SIS. The advisor therefore cannot
+- Next term's class timetable is not loaded yet. The first run of the SIS Class Search
+  crawler (`sis classes`) saved nothing; it has since been fixed (exact term choice, a
+  typed subject field, the form page kept for debugging) and tested against a mock,
+  but not yet re-run on the real SIS. Until then the advisor cannot
   know which courses run next term. It warns when the study scheme or Blackboard
   history places a course in the other term, and tells students to confirm in SIS.
 - The study schemes were converted from the PDFs with the help of an LLM and checked by

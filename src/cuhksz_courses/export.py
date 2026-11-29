@@ -3,7 +3,7 @@
 Sources (each optional except the scheme):
   data/scheme.json            rules, course list, recommended patterns
   data/bb/offerings.json      which terms each course has run in (Blackboard)
-  data/libguides.json         official description + recommended books (library)
+  data/libguides.json         library course guide links + recommended books
   data/profiles/<CODE>.json   reviewed profiles: topics, prerequisites, intensity, prep guide
   data/text/<CODE>.jsonl      extracted material text (only the list of sources is exported)
   data/edges.json             computed correlations (similarity etc.)

@@ -52,9 +52,13 @@ def cmd_libguides(args) -> int:
 
     fetcher = Fetcher(ROOT / "data" / "cache", USER_AGENT, delay=10.0)  # robots.txt Crawl-delay: 10
     result = collect(fetcher, scheme_codes(load_scheme(args.scheme)))
+    # The library's own wording stays local (git-ignored cache); the tracked file keeps links and titles.
+    texts = {code: [g.pop("description") for g in e["guides"] if g.get("description")] for code, e in result.items()}
+    (ROOT / "data" / "cache").mkdir(parents=True, exist_ok=True)
+    (ROOT / "data" / "cache" / "libguides_text.json").write_text(json.dumps(texts, ensure_ascii=False, indent=1), encoding="utf-8")
     out = ROOT / "data" / "libguides.json"
     out.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"{len(result)} courses with a library guide -> {out}")
+    print(f"{len(result)} courses with a library guide -> {out} (descriptions in data/cache/, not committed)")
     return 0
 
 
@@ -207,7 +211,7 @@ def main(argv: list[str] | None = None) -> int:
     r = cls.add_parser("record", help="save every page while you click through one search by hand (on VPN)")
     r.set_defaults(func=cmd_classes_record)
     r = cls.add_parser("crawl", help="search every subject of a term and save the result pages (on VPN)")
-    r.add_argument("--terms", help='terms to crawl, comma separated labels or codes, e.g. "2026-27 Term 2" (default: all)')
+    r.add_argument("--terms", help='terms to crawl, comma separated full labels or codes, e.g. "2026-27 Term 2" (see --list)')
     r.add_argument("--subjects", help="only these subjects, e.g. AIE,CSC (default: all)")
     r.add_argument("--by-career", action="store_true", help="search each career separately (if SIS wants 2 criteria)")
     r.add_argument("--list", action="store_true", help="only print the terms SIS offers")

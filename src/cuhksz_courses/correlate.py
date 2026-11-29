@@ -58,6 +58,8 @@ def compute(root: pathlib.Path) -> list[dict]:
     scheme = json.loads((root / "data" / "scheme.json").read_text(encoding="utf-8"))
     guides_path = root / "data" / "libguides.json"
     guides = json.loads(guides_path.read_text(encoding="utf-8")) if guides_path.exists() else {}
+    text_path = root / "data" / "cache" / "libguides_text.json"  # library wording, kept out of git
+    guide_text = json.loads(text_path.read_text(encoding="utf-8")) if text_path.exists() else {}
     courses = {}
     for code, c in scheme["courses"].items():
         path = root / "data" / "profiles" / f"{code}.json"
@@ -65,7 +67,8 @@ def compute(root: pathlib.Path) -> list[dict]:
             continue
         p = json.loads(path.read_text(encoding="utf-8"))
         g = ((guides.get(code) or {}).get("guides") or [{}])[0]
-        courses[code] = {"title": c["title"], "topics": p.get("topics", []), "text": f"{p.get('summary', '')} {g.get('description') or ''}"}
+        extra = g.get("description") or " ".join(guide_text.get(code, []))
+        courses[code] = {"title": c["title"], "topics": p.get("topics", []), "text": f"{p.get('summary', '')} {extra}"}
     edges = similar_edges(courses)
     (root / "data" / "edges.json").write_text(json.dumps(edges, indent=1) + "\n", encoding="utf-8")
     return edges
