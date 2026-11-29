@@ -1,0 +1,140 @@
+/* Dark look for the classic layout: the workspace's near-black, one lime accent, mono course codes.
+   Loaded after styles.css; it only recolours, the layout stays as it is. */
+
+:root, :root:root {
+  color-scheme: dark;
+  --bg: #08090b;
+  --panel: #111216;
+  --panel-2: #17181d;
+  --ink: #f3f4f6;
+  --ink-2: #c4c7ce;
+  --muted: #8a8f99;
+  --line: rgb(255 255 255 / .075);
+  --line-2: rgb(255 255 255 / .13);
+  --accent: #c5f82a;
+  --accent-ink: #c5f82a;            /* links and accent text */
+  --on-accent: #0b0d05;             /* text on a lime background */
+  --accent-soft: rgb(197 248 42 / .1);
+  --accent-soft-2: rgb(197 248 42 / .18);
+  --ok: #c5f82a;
+  --ok-soft: rgb(197 248 42 / .1);
+  --warn: #ffb547;
+  --warn-soft: rgb(255 181 71 / .1);
+  --bad: #ff5d6c;
+  --bad-soft: rgb(255 93 108 / .1);
+  --cyan: #5ee2ff;
+  --c-school: #5ea8ff;
+  --c-major: #c5f82a;
+  --c-core5: #ff9a52;
+  --c-theory: #3ee0c4;
+  --c-embodied: #ffcc4d;
+  --c-science: #b48cff;
+  --c-business: #ff6fae;
+  --c-other: #8a94a3;
+  --c-uni: #8f9bb0;
+  --shadow-sm: 0 1px 0 rgb(255 255 255 / .03) inset, 0 1px 2px rgb(0 0 0 / .4);
+  --shadow: 0 1px 0 rgb(255 255 255 / .03) inset, 0 10px 30px -12px rgb(0 0 0 / .8);
+  --shadow-lg: 0 30px 80px -20px rgb(0 0 0 / .9), 0 0 0 1px rgb(0 0 0 / .5);
+  --planned: rgb(197 248 42 / .35);
+  --grad: linear-gradient(135deg, #d4ff4f, #b3ec12);
+  --grad-hover: linear-gradient(135deg, #e0ff7a, #c5f82a);
+  --glow: 0 8px 26px -10px rgb(197 248 42 / .6);
+  --ring-a: #d9ff6b; --ring-b: #5ee2ff;
+  --tint-1: rgb(197 248 42 / .05);
+  --tint-2: rgb(94 226 255 / .035);
+  --mono: "JetBrains Mono", "Cascadia Mono", "SF Mono", ui-monospace, Consolas, monospace;
+  font-family: "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+h1, h2 { font-family: "Inter Display", "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; letter-spacing: -.025em; }
+::selection { background: rgb(197 248 42 / .3); }
+* { scrollbar-color: rgb(255 255 255 / .14) transparent; }
+
+/* subject colours, tuned for a dark background */
+.sub, :root .sub { --sub: oklch(.78 .14 var(--h, 250)); --sub-soft: oklch(.24 .035 var(--h, 250)); --sub-soft-2: oklch(.3 .06 var(--h, 250)); --sub-ink: oklch(.84 .13 var(--h, 250)); }
+
+/* background: faint grid and a lime glow at the top */
+main { background: radial-gradient(1100px 460px at 90% -160px, rgb(197 248 42 / .06), transparent 70%),
+                   radial-gradient(800px 420px at -10% 110%, rgb(94 226 255 / .035), transparent 70%), var(--bg); position: relative; }
+main::before { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: linear-gradient(rgb(255 255 255 / .035) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / .035) 1px, transparent 1px);
+  background-size: 48px 48px; -webkit-mask-image: radial-gradient(900px 500px at 50% 0, #000, transparent 75%); mask-image: radial-gradient(900px 500px at 50% 0, #000, transparent 75%); }
+main > * { position: relative; z-index: 1; }
+
+/* buttons: lime with dark text */
+button { background: var(--accent); color: var(--on-accent); }
+button:hover { background: #d9ff6b; }
+#plan-pattern, #adv-go, .next-step .actions button, .onboard button, .adv-summary button, #chat-form button { box-shadow: var(--glow); }
+button.ghost, label.button, summary.button { background: rgb(255 255 255 / .03); color: var(--ink); border-color: var(--line-2); }
+button.ghost:hover, label.button:hover, summary.button:hover { background: rgb(255 255 255 / .06); border-color: rgb(255 255 255 / .22); }
+button.link, button.link:hover { background: none; }
+button.soft { background: var(--accent-soft); color: var(--accent); }
+button.soft:hover { background: var(--accent-soft-2); }
+.icon-btn, .icon-btn:hover { background: transparent; }
+.icon-btn:hover { background: rgb(255 255 255 / .07); color: var(--ink); }
+.heart.on { color: #ff6b8b; }
+.hero-actions .heart.on { color: #ff6b8b; border-color: rgb(255 107 139 / .4); }
+
+/* fields */
+select, input[type=search], input[type=text], input[type=email], input[type=number], input:not([type]), textarea {
+  background-color: #0d0e11; border-color: var(--line-2); color: var(--ink); }
+select:hover, input:hover, textarea:hover { border-color: rgb(255 255 255 / .22); }
+select:focus, input:focus, textarea:focus { border-color: rgb(197 248 42 / .5); box-shadow: 0 0 0 3px var(--accent-soft); }
+select option, select optgroup { background: var(--panel); color: var(--ink); }
+::placeholder { color: #686d78; }
+input[type=checkbox], input[type=radio] { accent-color: var(--accent); }
+
+/* sidebar: glass, lime marker on the current page */
+.side { background: rgb(13 14 17 / .82); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); border-right-color: var(--line); }
+.logo { background: var(--accent); box-shadow: 0 0 24px -4px rgb(197 248 42 / .6); }
+.logo svg { stroke: var(--on-accent); }
+.nav:hover { background: rgb(255 255 255 / .05); }
+.nav[aria-current=page] { background: var(--accent-soft); color: var(--accent); }
+.nav[aria-current=page]::before { background: var(--accent) !important; box-shadow: 0 0 10px var(--accent); }
+.count { background: rgb(255 255 255 / .08); color: var(--ink); font-family: var(--mono); font-weight: 600; }
+
+/* course codes in mono */
+.ccard-code, .card .t b, .pick-code, .peek-code, a.chip, .chip a, .req-list a, .course-hero .ccard-code, .mini-list .mc { font-family: var(--mono); letter-spacing: 0; }
+.ccard-code { color: var(--sub-ink, var(--accent)); background: color-mix(in oklch, var(--sub, var(--accent)) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--sub, var(--accent)) 30%, transparent); font-weight: 600; }
+
+/* cards */
+.panel, .ccard, .term { border-color: var(--line); }
+.ccard.sub { background: linear-gradient(180deg, color-mix(in oklch, var(--sub) 9%, var(--panel)) 0, var(--panel) 90px); box-shadow: inset 0 2px 0 var(--sub), var(--shadow-sm); }
+.ccard.sub:hover { box-shadow: inset 0 2px 0 var(--sub), 0 18px 40px -20px color-mix(in oklch, var(--sub) 55%, transparent); }
+.course-hero.sub { background: radial-gradient(420px 200px at 100% 0, color-mix(in oklch, var(--sub) 20%, transparent), transparent 70%), var(--panel); border-color: var(--line-2); box-shadow: inset 0 2px 0 var(--sub); }
+.home-hero { background: radial-gradient(520px 220px at 92% 0%, rgb(197 248 42 / .1), transparent 70%), var(--panel); border-color: var(--line-2); }
+.home-hero h1 { background: linear-gradient(180deg, #fff 30%, #a3a7b0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* planner */
+.term { background: rgb(255 255 255 / .02); }
+.term.past { background: rgb(255 255 255 / .012); }
+.term.now { border-color: rgb(197 248 42 / .45); box-shadow: 0 0 0 1px rgb(197 248 42 / .12), 0 20px 50px -30px rgb(197 248 42 / .45); background: linear-gradient(180deg, rgb(197 248 42 / .05), transparent 50%); }
+.term header .badge, .term header .badge:not(.done) { background: var(--accent); color: var(--on-accent); font-family: var(--mono); }
+.term header .badge.done { background: rgb(255 255 255 / .07); color: var(--muted); }
+.term header .u { font-family: var(--mono); }
+.card { background: var(--panel-2); border-color: var(--line); }
+.card.sub { background: var(--panel-2); border-left-color: var(--sub); }
+.card.sub:hover { background: #1d1f25; }
+.card.warn { background: color-mix(in srgb, var(--warn) 8%, var(--panel-2)); border-color: rgb(255 181 71 / .3); }
+.card.placeholder { background: transparent; border-color: rgb(255 255 255 / .2); }
+.card.placeholder .t b { color: var(--cyan); }
+
+/* progress: lime bars and ring */
+.strip-bar i, .prog-bar > i { background: linear-gradient(90deg, #8fd21a, var(--accent)); box-shadow: 0 0 12px rgb(197 248 42 / .5); }
+.ring .track { stroke: rgb(255 255 255 / .07); }
+
+/* chat and advisor */
+.chat-log li { background: var(--panel-2); }
+.chat-log li.me { background: var(--accent); color: var(--on-accent); border-color: var(--accent); font-weight: 500; }
+
+/* menus, popups, toast */
+.toast { background: var(--ink); color: var(--bg); }
+
+/* status: lime = can take it, cyan = already in the plan, amber = locked */
+.status.in { color: var(--cyan); }
+.status.ok .sdot { box-shadow: 0 0 8px var(--ok); }
+.status.in .sdot { box-shadow: 0 0 8px var(--cyan); }
+.can-take.in { border-color: rgb(94 226 255 / .3); background: rgb(94 226 255 / .05); }
+
+/* the big faint course code behind the course page title */
+.course-hero .hero-mark { opacity: .055; }

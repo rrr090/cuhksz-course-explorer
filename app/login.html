@@ -5,12 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sign in · CUHK-SZ Course Explorer</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="ws.css">
 </head>
 <body class="login-page">
   <button class="ghost small login-lang" type="button" id="lang-toggle">中文</button>
+  <div class="login-wrap">
+  <section class="login-show">
+    <h2>Plan your whole degree in one place.</h2>
+    <ul class="login-feats">
+      <li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><span>Every course, with the official prerequisites</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></span><span>A 4-year plan that checks order and units</span></li>
+      <li><span class="fi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z"/></svg></span><span>Suggestions for next term from the advisor</span></li>
+    </ul>
+    <div class="login-cards" aria-hidden="true">
+      <div class="mini sub" style="--h:262"><span class="ccard-code">AIE1001</span><b>Introduction to AI Programming</b><span class="mini-meta"><i class="sdot ok"></i>Can take it</span></div>
+      <div class="mini sub" style="--h:214"><span class="ccard-code">MAT1001</span><b>Calculus I</b><span class="mini-meta"><i class="sdot plan"></i>In your plan</span></div>
+      <div class="mini sub" style="--h:168"><span class="ccard-code">CSC3100</span><b>Data Structures</b><span class="mini-meta"><i class="sdot lock"></i>Needs CSC1002</span></div>
+    </div>
+  </section>
   <main class="login-card">
-    <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 11h14M9 16h14M9 21h9"/></svg></span>
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 21.5 7.5v9L12 22l-9.5-5.5v-9z"/><path d="M12 8.2 15.4 10v4L12 15.8 8.6 14v-4z"/></svg></span>
     <h1>CUHK-SZ Course Explorer</h1>
     <p class="muted">Browse every course, plan your terms, and get next-semester suggestions.
       For CUHK-Shenzhen students and staff only.</p>
@@ -35,6 +49,7 @@
     <p class="muted small">A student project, not an official university service. Course data comes from the
       SIS course catalogue and may be out of date: always check SIS before you enrol.</p>
   </main>
+  </div>
   <script type="module" src="login.js"></script>
 </body>
 </html>

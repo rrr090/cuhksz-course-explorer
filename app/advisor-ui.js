@@ -159,14 +159,17 @@ export function initAdvisor(X) {
   }
 
   function pickCard(p, { ai } = {}) {
-    return h("div", { class: `pick k-${p.kind}` },
-      h("header", {}, h("b", { onclick: () => X.openCourse(p.code) }, p.code), h("span", {}, p.title), h("span", { class: "u" }, tr("{n} units", { n: p.units }))),
+    const remove = () => { last.picks = last.picks.filter((x) => x.code !== p.code); showResult(); };
+    const never = async () => { state.avoid = [state.avoid, p.code].filter(Boolean).join(", "); $("#adv-avoid").value = state.avoid; save(); await runAndShow(); };
+    return h("div", { class: "pick sub", style: X.hueStyle(p.code) },
+      h("header", {},
+        h("a", { class: "pick-code", href: `#/course/${encodeURIComponent(p.code)}`, "data-peek": p.code }, p.code),
+        h("span", { class: "pick-title" }, p.title), h("span", { class: "u" }, tr("{n} units", { n: p.units })),
+        h("button", { class: "link small pick-never", type: "button", onclick: never }, tr("Never suggest")),
+        h("button", { class: "icon-btn pick-x", type: "button", title: tr("Remove"), "aria-label": `${tr("Remove")} ${p.code}`, onclick: remove }, X.icon("x"))),
       ai ? h("div", { class: "ai" }, ai) : null,
       h("ul", {}, p.reasons.map((r) => h("li", {}, r))),
-      p.warnings.length ? h("div", { class: "warnline" }, p.warnings.join(" · ")) : null,
-      h("div", { class: "actions" },
-        h("button", { class: "ghost small", type: "button", onclick: () => { last.picks = last.picks.filter((x) => x.code !== p.code); showResult(); } }, tr("Remove")),
-        h("button", { class: "ghost small", type: "button", onclick: async () => { state.avoid = [state.avoid, p.code].filter(Boolean).join(", "); $("#adv-avoid").value = state.avoid; save(); await runAndShow(); } }, tr("Never suggest"))));
+      p.warnings.length ? h("div", { class: "warnline" }, p.warnings.join(" · ")) : null);
   }
 
   function showResult() {

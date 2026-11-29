@@ -414,6 +414,7 @@ async function renderCoursePage(code) {
   const roleColor = (r) => css(CATS[r.stream || ({ school_package: "school", major_required: "major", core_elective: "core5", university_core: "uni" }[r.group] || "other")][1]);
 
   const hero = h("div", { class: "course-hero sub", style: hueStyle(code) },
+    h("span", { class: "hero-mark", "aria-hidden": "true" }, code),
     h("span", { class: "ccard-code" }, code),
     h("h1", {}, title),
     a?.title_zh ? h("p", { class: "sub" }, a.title_zh) : null,
@@ -461,8 +462,8 @@ async function renderCoursePage(code) {
       sis?.description_zh ? h("details", {}, h("summary", {}, "中文简介"), h("p", { style: "margin-top:8px" }, sis.description_zh)) : null,
       p.summary && !sis?.description ? h("p", {}, p.summary) : null,
       a?.guide?.title_mismatch ? h("p", { class: "note" }, tr("The library guide for this code has a different title (\"{x}\"), so treat it as a hint.", { x: a.guide.listed_title })) : null,
-      a?.guide?.description ? h("p", {}, a.guide.description, " ", h("a", { href: a.guide.url, target: "_blank", rel: "noopener" }, tr("library guide"))) : null,
-      !p.summary && !a?.guide?.description && !sis?.description ? h("p", { class: "muted" }, tr("No description in SIS.")) : null),
+      !p.summary && !sis?.description ? h("p", { class: "muted" }, tr("No description in SIS.")) : null,
+      a?.guide?.url ? h("p", { class: "small" }, h("a", { href: a.guide.url, target: "_blank", rel: "noopener" }, tr("Library course guide"), " ↗")) : null),
     section(tr("Topics"), p.topics?.length ? h("div", { class: "chips" }, p.topics.map((x) => h("span", { class: "chip" }, x))) : null),
     section(tr("Prerequisites"),
       ...prereqChips(groupChips(groups), tr("Needed first (official SIS rule, checked by the planner):")),
@@ -537,8 +538,10 @@ function renderCompare() {
     [tr("Usually offered"), (c) => { const o = C[c]?.offerings; if (!C[c]) return h("span", { class: "muted" }, tr("unknown")); return !o?.runs.length ? h("span", { class: "muted" }, tr("Not run yet")) : `${offeredText(o.usual_terms)} (${tr("last")} ${o.latest})`; }],
     [tr("Topics"), (c) => h("div", { class: "chips" }, (prof(c).topics || []).map((t) => h("span", { class: `chip ${topicCount[t] > 1 ? "shared" : ""}` }, t)))],
     [tr("Intensity"), (c) => (prof(c).intensity ? Object.entries(prof(c).intensity).map(([k, v]) => h("div", { class: "bar" }, k, h("div", {}, h("i", { style: `width:${v * 20}%` })), v)) : "")],
-    [tr("Prerequisites"), (c) => (PREREQS[c] || []).map((g) => g.join(` ${tr("or")} `)).join("; ") || tr("none")],
-    [tr("Helpful background"), (c) => (prof(c).prereqs || []).filter((x) => x.kind === "recommended").map((x) => x.code).join(", ")],
+    [tr("Prerequisites"), (c) => (PREREQS[c] || []).length
+      ? h("span", {}, PREREQS[c].map((g, i) => [i ? "; " : null, g.map((x, j) => [j ? ` ${tr("or")} ` : null, courseLink(x)])]).flat(Infinity))
+      : h("span", { class: "muted" }, tr("none"))],
+    [tr("Helpful background"), (c) => (prof(c).prereqs || []).filter((x) => x.kind === "recommended").flatMap((x, i) => [i ? ", " : null, courseLink(x.code)]).filter(Boolean)],
     [tr("Assessment"), (c) => (prof(c).assessment || []).map((a) => `${a.item} ${a.weight}`).join(" · ")],
     [tr("Description"), (c) => C[c]?.sis?.description || prof(c).summary || cat(c).desc || h("span", { class: "muted" }, tr("none yet"))],
     [tr("Prepare by"), (c) => ((prof(c).prep?.before) || []).join("; ")],
@@ -548,7 +551,8 @@ function renderCompare() {
   for (const [name, fn] of rows) {
     const cells = compare.map(fn);
     if (compare.length && cells.every(blank)) continue; // nothing to compare in this row
-    tbl.append(h("tr", {}, h("th", { scope: "row" }, name), cells.map((v) => h("td", {}, v))));
+    const head = name === tr("Course");
+    tbl.append(h("tr", {}, h("th", { scope: "row" }, name), cells.map((v, i) => h("td", head ? { class: "sub cmp-head", style: hueStyle(compare[i]) } : {}, v))));
   }
 }
 
@@ -1076,7 +1080,8 @@ function ring(doneF, planF, big, small) {
   const R = 62, len = 2 * Math.PI * R;
   const arc = (cls, f) => (f > 0.005 ? `<circle class="${cls}" cx="75" cy="75" r="${R}" stroke-dasharray="${(len * Math.min(1, f)).toFixed(1)} ${len.toFixed(1)}"/>` : "");
   const el = h("div", { class: "ring", role: "img", "aria-label": `${big} ${small}` });
-  el.innerHTML = `<svg viewBox="0 0 150 150"><circle class="track" cx="75" cy="75" r="${R}"/>${arc("planned", planF)}${arc("done", doneF)}</svg>`;
+  el.innerHTML = `<svg viewBox="0 0 150 150"><defs><linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--ring-a)"/><stop offset="1" style="stop-color:var(--ring-b)"/></linearGradient></defs>`
+    + `<circle class="track" cx="75" cy="75" r="${R}"/>${arc("planned", planF)}${arc("done", doneF)}</svg>`;
   el.append(h("div", { class: "ring-label" }, h("b", {}, big), h("span", {}, small)));
   return el;
 }
@@ -1096,6 +1101,10 @@ function majorName() {
   if (G) return G.programme + (G.variants.length > 1 ? ` · ${variantOf(G, plan.variant).label}` : "");
   return null;
 }
+function greeting() {
+  const hr = new Date().getHours();
+  return tr(hr >= 5 && hr < 12 ? "Good morning" : hr >= 12 && hr < 18 ? "Good afternoon" : "Good evening");
+}
 function renderHome() {
   const root = $("#home");
   root.innerHTML = "";
@@ -1105,7 +1114,7 @@ function renderHome() {
   const planned = plan.terms.flat().filter((c) => !c.startsWith("@")).length;
   const name = majorName();
   root.append(h("div", { class: "home-hero" }, h("div", {},
-    h("h1", {}, planned ? tr("Welcome back") : tr("Welcome!")),
+    h("h1", {}, planned ? greeting() : tr("Welcome!")),
     h("p", {}, name ? `${name} · ${tr("next term")}: ${termLong(plan.now)}` : tr("Find courses, build your 4-year plan, and get suggestions for next term.")))));
   const grid = h("div", { class: "home-grid" });
 
@@ -1374,7 +1383,7 @@ document.addEventListener("keydown", (e) => {
 });
 
 initAdvisor({ h, $, $$, api, store, CAT, CATALOG, C, ME, SCHEMES, SCHOOL_NAMES, loadScheme, fillMajors, openCourse, showView,
-  getPlan: () => plan, setPlan: (p) => { plan = p; savePlan(); }, renderPlanner, ensureTerms, termName, label });
+  getPlan: () => plan, setPlan: (p) => { plan = p; savePlan(); }, renderPlanner, ensureTerms, termName, label, hueStyle, icon });
 
 if (!/^#\//.test(location.hash)) history.replaceState(null, "", `#/${store.get("cx-route", "home")}`);
 route();

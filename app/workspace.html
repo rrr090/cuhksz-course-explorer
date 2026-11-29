@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0b0d">
+  <title>Workspace · CUHK-SZ Course Explorer</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="ws.css">
+</head>
+<body class="ws">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9v11.5h4.5v-6h4v6h4.5V9"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+      <symbol id="i-plan" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.4 7.5L3.5 20.5l1.1-4.2A8.5 8.5 0 1 1 20.5 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.5-9-9.2C2 7.6 4 4.5 7.3 4.5c2 0 3.5 1 4.7 2.7 1.2-1.7 2.7-2.7 4.7-2.7C20 4.5 22 7.6 21 10.8 19.5 15.5 12 20 12 20z"/></symbol>
+      <symbol id="i-compare" viewBox="0 0 24 24"><rect x="3.5" y="4" width="7" height="16" rx="1.8"/><rect x="13.5" y="4" width="7" height="16" rx="1.8"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.5 3.5 5.3 3.5 8.5s-1.2 6-3.5 8.5c-2.3-2.5-3.5-5.3-3.5-8.5s1.2-6 3.5-8.5z"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14.5 4.5h3a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-3M10 8l-4 4 4 4M6 12h10"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2h.01"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 16v4M16.5 18h4"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+      <symbol id="i-dots" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="3"/></symbol>
+      <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.8"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 16.9h.01"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 5.5A2 2 0 0 1 6.5 3.5h13v15h-13a2 2 0 0 0-2 2z"/><path d="M4.5 20.5a2 2 0 0 1 2-2h13v2"/></symbol>
+          <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.6 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 20V9M7 14l5-5 5 5M5 4h14"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- top bar -->
+  <header class="top">
+    <a class="brand" href="#/" aria-label="Course Explorer home">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 21.5 7.5v9L12 22l-9.5-5.5v-9z"/><path d="M12 8.2 15.4 10v4L12 15.8 8.6 14v-4z"/></svg></span>
+      <span class="brand-name">Course Explorer</span>
+    </a>
+    <button type="button" class="search-trigger" id="palette-open" aria-keyshortcuts="Control+K">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <span class="st-text">Search courses, or type a command</span>
+      <kbd class="kbd">Ctrl K</kbd>
+    </button>
+    <div class="top-right">
+      <button type="button" class="chip-btn" id="setup-open" aria-haspopup="dialog" aria-expanded="false">
+        <span class="dot-live" aria-hidden="true"></span><span id="setup-text">Choose your major</span><svg class="ic sm"><use href="#i-chevron"/></svg>
+      </button>
+      <a class="tb-btn" href="#/saved" id="tb-saved" title="Saved"><svg class="ic"><use href="#i-heart"/></svg><span class="tb-label">Saved</span><em class="badge" id="saved-n" hidden></em></a>
+      <a class="tb-btn accent" href="#/advisor" id="tb-advisor"><svg class="ic"><use href="#i-sparkle"/></svg><span class="tb-label">Advisor</span></a>
+      <button type="button" class="tb-icon" id="menu-open" aria-label="Menu" aria-haspopup="menu" aria-expanded="false"><svg class="ic"><use href="#i-dots"/></svg></button>
+    </div>
+  </header>
+
+  <!-- progress summary -->
+  <section class="summary" id="summary" aria-label="Plan progress"></section>
+
+  <!-- the 4-year board -->
+  <main class="board-wrap" id="board-wrap">
+    <div class="board" id="board" aria-label="Your 4-year plan">
+      <div class="boot" id="boot"><span class="spinner"></span><span>Loading courses…</span></div>
+    </div>
+  </main>
+
+  <!-- side drawer: catalogue, course, advisor, saved, checks -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Panel" hidden>
+    <div class="drawer-inner" id="drawer-body"></div>
+  </aside>
+
+  <!-- popovers -->
+  <div class="pop" id="setup-pop" role="dialog" aria-label="Plan settings" hidden></div>
+  <div class="pop menu" id="menu-pop" role="menu" hidden></div>
+  <div class="pop menu" id="term-pop" role="menu" hidden></div>
+
+  <!-- command palette -->
+  <div class="palette-wrap" id="palette" hidden>
+    <div class="palette" role="dialog" aria-label="Search">
+      <div class="pal-input"><svg class="ic"><use href="#i-search"/></svg><input id="pal-q" autocomplete="off" spellcheck="false" placeholder="Search by code, title or topic…" aria-label="Search"><kbd class="kbd">Esc</kbd></div>
+      <ul class="pal-list" id="pal-list" role="listbox"></ul>
+      <div class="pal-foot"><span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> move</span><span><kbd class="kbd">Enter</kbd> open</span><span id="pal-count"></span></div>
+    </div>
+  </div>
+
+  <!-- compare -->
+  <div class="modal-wrap" id="compare" hidden>
+    <div class="modal" role="dialog" aria-label="Compare courses" id="compare-body"></div>
+  </div>
+
+  <!-- phone tab bar -->
+  <nav class="tabbar" aria-label="Sections">
+    <a href="#/" data-tab="plan"><svg class="ic"><use href="#i-plan"/></svg><span>Plan</span></a>
+    <a href="#/find" data-tab="find"><svg class="ic"><use href="#i-search"/></svg><span>Find</span></a>
+    <a href="#/advisor" data-tab="advisor"><svg class="ic"><use href="#i-sparkle"/></svg><span>Advisor</span></a>
+    <a href="#/saved" data-tab="saved"><svg class="ic"><use href="#i-heart"/></svg><span>Saved</span><em class="badge" id="saved-n2" hidden></em></a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <datalist id="course-options"></datalist>
+  <script type="module" src="ws.js"></script>
+</body>
+</html>
