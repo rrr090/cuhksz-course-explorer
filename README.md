@@ -107,7 +107,7 @@ Your plan is saved only in your browser. Nothing about your plan is sent to or s
 **Project start.** The project was started on 28 November 2026, when this repository was
 created. The full history is in this repository's commits.
 
-**AI collaboration log:** *to be added (at least three rounds of improvement, from the real conversation transcripts)*.
+**AI collaboration log:** [AI_COLLABORATION_LOG.md](AI_COLLABORATION_LOG.md): the owner's prompts word for word, the problem, the change and the owner's decision for each round, with before/after screenshots. Round 1 is written; more rounds are being added.
 
 ### User feedback and improvements
 
@@ -120,6 +120,7 @@ created. The full history is in this repository's commits.
 | The one-screen "workspace" redesign was harder to use than the classic layout | Classic layout kept as the main page, with the new dark colours; the workspace stays as an optional view |
 | The advisor showed "no programme chosen yet" after a major was picked in My plan | The advisor now takes the major, term and finished courses from the plan when it opens |
 | On a phone the advisor's suggestion cards ran off the right edge | The card headers now wrap on small screens |
+| The elective slots in My plan opened a dropdown of every possible course (up to 74), which looked cluttered | Each slot now opens a short picker: the 6 best fits first (prerequisites met, runs that term), a search box for the rest |
 
 **From other students:** *to be collected, with their consent, before submission (at least two
 users; names are not needed).*
@@ -253,7 +254,7 @@ No licence: the code may be read, but all rights are reserved.
 
 **项目开始时间。** 本项目于 2026 年 11 月 28 日开始，即本仓库创建的日期。完整的修改历史见本仓库的提交记录。
 
-**AI 协作记录：** *待补充（至少三轮改进，取自真实的对话记录）*。
+**AI 协作记录：** 见 [AI_COLLABORATION_LOG.md](AI_COLLABORATION_LOG.md)：每一轮都原文记录作者的指令、发现的问题、所做的修改和作者的决定，并附修改前后的截图。第一轮已完成，其余几轮正在补充。
 
 ### 用户反馈与改进
 
@@ -266,6 +267,7 @@ No licence: the code may be read, but all rights are reserved.
 | 一屏式"工作台"新布局比经典布局难用 | 主页面保留经典布局并使用新的深色配色；工作台作为可选视图保留 |
 | 在"我的规划"中选好专业后，选课建议仍显示"还没有选择专业" | 打开选课建议时，会从规划中读取专业、学期和已修课程 |
 | 在手机上，推荐课程卡片超出屏幕右侧 | 小屏幕上卡片标题会自动换行 |
+| "我的规划"中的选修位置会打开一个列出所有可选课程（最多 74 门）的下拉框，显得很乱 | 现在每个位置打开一个简短的选课框：先显示最合适的 6 门（已满足先修、该学期开课），其余可以搜索 |
 
 **来自其他同学：** *提交前，在征得同意后收集（至少两位用户；不需要真实姓名）。*
 
