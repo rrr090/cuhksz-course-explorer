@@ -45,6 +45,16 @@ export function initAdvisor(X) {
     if (!s.variants.some((v) => v.id === state.variant)) state.variant = s.variants[0].id;
     sel.innerHTML = "";
     sel.append(...s.variants.map((v) => h("option", { value: v.id, selected: v.id === state.variant }, v.label)));
+    renderSummary();
+  }
+  // One line instead of five fields: "Using Artificial Intelligence · No Stream · Y1 T1 · 6 courses done".
+  function renderSummary() {
+    const opt = (sel) => sel.selectedOptions[0]?.textContent || "";
+    const done = (state.done || "").split(/[\s,;]+/).filter(Boolean).length;
+    const parts = state.major ? [opt($("#adv-major")), $("#adv-variant-wrap").hidden ? "" : opt($("#adv-variant")), termName(state.term ?? 0),
+      done === 1 ? tr("1 course done") : tr("{n} courses done", { n: done })] : [tr("no programme chosen yet")];
+    $("#adv-summary").textContent = parts.filter(Boolean).join(" · ");
+    if (!state.major) $("#adv-setup").open = true;
   }
   function renderForm() {
     $("#adv-major").value = state.major;
@@ -54,6 +64,7 @@ export function initAdvisor(X) {
     $("#adv-interests").value = state.interests;
     $("#adv-avoid").value = state.avoid;
     $("#adv-intl").checked = state.intl;
+    renderSummary();
     syncVariant();
   }
   renderForm();
@@ -65,11 +76,12 @@ export function initAdvisor(X) {
   $("#adv-interests").addEventListener("change", (e) => { state.interests = e.target.value; save(); });
   $("#adv-avoid").addEventListener("change", (e) => { state.avoid = e.target.value; save(); });
   $("#adv-intl").addEventListener("change", (e) => { state.intl = e.target.checked; save(); });
-  $("#adv-from-plan").addEventListener("click", (e) => { e.preventDefault(); state.done = planDone(state.term ?? 0).join(", "); $("#adv-done").value = state.done; save(); });
+  $("#adv-from-plan").addEventListener("click", (e) => { e.preventDefault(); state.done = planDone(state.term ?? 0).join(", "); $("#adv-done").value = state.done; save(); renderSummary(); });
+  $("#adv-setup").addEventListener("change", () => setTimeout(renderSummary));
   $("#adv-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     for (const id of ["#adv-done", "#adv-interests", "#adv-avoid", "#adv-units"]) $(id).dispatchEvent(new Event("change"));
-    if (!state.major) { $("#adv-major").focus(); return; }
+    if (!state.major) { $("#adv-setup").open = true; $("#adv-major").focus(); return; }
     setMode("form");
     await runAndShow();
   });

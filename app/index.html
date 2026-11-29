@@ -73,21 +73,24 @@
           </header>
           <div class="search-box">
             <svg class="ic"><use href="#i-search"/></svg>
-            <input id="cat-search" type="search" placeholder="Search by code, title or topic, e.g. machine learning" aria-label="Search courses">
+            <input id="cat-search" type="search" placeholder="Search by code, title or topic, e.g. machine learning" aria-keyshortcuts="/" aria-label="Search courses">
+            <kbd class="kbd-hint" aria-hidden="true">/</kbd>
           </div>
           <div class="filter-row">
-            <select id="cat-school" class="pill" aria-label="School"><option value="">All schools</option></select>
-            <select id="cat-subject" class="pill" aria-label="Subject"><option value="">All subjects</option></select>
-            <select id="cat-level" class="pill" aria-label="Level">
-              <option value="">Any level</option>
-              <option value="1000">1000-level</option><option value="2000">2000-level</option>
-              <option value="3000">3000-level</option><option value="4000">4000-level</option>
-              <option value="5000">5000+</option>
-            </select>
             <label class="toggle" title="Uses every course in your plan"><input type="checkbox" id="cat-eligible"><svg class="ic"><use href="#i-check"/></svg><span>I can take it now</span></label>
-            <details class="pop more">
-              <summary class="pill"><svg class="ic"><use href="#i-filter"/></svg><span>More filters</span></summary>
+            <details class="pop more" id="cat-filters">
+              <summary class="pill"><svg class="ic"><use href="#i-filter"/></svg><span>Filters</span><em class="count" id="cat-filter-n" hidden></em></summary>
               <div class="pop-body">
+                <label class="field-row"><span>School</span><select id="cat-school" aria-label="School"><option value="">All schools</option></select></label>
+                <label class="field-row"><span>Subject</span><select id="cat-subject" aria-label="Subject"><option value="">All subjects</option></select></label>
+                <label class="field-row"><span>Level</span>
+                  <select id="cat-level" aria-label="Level">
+                    <option value="">Any level</option>
+                    <option value="1000">1000-level</option><option value="2000">2000-level</option>
+                    <option value="3000">3000-level</option><option value="4000">4000-level</option>
+                    <option value="5000">5000+</option>
+                  </select>
+                </label>
                 <label class="field-row"><span>Career</span>
                   <select id="cat-career">
                     <option value="Undergraduate">Undergraduate</option>
@@ -117,7 +120,8 @@
       <section id="view-planner" class="view">
         <div class="planner-bar">
           <h1>My plan</h1>
-          <div class="bar-fields">
+          <button type="button" class="plan-setup-btn" id="plan-setup-toggle" aria-expanded="false" aria-controls="plan-fields"><span id="plan-setup-text"></span><svg class="ic"><use href="#i-chevron"/></svg></button>
+          <div class="bar-fields" id="plan-fields" hidden>
             <select id="plan-major" class="pill" aria-label="Major"></select>
             <select id="plan-variant" class="pill" aria-label="Stream" hidden></select>
             <select id="plan-stream" class="pill ai-only" aria-label="Stream">
@@ -135,6 +139,7 @@
             <details class="pop menu">
               <summary class="ghost button" aria-label="More"><svg class="ic"><use href="#i-dots"/></svg></summary>
               <div class="pop-body menu-body">
+                <button class="ghost" type="button" id="plan-refill" hidden>Refill with recommended plan</button>
                 <button class="ghost" type="button" id="plan-core">Add University Core only</button>
                 <button class="ghost" type="button" id="plan-export">Export plan</button>
                 <label class="ghost button">Import plan <input id="plan-import" type="file" accept="application/json" hidden></label>
@@ -170,19 +175,19 @@
               <button type="button" class="adv-mode" data-mode="form" aria-selected="true">Form</button>
               <button type="button" class="adv-mode" data-mode="chat" aria-selected="false">Chat</button>
             </div>
-            <label class="field">Programme <select id="adv-major" required></select></label>
-            <label class="field" id="adv-variant-wrap" hidden><span id="adv-variant-label">Stream</span> <select id="adv-variant"></select></label>
-            <label class="field">Planning for <select id="adv-term"></select></label>
-            <label class="field">Courses you have done
-              <textarea id="adv-done" rows="3" placeholder="CSC1003, MAT1001, ENG1001 …"></textarea>
-              <span class="muted small"><a href="#" id="adv-from-plan">Fill from my plan</a></span>
+            <label class="field"><span>What are you interested in? <span class="muted">(optional, any language)</span></span>
+              <textarea id="adv-interests" rows="3" placeholder="machine learning, robotics, a quant job, 金融科技"></textarea>
             </label>
-            <label class="field">What are you interested in? (any language)
-              <textarea id="adv-interests" rows="2" placeholder="machine learning, robotics, a quant job, 金融科技"></textarea>
-            </label>
-            <details class="field fold-plain">
-              <summary>More options</summary>
+            <details class="adv-setup" id="adv-setup">
+              <summary><span class="adv-setup-text"><span class="muted">Using</span> <b id="adv-summary"></b></span><span class="adv-change">Change</span></summary>
               <div class="fold-body">
+                <label class="field">Programme <select id="adv-major" required></select></label>
+                <label class="field" id="adv-variant-wrap" hidden><span id="adv-variant-label">Stream</span> <select id="adv-variant"></select></label>
+                <label class="field">Planning for <select id="adv-term"></select></label>
+                <label class="field">Courses you have done
+                  <textarea id="adv-done" rows="3" placeholder="CSC1003, MAT1001, ENG1001 …"></textarea>
+                  <span class="muted small"><a href="#" id="adv-from-plan">Fill from my plan</a></span>
+                </label>
                 <label class="field">Units next term <input id="adv-units" type="number" min="6" max="21" step="1" value="18"></label>
                 <label class="field">Leave out <input id="adv-avoid" placeholder="course codes"></label>
                 <label class="check-row"><input type="checkbox" id="adv-intl"> <span>International student (CLC Chinese instead of CHI1000)</span></label>
@@ -195,7 +200,7 @@
               <div class="empty-state">
                 <div class="empty-icon"><svg class="ic"><use href="#i-sparkle"/></svg></div>
                 <h2>What should I take next term?</h2>
-                <p class="muted">Choose your programme, check the courses you have done, and press <b>Suggest courses</b>.</p>
+                <p class="muted">It uses your major and finished courses from My plan. Add your interests if you like, then press <b>Suggest courses</b>.</p>
                 <ol class="steps">
                   <li>Required courses due this term come first.</li>
                   <li>Then courses that open the most later courses.</li>

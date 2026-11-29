@@ -240,6 +240,14 @@ document.addEventListener("pointerdown", (e) => { if (!termMenu.hidden && !termM
 document.addEventListener("scroll", (e) => { if (e.target !== termMenu) closeTermMenu(); }, true);
 window.addEventListener("resize", closeTermMenu);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeTermMenu(); closeMenus(); } });
+// "/" jumps to search: the shelf search in My plan, the course search everywhere else.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, textarea, select, [contenteditable]")) return;
+  e.preventDefault();
+  if (current.view === "planner") { if (!shelfOpen) $("#shelf-toggle").click(); $("#shelf-search").focus(); return; }
+  if (current.view !== "catalogue") showView("catalogue");
+  setTimeout(() => $("#cat-search").focus(), 30);
+});
 
 // ---------- search and eligibility ----------
 const CAT_TEXT = Object.fromEntries(CATALOG.courses.map((c) => [c.code, `${c.code} ${c.title} ${c.subject_name} ${c.desc}`.toLowerCase()]));
@@ -334,6 +342,9 @@ function renderCatalogue() {
     : (a, b) => b[1] - a[1] || a[0].code.localeCompare(b[0].code));
   $("#cat-count").textContent = rows.length === 1 ? tr("1 course") : tr("{n} courses", { n: rows.length });
   $("#cat-reset").hidden = !(words.length || school || subject || level || career !== "Undergraduate" || eligible || noPrereq || withOutline);
+  const nFilters = [school, subject, level, career !== "Undergraduate", noPrereq, withOutline, sort !== "relevance"].filter(Boolean).length;
+  $("#cat-filter-n").textContent = nFilters;
+  $("#cat-filter-n").hidden = !nFilters;
   const list = $("#cat-list");
   list.innerHTML = "";
   for (const [c] of rows.slice(0, catShown)) list.append(courseCard(c.code, have, blockOf));
@@ -406,11 +417,8 @@ async function renderCoursePage(code) {
     h("span", { class: "ccard-code" }, code),
     h("h1", {}, title),
     a?.title_zh ? h("p", { class: "sub" }, a.title_zh) : null,
-    h("div", { class: "tags" },
-      units != null ? h("span", { class: "tag" }, unitsLabel(units)) : null,
-      level ? h("span", { class: "tag" }, tr("{n}-level", { n: level })) : null,
-      meta.subject_name ? h("span", { class: "tag" }, meta.subject_name) : null,
-      meta.career && meta.career !== "Undergraduate" ? h("span", { class: "tag" }, meta.career) : null),
+    h("p", { class: "hero-meta" }, [units != null ? unitsLabel(units) : null, level ? tr("{n}-level", { n: level }) : null, meta.subject_name,
+      meta.career && meta.career !== "Undergraduate" ? meta.career : null].filter(Boolean).join(" · ")),
     a?.roles?.length ? h("div", { class: "chips", style: "margin-top:10px" }, a.roles.map((r) => h("span", { class: "chip", style: `border-color: ${roleColor(r)}` }, r.label))) : null,
     h("div", { class: "hero-actions" },
       h("button", { type: "button", onclick: (e) => openTermMenu(e.currentTarget, code) }, icon("plus"), tr("Add to plan")),
@@ -422,7 +430,7 @@ async function renderCoursePage(code) {
   const groups = sis?.prereq || [];
   const usual = a?.offerings?.usual_terms || [];
   const facts = [
-    [tr("Units"), units], [tr("Level"), level], [tr("School"), meta.school], [tr("Subject"), meta.subject_name], [tr("Career"), meta.career],
+    [tr("School"), meta.school],
     [tr("Grading"), meta.grading], [tr("Language"), meta.language], [tr("Components"), meta.components?.join(", ")],
     [tr("Usually offered"), a?.offerings ? (a.offerings.runs.length ? offeredText(usual) : tr("Not run yet")) : null],
     [tr("Last ran"), a?.offerings?.runs?.length ? a.offerings.runs.slice(-3).map((r) => r.label).join(", ") : null],
@@ -678,11 +686,32 @@ function fillRecommended() {
   toast(filled ? tr("Filled with the recommended courses and University Core") : tr("This scheme has no recommended pattern; added University Core"));
 }
 const closeMenus = () => $$("details.pop[open]").forEach((d) => d.removeAttribute("open"));
+// A popup that would open past the right edge of the screen opens towards the left instead.
+for (const d of $$("details.pop")) d.addEventListener("toggle", () => {
+  const body = d.querySelector(".pop-body");
+  if (!d.open || !body) return;
+  body.style.left = body.style.right = "";
+  if (body.getBoundingClientRect().right > innerWidth - 8) { body.style.left = "auto"; body.style.right = "0"; }
+});
 document.addEventListener("click", (e) => { for (const d of $$("details.pop[open]")) if (!d.contains(e.target)) d.removeAttribute("open"); });
 $("#plan-pattern").addEventListener("click", () => {
-  if (!plan.major || plan.major === "other") { toast(tr("Choose your major first")); $("#plan-major").focus(); return; }
+  if (!plan.major || plan.major === "other") { toast(tr("Choose your major first")); planSetupOpen = true; syncPlanSetup(); $("#plan-major").focus(); return; }
   fillRecommended();
 });
+$("#plan-refill").addEventListener("click", () => { closeMenus(); $("#plan-pattern").click(); });
+// Major, stream and "next term" sit behind one summary button; open by default until a major is chosen.
+let planSetupOpen = false;
+function syncPlanSetup() {
+  const open = planSetupOpen || !plan.major;
+  $("#plan-fields").hidden = !open;
+  $("#plan-setup-toggle").setAttribute("aria-expanded", String(open));
+  const opt = (sel) => (sel.hidden ? "" : sel.selectedOptions[0]?.textContent || "");
+  const parts = [plan.major ? opt($("#plan-major")) : tr("Choose your major"),
+    plan.major === "ai" ? opt($("#plan-stream")) : opt($("#plan-variant")),
+    `${tr("Next")}: ${termLong(plan.now)}`].filter(Boolean);
+  $("#plan-setup-text").textContent = parts.join(" · ");
+}
+$("#plan-setup-toggle").addEventListener("click", () => { planSetupOpen = !planSetupOpen; syncPlanSetup(); });
 $("#plan-core").addEventListener("click", () => { closeMenus(); const n = addCore(); savePlan(); renderPlanner(); toast(n ? tr("Added {n} University Core slots", { n }) : tr("University Core is already in your plan")); });
 $("#plan-clear").addEventListener("click", () => { closeMenus(); if (!confirm(tr("Clear your whole plan?"))) return; plan = EMPTY(); savePlan(); renderPlanner(); toast(tr("Plan cleared")); });
 $("#plan-export").addEventListener("click", () => {
@@ -900,6 +929,11 @@ function renderPlanner() {
   const nowSel = $("#plan-now");
   nowSel.innerHTML = "";
   nowSel.append(...TERMS().map((name, i) => h("option", { value: i, selected: i === plan.now }, termLong(i))));
+  syncPlanSetup();
+  // The big "Fill recommended plan" button is for an empty plan; afterwards it lives in the menu.
+  const ownCourses = plan.terms.flat().filter((c) => !ENROLLED.includes(c)).length;
+  $("#plan-pattern").hidden = ownCourses >= 6;
+  $("#plan-refill").hidden = ownCourses < 6;
   const result = evaluatePlan();
   const ctx = {
     result, G,
@@ -941,11 +975,9 @@ function renderChecks(result, G, ai) {
     } },
     h("span", { class: "strip-prog" }, h("span", { class: "strip-bar" }, h("i", { style: `width:${Math.min(100, (result.totalUnits / need) * 100)}%` })),
       h("b", {}, `${result.totalUnits} / ${need}`), h("span", { class: "muted" }, tr("units"))),
-    ai || G ? h("span", { class: "strip-item" }, tr("Major"), " ", h("b", {}, `${result.majorUnits}/${majorNeed}`)) : null,
-    reqs.length ? h("span", { class: "strip-item" }, tr("{a}/{b} requirements", { a: metCount, b: reqs.length })) : null,
     issues.length ? h("span", { class: "strip-chip warn" }, icon("alert"), issues.length === 1 ? tr("1 thing to fix") : tr("{n} things to fix", { n: issues.length }))
+      : result.placeholders.length ? h("span", { class: "strip-chip" }, tr("{n} slots to choose", { n: result.placeholders.length }))
       : h("span", { class: "strip-chip ok" }, icon("check"), tr("No problems")),
-    result.placeholders.length ? h("span", { class: "strip-chip" }, tr("{n} slots to choose", { n: result.placeholders.length })) : null,
     h("span", { class: "strip-more" }, more, icon("chevron")));
 
   // Column 1: what to fix
@@ -962,6 +994,8 @@ function renderChecks(result, G, ai) {
 
   // Column 2: requirements
   const reqCol = h("div", { class: "strip-col" }, h("h3", {}, tr("Requirements")));
+  if (ai || G) reqCol.append(h("p", { class: "small muted", style: "margin:0 0 8px" }, tr("Major"), " ", h("b", {}, `${result.majorUnits}/${majorNeed}`), " · ",
+    tr("{a}/{b} requirements", { a: metCount, b: reqs.length })));
   if (!ai && !G) reqCol.append(h("p", { class: "note small" }, plan.major === "other" || !plan.major
     ? tr("Choose your major at the top to check your degree requirements. Prerequisites and units per term are checked anyway.")
     : tr("No study scheme is loaded for your major yet, so degree requirements are not checked.")));
@@ -1092,10 +1126,8 @@ function renderHome() {
   const target = ai ? S.total_units : DEFAULT_DEGREE_UNITS;
   const prog = h("div", { class: "panel span-8" }, h("div", { class: "panel-head" }, h("h2", {}, tr("Progress to graduation")), h("a", { href: "#/plan" }, tr("Open plan"))));
   const bars = h("div", { class: "progress-side" },
-    h("div", { class: "legend-row" },
-      h("span", {}, h("i", { style: "background: var(--accent)" }), tr("Done: {n} u", { n: doneRes.totalUnits })),
-      h("span", {}, h("i", { style: "background: var(--planned)" }), tr("Planned: {n} u", { n: result.totalUnits })),
-      h("span", {}, tr("Needed: {n} u", { n: target }))));
+    h("p", { class: "muted small", style: "margin:0" }, tr("{a} of {b} units planned", { a: result.totalUnits, b: target }),
+      doneRes.totalUnits ? ` · ${tr("{n} done", { n: doneRes.totalUnits })}` : ""));
   if (hasMajor) {
     const majorNeed = ai ? S.major_units : result.majorNeeded;
     bars.append(groupBar(tr("Major"), Math.min(doneRes.majorUnits, majorNeed), Math.min(result.majorUnits, majorNeed), majorNeed, 252));
@@ -1104,8 +1136,7 @@ function renderHome() {
     const free = groupUnits(result, "free"), freeDone = groupUnits(doneRes, "free");
     if (free.need) bars.append(groupBar(tr("Free electives"), freeDone.got, free.got, free.need, 168));
     const reqs = result.requirements.filter((r) => r.group !== "free" || r.needed);
-    bars.append(h("p", { class: "muted small", style: "margin:0" }, tr("{a} of {b} requirements done", { a: reqs.filter((r) => r.met && !r.manual).length, b: reqs.length }),
-      ai ? "" : ` · ${tr("Most CUHK-SZ degrees need at least 120 units; check your study scheme.")}`));
+    if (!ai) bars.append(h("p", { class: "muted small", style: "margin:0" }, tr("Most CUHK-SZ degrees need at least 120 units; check your study scheme.")));
   } else bars.append(h("p", { class: "muted", style: "margin:0" }, tr("Choose your major to track each requirement.")));
   prog.append(h("div", { class: "progress-panel" }, ring(doneRes.totalUnits / target, result.totalUnits / target, `${Math.round(Math.min(1, result.totalUnits / target) * 100)}%`, tr("planned")), bars));
   grid.append(prog);
@@ -1124,29 +1155,25 @@ function renderHome() {
   }
   grid.append(nt);
 
-  // To fix
+  // Next step: one card, one action
   const issues = planIssues(result);
-  const fix = h("div", { class: "panel span-6" }, h("div", { class: "panel-head" }, h("h2", {}, tr("Plan check"))));
-  if (!planned) fix.append(h("p", { class: "muted" }, tr("Add courses to your plan and they will be checked here.")));
-  else if (issues.length) fix.append(h("div", { class: "bad-head" }, icon("alert"), issues.length === 1 ? tr("1 thing to fix") : tr("{n} things to fix", { n: issues.length })),
-    h("ul", { class: "fix-list" }, issues.slice(0, 4).map((x) => h("li", {}, x))), h("div", { class: "mini-foot" }, h("span", {}), h("a", { href: "#/plan" }, tr("Fix in my plan"))));
-  else fix.append(h("div", { class: "good" }, icon("check"), tr("No problems with order or units")));
-  if (planned && result.placeholders.length) fix.append(h("p", { class: "muted small", style: "margin-bottom:0" }, tr("{n} slots to choose", { n: result.placeholders.length }), " · ", h("a", { href: "#/plan" }, tr("Choose in my plan"))));
-  grid.append(fix);
+  if (planned) {
+    const step = h("div", { class: "panel span-6 next-step" }, h("div", { class: "panel-head" }, h("h2", {}, tr("Next step"))));
+    const go = (label, ic, view) => h("div", { class: "actions" }, h("button", { type: "button", onclick: () => showView(view) }, icon(ic), label));
+    if (issues.length) step.append(h("div", { class: "bad-head" }, icon("alert"), issues.length === 1 ? tr("1 thing to fix") : tr("{n} things to fix", { n: issues.length })),
+      h("ul", { class: "fix-list" }, issues.slice(0, 3).map((x) => h("li", {}, x))), go(tr("Fix in my plan"), "plan", "planner"));
+    else if (result.placeholders.length) step.append(h("p", {}, tr("{n} open slots in your plan. Pick a course for each.", { n: result.placeholders.length })), go(tr("Choose courses"), "plan", "planner"));
+    else step.append(h("div", { class: "good" }, icon("check"), tr("No problems with order or units")), h("p", { class: "muted" }, tr("Get picks for next term")), go(tr("Ask the advisor"), "chat", "advisor"));
+    grid.append(step);
+  }
 
   // Saved
-  const sv = h("div", { class: "panel span-6" }, h("div", { class: "panel-head" }, h("h2", {}, tr("Saved courses")), saved.length ? h("a", { href: "#/saved" }, tr("See all")) : null));
+  const sv = h("div", { class: `panel ${planned ? "span-6" : "span-12"}` }, h("div", { class: "panel-head" }, h("h2", {}, tr("Saved courses")), saved.length ? h("a", { href: "#/saved" }, tr("See all")) : null));
   if (saved.length) sv.append(h("ul", { class: "mini-list" }, saved.slice(0, 5).map((code) => h("li", { class: "sub", style: hueStyle(code), "data-peek": code, onclick: () => openCourse(code) },
     h("span", { class: "dot" }), h("span", { class: "mc" }, code), h("span", { class: "mt" }, titleOf(code) || ""), h("span", { class: "mu" }, `${CAT[code]?.units ?? C[code]?.units ?? ""}u`)))));
   else sv.append(h("p", { class: "muted" }, tr("Press the heart on any course to keep it here.")), h("a", { href: "#/courses" }, tr("Find courses")));
   grid.append(sv);
 
-  // Quick links
-  const tile = (href, ic, title, text, hue) => h("a", { href, class: "sub", style: `--h:${hue}` }, h("span", { class: "qi" }, icon(ic)), h("b", {}, title), h("span", {}, text));
-  grid.append(h("div", { class: "quick span-12" },
-    tile("#/courses", "search", tr("Find a course"), tr("Search all {n} courses", { n: CATALOG.count }), 214),
-    tile("#/advisor", "chat", tr("Ask the advisor"), tr("Get picks for next term"), 168),
-    tile("#/compare", "compare", tr("Compare courses"), tr("Up to 4 side by side"), 30)));
   root.append(grid);
 
   // Phone only: language and sign-out live here (the bottom bar has no room).

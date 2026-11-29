@@ -469,4 +469,21 @@ const ZH = {
   "Take with (same term or earlier)": "需同时修读（同学期或更早）",
   "Can't combine with": "不能与以下课程同时修读",
   "Open full page": "查看完整页面",
+
+  // simpler pages (2026-11-29)
+  "Choose your major": "选择你的专业",
+  "{a} of {b} units planned": "已规划 {a} / {b} 学分",
+  "{n} done": "已完成 {n}",
+  "{n} open slots in your plan. Pick a course for each.": "规划中还有 {n} 个空位，为每个空位选一门课。",
+  "Choose courses": "去选课",
+  "1 course done": "已修 1 门课",
+  "{n} courses done": "已修 {n} 门课",
+  "no programme chosen yet": "还没有选择专业",
+  "Filters": "筛选",
+  "Refill with recommended plan": "重新填入推荐规划",
+  "What are you interested in?": "你对什么感兴趣？",
+  "(optional, any language)": "（可选，任何语言）",
+  "Using": "使用",
+  "Change": "修改",
+  "It uses your major and finished courses from My plan. Add your interests if you like, then press": "它会使用“我的规划”中的专业和已修课程。可以补充你的兴趣，然后点击",
 };
