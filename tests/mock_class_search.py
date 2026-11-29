@@ -16,6 +16,7 @@ from urllib.parse import parse_qs
 TERMS = {"2610": "2026-27 Term 1", "2620": "2026-27 Term 2"}
 SUBJECTS = ["AIE", "BIG", "EMPTY"]
 URL = "/psp/csprd/EMPLOYEE/HRMS/c/SA_LEARNER_SERVICES.CLASS_SEARCH.GBL"
+SUBJECT_TEXT = False  # True: the subject is a text box with a lookup (as on some Campus Solutions sites)
 
 
 def sections(term: str, subject: str):
@@ -53,9 +54,12 @@ def form(message: str = "") -> bytes:
     subs = "".join(f'<option value="{s}"{" selected" if f.get("subject") == s else ""}>{s}</option>' for s in SUBJECTS)
     ops = "".join(f'<option value="{v}">{l}</option>' for v, l in [("E", "is exactly"), ("C", "contains"), ("B", "begins with")])
     msg = f'<div id="DERIVED_CLSSRCH_ERROR_TEXT">{message}</div>' if message else ""
+    subject_field = (f'<input type="text" id="SSR_CLSRCH_WRK_SUBJECT$0" name="SSR_CLSRCH_WRK_SUBJECT$0" value="{f.get("subject", "")}">'
+                     if SUBJECT_TEXT else
+                     f'<select id="SSR_CLSRCH_WRK_SUBJECT_SRCH$0" name="SSR_CLSRCH_WRK_SUBJECT_SRCH$0"><option value=""></option>{subs}</select>')
     return page(f"""{msg}
 <select id="CLASS_SRCH_WRK2_STRM$35$" name="CLASS_SRCH_WRK2_STRM$35$" onchange="submitAction_win0(document.win0, this.id)">{terms}</select>
-<select id="SSR_CLSRCH_WRK_SUBJECT_SRCH$0" name="SSR_CLSRCH_WRK_SUBJECT_SRCH$0"><option value=""></option>{subs}</select>
+{subject_field}
 <select id="SSR_CLSRCH_WRK_ACAD_CAREER$2" name="SSR_CLSRCH_WRK_ACAD_CAREER$2"><option value=""></option><option value="UGRD">Undergraduate</option></select>
 <select id="SSR_CLSRCH_WRK_SSR_EXACT_MATCH1$1" name="SSR_CLSRCH_WRK_SSR_EXACT_MATCH1$1">{ops}</select>
 <input type="text" id="SSR_CLSRCH_WRK_CATALOG_NBR$1" name="SSR_CLSRCH_WRK_CATALOG_NBR$1" value="">
@@ -95,7 +99,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         data = {k: v[0] for k, v in parse_qs(self.rfile.read(int(self.headers["Content-Length"])).decode()).items()}
         action = data.get("ICAction", "")
-        subject = data.get("SSR_CLSRCH_WRK_SUBJECT_SRCH$0", "")
+        subject = data.get("SSR_CLSRCH_WRK_SUBJECT$0" if SUBJECT_TEXT else "SSR_CLSRCH_WRK_SUBJECT_SRCH$0", "").strip().upper()
         prefix = data.get("SSR_CLSRCH_WRK_CATALOG_NBR$1", "")
         open_only = data.get("SSR_CLSRCH_WRK_SSR_OPEN_ONLY$3") == "Y"
         State.form = {"subject": subject}
@@ -105,6 +109,8 @@ class Handler(BaseHTTPRequestHandler):
         if action == "CLASS_SRCH_WRK2_SSR_PB_CLASS_SRCH":
             if subject == "BIG" and not prefix:
                 return self.send(form("Your search will exceed the maximum limit of 200 sections. Specify additional criteria."))
+            if SUBJECT_TEXT and subject not in SUBJECTS:
+                return self.send(form("Invalid value -- press the prompt button or hyperlink for a list of valid values."))
             if not any(s[0].startswith(prefix) for s in sections(State.term, subject)):
                 return self.send(form("The search returns no results that match the criteria specified."))
             if subject == "AIE":  # the ">50 classes" confirmation
@@ -123,5 +129,6 @@ class Handler(BaseHTTPRequestHandler):
 
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+    SUBJECT_TEXT = "text" in sys.argv[2:]
     print(f"mock Class Search on http://127.0.0.1:{port}{URL}", flush=True)
     ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()

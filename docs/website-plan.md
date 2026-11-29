@@ -146,13 +146,22 @@ PeopleSoft Class Search (`tests/mock_class_search.py`: term switch, "open
 classes only" ticked by default, ">50 classes" prompt, "exceeds the maximum"
 split, empty subject, resume). Not yet tried on the real SIS.
 
+**Fixed 2026-11-29** (why the first run saved nothing): `--terms "Term 2"` matched every Term 2 from
+2014-15 to 2034-35, and the subject list came back empty, most likely because CUHK-SZ's form takes
+the subject in a text box, not a dropdown. Now the crawler:
+- needs one clear term (exact label or code; a partial label must match exactly one term);
+- types each subject code from the SIS catalogue when the subject field is a text box;
+- saves the Class Search form as SIS showed it (redacted) to `raw/sis/classes/_record/` on every run;
+- stops with a message instead of creating empty term folders when it cannot find the subject field.
+Tested end to end against the mock in both modes (`tests/mock_class_search.py 8765 text`).
+
 On campus VPN, in the project folder:
 
     uv run --extra sis cuhksz-courses sis classes crawl --list
         # logs in, opens Class Search, prints the terms SIS offers, stops
-    uv run --extra sis cuhksz-courses sis classes crawl --terms "Term 2" --limit 3
+    uv run --extra sis cuhksz-courses sis classes crawl --terms "2026-27 Term 2" --limit 3
         # test run: first 3 subjects of matching terms
-    uv run --extra sis cuhksz-courses sis classes crawl --terms "Term 2"
+    uv run --extra sis cuhksz-courses sis classes crawl --terms "2026-27 Term 2"
         # everything for that term; rerun the same command to resume
 
 If Class Search does not open or the crawl fails on the first subject:

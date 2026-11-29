@@ -3,7 +3,15 @@ import importlib.util
 import json
 from pathlib import Path
 
-from cuhksz_courses.sis_classes import form_options, meetings, page_kind, parse_results, parse_term
+from cuhksz_courses.sis_classes import (
+    form_options,
+    form_subjects,
+    meetings,
+    page_kind,
+    parse_results,
+    parse_term,
+    pick_terms,
+)
 
 spec = importlib.util.spec_from_file_location("mock_cs", Path(__file__).with_name("mock_class_search.py"))
 mock = importlib.util.module_from_spec(spec)
@@ -43,3 +51,25 @@ def test_parse_term_dedupes_split_pages(tmp_path):
     assert sorted(courses) == ["AIE1001", "AIE2001"]
     assert len(courses["AIE1001"]["sections"]) == 2
     assert courses["AIE2001"]["sections"][0]["meetings"][0] == {"day": 1, "start": 930, "end": 1010}
+
+
+def test_subject_field_dropdown_or_text_box():
+    assert form_subjects(mock.form().decode(), ["CSC"]) == ("select", [{"value": v, "label": v, "selected": False} for v in mock.SUBJECTS])
+    mock.SUBJECT_TEXT = True
+    try:
+        mode, subs = form_subjects(mock.form().decode(), ["AIE", "CSC"])
+    finally:
+        mock.SUBJECT_TEXT = False
+    assert mode == "text" and [x["value"] for x in subs] == ["AIE", "CSC"]
+    assert form_subjects("<form><input id='OTHER'></form>", ["AIE"]) == ("none", [])
+
+
+def test_pick_terms_needs_one_clear_term():
+    opts = [{"value": v, "label": l} for v, l in [("2520", "2025-26 Term 2"), ("2610", "2026-27 Term 1"), ("2620", "2026-27 Term 2")]]
+    assert pick_terms(opts, ["2026-27 Term 2"]) == ([opts[2]], "")
+    assert pick_terms(opts, ["2610"]) == ([opts[1]], "")
+    assert pick_terms(opts, ["2026-27 term 1", "2620"])[0] == [opts[1], opts[2]]
+    chosen, problem = pick_terms(opts, ["Term 2"])
+    assert not chosen and "matches 2 terms" in problem
+    assert pick_terms(opts, ["Summer"])[1] == '"Summer" matches no term'
+    assert pick_terms(opts, None)[0] == []

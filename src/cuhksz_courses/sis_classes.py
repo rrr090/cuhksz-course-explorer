@@ -42,7 +42,7 @@ SEARCH_URLS = [
     f"{BASE}/psp/csprd/EMPLOYEE/SA/c/SA_LEARNER_SERVICES.CLASS_SEARCH.GBL",
 ]
 P_TERM = "CLASS_SRCH_WRK2_STRM"
-P_SUBJECT = "SSR_CLSRCH_WRK_SUBJECT_SRCH"
+P_SUBJECT = "SSR_CLSRCH_WRK_SUBJECT"  # a dropdown (..._SUBJECT_SRCH$n) on most sites, a text box with a lookup on others
 P_CAREER = "SSR_CLSRCH_WRK_ACAD_CAREER"
 P_OPEN = "SSR_CLSRCH_WRK_SSR_OPEN_ONLY"
 P_NBR = "SSR_CLSRCH_WRK_CATALOG_NBR"
@@ -51,6 +51,7 @@ SEARCH = "CLASS_SRCH_WRK2_SSR_PB_CLASS_SRCH"
 MODIFY = "CLASS_SRCH_WRK2_SSR_PB_MODIFY"
 TOO_MANY = re.compile(r"exceed(s)? the maximum|maximum limit|too many", re.I)
 NO_RESULTS = re.compile(r"no results|returns no|no classes found", re.I)
+INVALID = re.compile(r"invalid value|not valid|does not exist", re.I)  # a typed subject SIS does not know
 
 
 def safe(text: str) -> str:
@@ -84,6 +85,45 @@ def form_options(html: str, prefix: str) -> list[dict]:
         return []
     return [{"value": o.get("value", ""), "label": _clean(o.get_text()), "selected": o.has_attr("selected")}
             for o in sel.find_all("option") if o.get("value", "").strip()]
+
+
+def catalog_subjects(root: Path = ROOT) -> list[str]:
+    """Subject codes from the newest SIS catalogue snapshot (for a form whose subject field is a text box)."""
+    snaps = sorted((root / "data" / "sis").glob("*/catalog.json"))
+    if not snaps:
+        return []
+    courses = json.loads(snaps[-1].read_text(encoding="utf-8")).get("courses", {})
+    codes = courses.keys() if isinstance(courses, dict) else [c.get("code", "") for c in courses]
+    return sorted({m.group(0) for c in codes if (m := re.match(r"[A-Z]{2,5}", c))})
+
+
+def form_subjects(html: str, fallback: list[str]) -> tuple[str, list[dict]]:
+    """How the form takes a subject: ("select", its options), ("text", the fallback codes) or ("none", [])."""
+    opts = form_options(html, P_SUBJECT)
+    if opts:
+        return "select", opts
+    soup = BeautifulSoup(html, "html.parser")
+    box = soup.find("input", id=re.compile("^" + re.escape(P_SUBJECT)))
+    if box is not None and (box.get("type") or "text").lower() == "text":
+        return "text", [{"value": c, "label": c, "selected": False} for c in fallback]
+    return "none", []
+
+
+def pick_terms(options: list[dict], wanted: list[str] | None) -> tuple[list[dict], str]:
+    """Terms to crawl. An exact label or code wins; a partial label must match exactly one term."""
+    if not wanted:
+        return [], "say which term, e.g. --terms \"2026-27 Term 2\""
+    chosen: list[dict] = []
+    for w in wanted:
+        key = w.strip().lower()
+        exact = [o for o in options if key in (o["value"].lower(), o["label"].lower())]
+        loose = exact or [o for o in options if key in o["label"].lower()]
+        if not loose:
+            return [], f'"{w}" matches no term'
+        if len(loose) > 1:
+            return [], f'"{w}" matches {len(loose)} terms ({", ".join(o["label"] for o in loose[:4])}{", ..." if len(loose) > 4 else ""}); give the full label, e.g. "{loose[-1]["label"]}"'
+        chosen += [o for o in loose if o not in chosen]
+    return chosen, ""
 
 
 HEADER_RE = re.compile(r"^\s*([A-Z]{2,5})\s+(\d{4}[A-Z]{0,2})\s*-\s*(.*)$")
@@ -359,8 +399,8 @@ def record(out: Path = RECORD_DIR) -> int:
 
 
 class ClassCrawler:
-    def __init__(self, page, out: Path = CLASSES_DIR, log=print):
-        self.page, self.out, self.log = page, out, log
+    def __init__(self, page, out: Path = CLASSES_DIR, log=print, subject_mode: str = "select"):
+        self.page, self.out, self.log, self.subject_mode = page, out, log, subject_mode
 
     def _done(self, term_dir: Path) -> set[str]:
         f = term_dir / "index.jsonl"
@@ -378,7 +418,10 @@ class ClassCrawler:
         """Run one search from the form; save the results page. Returns 'ok' | 'empty' | 'too_many'."""
         if career is not None:
             set_select(self.page, P_CAREER, career)
-        set_select(self.page, P_SUBJECT, subject)
+        if self.subject_mode == "text":
+            set_text(self.page, P_SUBJECT, subject)
+        else:
+            set_select(self.page, P_SUBJECT, subject)
         set_checkbox(self.page, P_OPEN, False)
         set_text(self.page, P_NBR, nbr_prefix)
         if nbr_prefix:
@@ -416,7 +459,7 @@ class ClassCrawler:
             if msg:
                 if TOO_MANY.search(msg):
                     return "too_many"
-                if NO_RESULTS.search(msg):
+                if NO_RESULTS.search(msg) or (self.subject_mode == "text" and INVALID.search(msg)):
                     return "empty"
                 if "not authorized" in msg.lower():
                     raise AuthError(msg)
@@ -474,6 +517,61 @@ class ClassCrawler:
             pass
 
 
+def keep_form(html: str, name: str, out: Path = RECORD_DIR) -> Path:
+    """Save the Class Search form as SIS showed it (redacted), so a failed run still shows the real page."""
+    out.mkdir(parents=True, exist_ok=True)
+    f = out / f"{datetime.now():%Y%m%d-%H%M%S}-{safe(name)}.html"
+    f.write_text(redact(html), encoding="utf-8")
+    return f
+
+
+def run_crawl(page, html: str, terms: list[str] | None, subjects: set[str] | None = None, by_career: bool = False,
+              list_only: bool = False, limit: int | None = None, out: Path = CLASSES_DIR, log=print,
+              fallback_subjects: list[str] | None = None) -> int:
+    """Everything after login, starting on the Class Search form ``html``."""
+    kept = keep_form(html, "form", out / "_record")
+    term_opts = form_options(html, P_TERM)
+    log("Terms SIS offers: " + "; ".join(f"{o['label']} [{o['value']}]" for o in term_opts))
+    if not term_opts:
+        log(f"No term list on the Class Search page. The page is saved in {kept}")
+        return 1
+    if list_only:
+        return 0
+    chosen, problem = pick_terms(term_opts, terms)
+    if problem:
+        log(f"Which term? {problem}.")
+        return 1
+    fallback = catalog_subjects() if fallback_subjects is None else fallback_subjects
+    for term in chosen:
+        log(f"\n== {term['label']}")
+        html = set_select(page, P_TERM, term["value"])
+        kept = keep_form(html, f"form-{term['value']}", out / "_record")
+        mode, subs = form_subjects(html, fallback)
+        if mode == "none" or not subs:
+            log(f"   Could not find the subject field on the form, so nothing was searched. The page is saved in {kept};")
+            log("   share it (or run `sis classes record`) so the crawler can be adapted.")
+            return 1
+        if mode == "text":
+            log(f"   The subject field is a text box: typing the {len(subs)} subject codes from the SIS catalogue.")
+        if subjects:
+            subs = [x for x in subs if x["value"] in subjects]
+        if limit:
+            subs = subs[:limit]
+        careers = form_options(html, P_CAREER) if by_career else [None]
+        log(f"   {len(subs)} subjects" + (f" x {len(careers)} careers" if by_career else ""))
+        try:
+            stats = ClassCrawler(page, out, log, mode).crawl_term(term, subs, careers)
+        except AuthError as e:
+            log(f"\nSTOP: {e}. Log in again and rerun: it resumes.")
+            return 1
+        log(f"   done: {stats}")
+        if not stats["ok"] and not stats["skipped"]:
+            log("   No result page was saved for this term. Screenshots of the failures are in " + str(out / safe(term["label"]) / "_debug"))
+            return 1
+    log("\nNow disconnect the VPN and run:  uv run cuhksz-courses sis classes parse")
+    return 0
+
+
 def crawl(terms: list[str] | None = None, subjects: set[str] | None = None, by_career: bool = False,
           list_only: bool = False, limit: int | None = None) -> int:
     try:
@@ -501,34 +599,7 @@ def crawl(terms: list[str] | None = None, subjects: set[str] | None = None, by_c
                     print("That page does not look like the Class Search form. Run `sis classes record` instead and")
                     print("click through one search by hand, so the page structure can be learned.")
                     return 1
-            term_opts = form_options(html, P_TERM)
-            print("Terms SIS offers: " + "; ".join(f"{o['label']} [{o['value']}]" for o in term_opts))
-            if list_only or not term_opts:
-                return 0 if term_opts else 1
-            chosen = [o for o in term_opts if not terms or o["value"] in terms or o["label"] in terms
-                      or any(t.lower() in o["label"].lower() for t in terms)]
-            if not chosen:
-                print(f"None of {terms} matches a term above.")
-                return 1
-            c = ClassCrawler(page)
-            for term in chosen:
-                print(f"\n== {term['label']}")
-                html = set_select(page, P_TERM, term["value"])
-                subs = form_options(html, P_SUBJECT)
-                if subjects:
-                    subs = [s for s in subs if s["value"] in subjects]
-                if limit:
-                    subs = subs[:limit]
-                careers = form_options(html, P_CAREER) if by_career else [None]
-                print(f"   {len(subs)} subjects" + (f" x {len(careers)} careers" if by_career else ""))
-                try:
-                    stats = c.crawl_term(term, subs, careers)
-                except AuthError as e:
-                    print(f"\nSTOP: {e}. Log in again and rerun: it resumes.")
-                    return 1
-                print(f"   done: {stats}")
-            print("\nNow disconnect the VPN and run:  uv run cuhksz-courses sis classes parse")
-            return 0
+            return run_crawl(page, html, terms, subjects, by_career, list_only, limit)
         finally:
             try:
                 ctx.close()
