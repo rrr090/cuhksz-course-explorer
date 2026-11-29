@@ -118,6 +118,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--accent); }
 .card.warn { background: color-mix(in srgb, var(--warn) 8%, var(--panel-2)); border-color: rgb(255 181 71 / .3); }
 .card.placeholder { background: transparent; border-color: rgb(255 255 255 / .2); }
 .card.placeholder .t b { color: var(--cyan); }
+.slot-opt-code { font-family: var(--mono); letter-spacing: 0; }
 
 /* progress: lime bars and ring */
 .strip-bar i, .prog-bar > i { background: linear-gradient(90deg, #8fd21a, var(--accent)); box-shadow: 0 0 12px rgb(197 248 42 / .5); }

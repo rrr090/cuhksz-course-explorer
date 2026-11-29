@@ -416,6 +416,31 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; user-select:
 .card.warn { background: color-mix(in srgb, var(--warn-soft) 85%, var(--panel)); border-color: color-mix(in srgb, var(--warn) 45%, var(--line)); border-left-color: var(--sub, var(--warn)); }
 .card.placeholder { border-style: dashed; border-left-style: solid; cursor: default; background: var(--panel-2); }
 .card.placeholder select { width: 100%; font-size: 12.5px; padding: 5px 8px; margin-top: 4px; }
+.slot-choose { width: 100%; margin-top: 6px; display: flex; align-items: center; gap: 8px; font-size: 12.5px; padding: 6px 10px; justify-content: flex-start; }
+.slot-choose > span:first-child { flex: 1; text-align: left; }
+.slot-choose .ic { width: 14px; height: 14px; }
+.card.placeholder .slot-choose { border-style: dashed; }
+.term-menu.slot-pick { width: min(360px, calc(100vw - 16px)); padding: 8px; }
+.slot-search { width: 100%; margin: 2px 0 6px; }
+.slot-list { display: flex; flex-direction: column; gap: 2px; }
+.slot-opt { display: grid; grid-template-columns: auto 1fr; column-gap: 10px; text-align: left; width: 100%; padding: 7px 10px; border: 0; background: transparent; color: var(--ink); font-weight: 500; }
+.slot-opt:hover, .slot-opt:focus-visible { background: var(--panel-2); }
+.slot-opt-code { font-weight: 700; color: var(--accent-ink); font-size: 13px; }
+.slot-opt-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot-opt-note { grid-column: 2; font-size: 12px; font-weight: 500; }
+.slot-opt-note.warn { color: var(--warn); }
+.slot-more { margin: 6px 10px 2px; }
+/* competition attribution (Home footer, About, sign-in) */
+.attribution { display: flex; flex-wrap: wrap; gap: 6px 32px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.attribution p { margin: 0; }
+.attribution b { color: var(--ink); font-weight: 650; }
+.home-attrib { margin: 28px 0 8px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.home-attrib > a { font-size: 13px; }
+#about { max-width: 760px; display: flex; flex-direction: column; gap: 14px; }
+#about h1 { margin: 0 0 4px; }
+.about-part h2 { font-size: 16px; margin: 0 0 6px; }
+.about-part p { margin: 0; color: var(--ink-2); }
+.about-attrib .attribution { font-size: 14px; }
 .term .add { margin-top: auto; width: 100%; font-size: 13px; border-style: dashed; background: transparent; padding: 7px 10px; }
 
 .plan-strip { background: var(--panel); border-bottom: 1px solid var(--line); font-size: 14px; }

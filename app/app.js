@@ -163,7 +163,7 @@ function compareCount() { for (const el of $$(".compare-n")) { el.textContent = 
 compareCount();
 
 // ---------- routing ----------
-const ROUTES = { home: "home", courses: "catalogue", course: "course", plan: "planner", advisor: "advisor", saved: "saved", compare: "compare" };
+const ROUTES = { home: "home", courses: "catalogue", course: "course", plan: "planner", advisor: "advisor", saved: "saved", compare: "compare", about: "about" };
 const VIEW_ROUTE = Object.fromEntries(Object.entries(ROUTES).map(([r, v]) => [v, r]));
 const current = { view: null, arg: "" };
 let navDepth = 0;
@@ -190,7 +190,7 @@ function activate(view, arg) {
   for (const v of $$(".view")) v.classList.toggle("active", v.id === `view-${view}`);
   if (changed) { $(`#view-${view}`).scrollTop = 0; if (innerWidth <= 760) window.scrollTo(0, 0); }
   rerender();
-  const titles = { home: tr("Home"), catalogue: tr("Courses"), planner: tr("My plan"), advisor: tr("Advisor"), saved: tr("Saved"), compare: tr("Compare") };
+  const titles = { home: tr("Home"), catalogue: tr("Courses"), planner: tr("My plan"), advisor: tr("Advisor"), saved: tr("Saved"), compare: tr("Compare"), about: tr("About") };
   document.title = `${view === "course" ? arg : titles[view]} · CUHK-SZ Course Explorer`;
 }
 function rerender() {
@@ -201,6 +201,26 @@ function rerender() {
   else if (v === "planner") renderPlanner();
   else if (v === "saved") renderSaved();
   else if (v === "compare") renderCompare();
+  else if (v === "about") renderAbout();
+}
+
+// ---------- attribution and About ----------
+// The competition's official attribution, word for word in both languages (rule 5). Never passed through tr().
+const attribution = () => h("div", { class: "attribution", lang: "zh-CN" },
+  h("p", {}, h("b", {}, "2026 AI Vibe Coding 大赛"), h("br"), "主办单位｜香港中文大学（深圳）人文社科学院跨文化交流学科部"),
+  h("p", { lang: "en" }, h("b", {}, "2026 AI Vibe Coding Competition"), h("br"), "Presented by the Division of Intercultural Communication", h("br"),
+    "School of Humanities and Social Science", h("br"), "The Chinese University of Hong Kong, Shenzhen"));
+function renderAbout() {
+  const root = $("#about");
+  const part = (title, ...body) => h("section", { class: "panel about-part" }, h("h2", {}, title), ...body);
+  root.replaceChildren(
+    h("h1", {}, tr("About")),
+    h("section", { class: "panel about-attrib" }, attribution()),
+    part(tr("What this is"), h("p", {}, tr("A student project that helps CUHK-Shenzhen undergraduates plan their courses: search every course, check a 4-year plan against the study scheme, and get suggestions for next term."))),
+    part(tr("Not an official service"), h("p", {}, tr("This site is not run by CUHK-Shenzhen or by the competition organiser. Course data comes from SIS and the registry and may be out of date: always check SIS before you enrol."))),
+    part(tr("How it was built"), h("p", {}, tr("Built through natural-language conversations with Claude Code, an AI coding assistant by Anthropic. The advisor can use DeepSeek to review its picks and to chat. The site is hosted on Render, and login emails are sent with Brevo."))),
+    part(tr("Your data"), h("p", {}, tr("Your plan, saved courses and settings stay in this browser. The server has no user database: your email is used only to sign you in and to limit AI requests per day."))),
+    part(tr("Source code"), h("p", {}, h("a", { href: "https://github.com/rrr090/cuhksz-course-explorer", target: "_blank", rel: "noopener" }, "github.com/rrr090/cuhksz-course-explorer ↗"))));
 }
 window.addEventListener("hashchange", () => { navDepth++; route(); });
 
@@ -215,6 +235,7 @@ const parseCode = (text) => (text || "").trim().split(/\s|—/)[0].toUpperCase()
 const termMenu = $("#term-menu");
 function openTermMenu(anchor, code) {
   termMenu.innerHTML = "";
+  termMenu.classList.remove("slot-pick");
   termMenu.append(h("div", { class: "pop-title" }, tr("Add {code} to", { code })));
   const n = plan.terms.length;
   for (let y = 0; y * 2 < n; y++) {
@@ -226,19 +247,61 @@ function openTermMenu(anchor, code) {
         h("span", {}, tr("Term {n}", { n: (i % 2) + 1 }) + when), h("span", { class: "muted small" }, unitsLabel(termUnitsOf(i)))));
     }
   }
+  placeMenu(anchor);
+  (termMenu.querySelector("button.next") || termMenu.querySelector("button"))?.focus({ preventScroll: true });
+}
+function placeMenu(anchor, alignLeft = false) {
   termMenu.hidden = false;
   const r = anchor.getBoundingClientRect();
   const mw = termMenu.offsetWidth, mh = termMenu.offsetHeight;
   let top = r.bottom + 6;
   if (top + mh > innerHeight - 8) top = Math.max(8, r.top - mh - 6);
-  termMenu.style.left = `${Math.max(8, Math.min(r.right - mw, innerWidth - mw - 8))}px`;
+  termMenu.style.left = `${Math.max(8, Math.min(alignLeft ? r.left : r.right - mw, innerWidth - mw - 8))}px`;
   termMenu.style.top = `${top}px`;
-  (termMenu.querySelector("button.next") || termMenu.querySelector("button"))?.focus({ preventScroll: true });
 }
 function closeTermMenu() { termMenu.hidden = true; }
+const typingInMenu = () => termMenu.contains(document.activeElement) && document.activeElement.matches("input");
 document.addEventListener("pointerdown", (e) => { if (!termMenu.hidden && !termMenu.contains(e.target)) closeTermMenu(); }, true);
-document.addEventListener("scroll", (e) => { if (e.target !== termMenu) closeTermMenu(); }, true);
-window.addEventListener("resize", closeTermMenu);
+document.addEventListener("scroll", (e) => { if (!termMenu.contains(e.target) && !typingInMenu()) closeTermMenu(); }, true);
+window.addEventListener("resize", () => { if (!typingInMenu()) closeTermMenu(); });
+
+// Elective slot picker. A slot can accept 70+ courses; show the few that fit best (prerequisites met
+// by that term, lower levels first) and keep the rest behind a search box.
+const SLOT_SHOW = 6;
+function openSlotPicker(anchor, t, i, name, opts) {
+  const before = new Set([...(plan.done || []), ...plan.terms.slice(0, t).flat()]);
+  const unmet = (c) => unmetPrereqs(c, before);
+  // Order: prerequisites met, then runs in this term, then not a catch-all course, then lower level.
+  const runsThen = (c) => { const u = courseOf(c)?.offerings?.usual_terms || []; return !u.length || u.includes(termOfIndex(t)); };
+  const generic = (c) => /independent study|special topics|directed (study|reading)/i.test(titleOf(c) || "");
+  const score = (c) => (unmet(c).length ? 4 : 0) + (runsThen(c) ? 0 : 2) + (generic(c) ? 1 : 0);
+  const ranked = [...opts].sort((a, b) => score(a) - score(b) || (CAT[a]?.level || 0) - (CAT[b]?.level || 0) || a.localeCompare(b));
+  const input = h("input", { type: "search", class: "slot-search", placeholder: tr("Search {n} courses", { n: opts.length }), "aria-label": tr("Search {n} courses", { n: opts.length }) });
+  const list = h("div", { class: "slot-list", role: "listbox" });
+  const pick = (code) => { closeTermMenu(); plan.terms[t][i] = code; savePlan(); renderPlanner(); };
+  const item = (code) => {
+    const miss = unmet(code);
+    return h("button", { type: "button", role: "option", class: "slot-opt", onclick: () => pick(code) },
+      h("span", { class: "slot-opt-code" }, code), h("span", { class: "slot-opt-title" }, titleOf(code) || ""),
+      miss.length ? h("span", { class: "slot-opt-note warn" }, tr("Needs first: {x}", { x: miss.map((a) => a.join(` ${tr("or")} `)).join("; ") })) : null);
+  };
+  function draw() {
+    const words = searchWords(input.value);
+    const hits = words.length ? ranked.filter((c) => { const s = `${c} ${titleOf(c) || ""}`.toLowerCase(); return words.every((w) => s.includes(w)); }) : ranked;
+    const shown = hits.slice(0, words.length ? 30 : SLOT_SHOW);
+    list.replaceChildren(...shown.map(item));
+    if (!hits.length) list.append(h("p", { class: "muted small slot-more" }, tr("No courses found")));
+    else if (hits.length > shown.length) list.append(h("p", { class: "muted small slot-more" }, tr("+{n} more: type to search", { n: hits.length - shown.length })));
+  }
+  input.addEventListener("input", draw);
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); list.querySelector(".slot-opt")?.click(); } });
+  termMenu.innerHTML = "";
+  termMenu.classList.add("slot-pick");
+  termMenu.append(h("div", { class: "pop-title" }, name), input, list);
+  draw();
+  placeMenu(anchor, true);
+  if (matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true }); // no keyboard pop-up on phones
+}
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeTermMenu(); closeMenus(); } });
 // "/" jumps to search: the shelf search in My plan, the course search everywhere else.
 document.addEventListener("keydown", (e) => {
@@ -873,7 +936,10 @@ function termColumn(t, ctx) {
   const slotCard = (i, name, opts) => {
     const card = h("div", { class: "card placeholder" }, h("div", { class: "t" },
       h("b", {}, name),
-      h("select", { onchange: (e) => { plan.terms[t][i] = e.target.value; savePlan(); renderPlanner(); } }, h("option", { value: "" }, tr("choose…")), opts.map((o) => h("option", { value: o }, label(o))))),
+      opts.length
+        ? h("button", { type: "button", class: "ghost slot-choose", "aria-haspopup": "listbox", onclick: (e) => openSlotPicker(e.currentTarget, t, i, name, opts) },
+          h("span", {}, tr("Choose a course")), h("span", { class: "muted" }, String(opts.length)), icon("chevron"))
+        : h("span", { class: "muted small" }, tr("No courses left for this slot"))),
       removeBtn(i));
     makeDraggable(card, { from: t, i });
     return card;
@@ -1184,6 +1250,7 @@ function renderHome() {
   grid.append(sv);
 
   root.append(grid);
+  root.append(h("footer", { class: "home-attrib" }, attribution(), h("a", { href: "#/about" }, tr("About this project"))));
 
   // Phone only: language and sign-out live here (the bottom bar has no room).
   root.append(h("div", { class: "settings-row" },

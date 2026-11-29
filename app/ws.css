@@ -631,3 +631,10 @@ body.login-page::before { content: ""; position: fixed; inset: 0; pointer-events
   .login-cards { display: none; }
   .login-card { padding: 26px; }
 }
+
+/* competition attribution (Home footer, About, sign-in) */
+.attribution { display: flex; flex-wrap: wrap; gap: 6px 32px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.attribution p { margin: 0; }
+.attribution b { color: var(--ink); font-weight: 650; }
+.login-card .attribution { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--text-3); }
+.login-card .attribution b { color: var(--text-2); }
