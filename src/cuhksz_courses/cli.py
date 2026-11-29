@@ -233,6 +233,10 @@ def main(argv: list[str] | None = None) -> int:
     c.add_argument("ids", nargs="*", help="scheme ids (default: all)")
     c.add_argument("-q", "--quiet", action="store_true", help="errors only")
     c.set_defaults(func=cmd_schemes_check)
+    c = sch.add_parser("fetch", help="download the registry PDFs the scheme files were converted from (to raw/schemes/)")
+    c.add_argument("ids", nargs="*", help="scheme ids (default: all)")
+    c.add_argument("--list", action="store_true", help="only list the PDFs")
+    c.set_defaults(func=cmd_schemes_fetch)
 
     args = parser.parse_args(argv)
     return args.func(args)
@@ -245,6 +249,21 @@ def cmd_bundle(args) -> int:
     print(f"deploy bundle -> {out}")
     print("It contains SIS data: push it only to a PRIVATE repository or registry. See DEPLOY.md inside.")
     return 0
+
+
+def cmd_schemes_fetch(args) -> int:
+    from cuhksz_courses.fetch import Fetcher
+    from cuhksz_courses.registry import download, scheme_sources
+
+    if args.list:
+        for s in scheme_sources(ROOT):
+            if not args.ids or s["id"] in args.ids:
+                print(f"{s['id']:<14} {s['url']}")
+        return 0
+    fetcher = Fetcher(ROOT / "data" / "cache", USER_AGENT, delay=3.0, legacy_tls_hosts=("https://registry.cuhk.edu.cn",))  # old TLS ciphers
+    stats = download(fetcher, ROOT, ids=args.ids or None)
+    print(f"PDFs in raw/schemes/: {stats['ok']} downloaded, {stats['skipped']} already there, {stats['failed']} failed")
+    return 1 if stats["failed"] else 0
 
 
 def cmd_schemes_check(args) -> int:

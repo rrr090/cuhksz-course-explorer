@@ -66,6 +66,7 @@ Refresh the pieces:
 
     uv run --extra sis cuhksz-courses sis crawl     # on campus VPN
     uv run cuhksz-courses sis parse && uv run cuhksz-courses sis reqs
+    uv run cuhksz-courses schemes fetch             # the registry PDFs behind data/schemes/ -> raw/schemes/
     uv run cuhksz-courses schemes check             # validate the scheme files against SIS
 
 ## Tests

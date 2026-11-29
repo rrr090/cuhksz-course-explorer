@@ -104,6 +104,27 @@ class Fetcher:
         )
         return Page(response.status_code, html, response.url)
 
+    def download(self, url: str, dest: pathlib.Path, max_bytes: int = 60_000_000) -> int:
+        """Save a binary file (a PDF) to ``dest``, with the same robots.txt check and rate limit as ``get``.
+        Returns the HTTP status: -1 when robots.txt forbids the URL, 0 on a network error.
+        Nothing is written unless the answer is 200 and not oversized."""
+        if not self.allowed(url):
+            return -1
+        try:
+            response = self._request(url, timeout=90)
+        except requests.RequestException as e:
+            print(f"  network error on {url}: {type(e).__name__}", flush=True)
+            return 0
+        if response.status_code != 200:
+            return response.status_code
+        if len(response.content) > max_bytes:
+            return 413
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        part = dest.with_name(dest.name + ".part")
+        part.write_bytes(response.content)
+        part.replace(dest)
+        return 200
+
 
 def _load_robots(fetch, attempts: int = ROBOTS_ATTEMPTS) -> urllib.robotparser.RobotFileParser:
     """Read robots.txt, retrying network errors. A host that stays unreachable is treated as disallowing everything."""

@@ -1,6 +1,7 @@
 """Parse the Blackboard catalogue dump into per-course offering history.
 
-The dump is collected in the user's logged-in browser (see docs/blackboard.md)
+The dump is collected in the owner's logged-in browser tab and sent to `cuhksz-courses receive`
+(the collector code is not in this repository: it only ever reads the owner's own Blackboard)
 and saved as data/bb/catalog.json:
 
     {"collected": iso, "terms": {"_426_1": "2610UG", ...},
