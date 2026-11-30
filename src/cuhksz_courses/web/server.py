@@ -5,6 +5,7 @@ No login:      COURSES_AUTH=off ... (only allowed on 127.0.0.1)
 """
 from __future__ import annotations
 
+import hashlib
 import ipaddress
 import json
 import os
@@ -15,6 +16,7 @@ from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel
 
+from cuhksz_courses import insights
 from cuhksz_courses.schemes import load_all, summary
 from cuhksz_courses.web import advisor as adv
 from cuhksz_courses.web import auth
@@ -52,6 +54,8 @@ def create_app(settings: Settings, catalog: Catalog | None = None, log=_log, llm
     state = {"catalog": catalog}
     throttle = auth.Throttle()
     limits = adv.Limits(settings.advisor_per_user_day, settings.advisor_global_day)
+    search_limits = adv.Limits(60, 3000)  # smart search: one short DeepSeek call per new query
+    rewrites: dict[str, dict] = {}  # query -> expansion, shared by all users (oldest dropped past 500)
     if llm is None and settings.deepseek_key:
         llm = adv.DeepSeek(settings.deepseek_key, settings.deepseek_model, base_url=settings.deepseek_url)
     if settings.secret_was_generated:
@@ -182,8 +186,43 @@ def create_app(settings: Settings, catalog: Catalog | None = None, log=_log, llm
         return s
 
     @app.get("/api/search")
-    def search(q: str = "", limit: int = 40, _: str = Depends(require_user)):
-        return {"q": q[:200], "hits": [{"code": c, "score": sc} for c, sc in get_search().query(q[:200], limit=max(1, min(limit, 200)))]}
+    def search(q: str = "", limit: int = 40, smart: bool = False, email: str = Depends(require_user)):
+        q, limit = q[:200], max(1, min(limit, 200))
+        if not smart or not q.strip():
+            return {"q": q, "hits": [{"code": c, "score": sc} for c, sc in get_search().query(q, limit=limit)]}
+        # Smart search: DeepSeek rewrites the words into keywords (EN + ZH); BM25 still does the ranking.
+        key = " ".join(q.lower().split())
+        expansion = rewrites.get(key)
+        note = ""
+        if expansion is None:
+            if llm is None:
+                note = "Smart search is not configured on this server; showing plain search."
+            elif not search_limits.take(email):
+                note = "You have used today's smart searches; showing plain search."
+            else:
+                try:
+                    expansion = adv.expand_query(llm, q)
+                    if len(rewrites) >= 500:
+                        rewrites.pop(next(iter(rewrites)))
+                    rewrites[key] = expansion
+                except adv.LLMError as e:
+                    log(f"smart search error: {e}")
+                    note = "Smart search did not answer; showing plain search."
+        if expansion is None:
+            return {"q": q, "smart": False, "note": note,
+                    "hits": [{"code": c, "score": sc} for c, sc in get_search().query(q, limit=limit)]}
+        return {"q": q, "smart": True, "expansion": expansion,
+                "hits": [{"code": c, "score": sc} for c, sc in adv.smart_rank(get_search(), q, expansion, limit=limit)]}
+
+    @app.get("/api/insights")
+    def insights_all(request: Request, _: str = Depends(require_user)):
+        if "insights" not in state:
+            body = json.dumps(insights.build(get_catalog().full), ensure_ascii=False, separators=(",", ":")).encode()
+            state["insights"] = (body, hashlib.sha256(body).hexdigest()[:16])
+        body, etag = state["insights"]
+        if request.headers.get("if-none-match") == etag:
+            return Response(status_code=304)
+        return Response(body, media_type="application/json", headers={"ETag": etag, "Cache-Control": "private, no-cache"})
 
     def advisor_call(email: str, body: AdvisorBody, fn):
         if llm is None:

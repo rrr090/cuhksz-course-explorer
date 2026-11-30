@@ -131,6 +131,34 @@ class DeepSeek:
             raise LLMError("DeepSeek sent an unexpected reply") from e
 
 
+# ---------------------------------------------------------------- smart search: the model rewrites, BM25 still ranks
+
+REWRITE = """You turn a student's course search into search keywords for a university course catalogue (CUHK-Shenzhen).
+The catalogue text is course titles, descriptions (English and Chinese), learning outcomes and weekly topics.
+Return JSON: {"en": "15-30 English keywords: the subject terms, synonyms and the specific topics such courses cover",
+"zh": "5-15 Chinese keywords (简体) for the same", "note": "one short sentence on how you read the query, in the query's language"}
+Keywords only, no course codes, no filler words like course, class or good."""
+
+
+def expand_query(llm: "DeepSeek", query: str) -> dict:
+    """{"en", "zh", "note"} for one search; LLMError if the model fails."""
+    msg = llm.chat([{"role": "system", "content": REWRITE}, {"role": "user", "content": query[:200]}], json_mode=True, max_tokens=300)
+    data = extract_json(msg.get("content") or "")
+    return {k: str(data.get(k) or "")[:600] for k in ("en", "zh", "note")}
+
+
+def smart_rank(search: "Search", query: str, expansion: dict, limit: int = 40) -> list[tuple[str, float]]:
+    """The student's own words count fully, the model's keywords count a bit less and can only add courses."""
+    scores: Counter = Counter()
+    extra = f"{expansion.get('en', '')} {expansion.get('zh', '')}"
+    for text, weight in ((query, 1.0), (extra, 0.5)):
+        hits = search.query(text, limit=400)
+        top = hits[0][1] if hits else 1.0  # scale each list to 0..1: 30 keywords must not drown 3 words
+        for code, s in hits:
+            scores[code] += weight * s / top
+    return [(c, round(s, 3)) for c, s in scores.most_common(limit)]
+
+
 # ---------------------------------------------------------------- prompts
 
 SYSTEM = """You are a course-planning advisor for undergraduates at The Chinese University of Hong Kong, Shenzhen (CUHK-SZ).

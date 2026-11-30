@@ -1,5 +1,6 @@
 import { EXEMPTABLE, SUMMER_FREE_UNITS, UNIVERSITY_CORE, activeSummers, blockPool, canonical, checkPlan, entryLabel, evaluate, evaluateScheme, exemptCodes, isCoreCode, patternToPlan, placeholderOptions, schemePattern, summerOrder, termName, unitsOf, variantOf } from "./rules.js";
 import { initAdvisor } from "./advisor-ui.js";
+import { initInsights } from "./insights.js";
 import { LANG, setLang, summerLong, termLong, tr, translateTree } from "./i18n.js";
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -163,7 +164,7 @@ function compareCount() { for (const el of $$(".compare-n")) { el.textContent = 
 compareCount();
 
 // ---------- routing ----------
-const ROUTES = { home: "home", courses: "catalogue", course: "course", plan: "planner", advisor: "advisor", saved: "saved", compare: "compare", about: "about" };
+const ROUTES = { home: "home", courses: "catalogue", course: "course", plan: "planner", advisor: "advisor", saved: "saved", compare: "compare", about: "about", insights: "insights" };
 const VIEW_ROUTE = Object.fromEntries(Object.entries(ROUTES).map(([r, v]) => [v, r]));
 const current = { view: null, arg: "" };
 let navDepth = 0;
@@ -190,7 +191,7 @@ function activate(view, arg) {
   for (const v of $$(".view")) v.classList.toggle("active", v.id === `view-${view}`);
   if (changed) { $(`#view-${view}`).scrollTop = 0; if (innerWidth <= 760) window.scrollTo(0, 0); }
   rerender();
-  const titles = { home: tr("Home"), catalogue: tr("Courses"), planner: tr("My plan"), advisor: tr("Advisor"), saved: tr("Saved"), compare: tr("Compare"), about: tr("About") };
+  const titles = { home: tr("Home"), catalogue: tr("Courses"), planner: tr("My plan"), advisor: tr("Advisor"), saved: tr("Saved"), compare: tr("Compare"), about: tr("About"), insights: tr("Insights") };
   document.title = `${view === "course" ? arg : titles[view]} · CUHK-SZ Course Explorer`;
 }
 function rerender() {
@@ -202,6 +203,7 @@ function rerender() {
   else if (v === "saved") renderSaved();
   else if (v === "compare") renderCompare();
   else if (v === "about") renderAbout();
+  else if (v === "insights") INSIGHTS.render($("#insights"), current.arg);
 }
 
 // ---------- attribution and About ----------
@@ -363,7 +365,32 @@ function matchScore(c, words) {
   return s;
 }
 const searchWords = (text) => text.trim().toLowerCase().split(/\s+/).filter(Boolean);
+
+// Smart search (server: DeepSeek rewrites the words into topic keywords, BM25 ranks). Off unless the server has a model.
+const SMART = {};  // query -> {rank: Map(code -> score), note} once answered; a Promise while waiting
+let smartTimer;
+$("#cat-smart-wrap").hidden = !ME.advisor;
+$("#cat-smart").checked = !!ME.advisor && store.get("cx-smart", false);
+function smartScore(q) {
+  const key = q.trim().toLowerCase().replace(/\s+/g, " ");
+  const got = SMART[key];
+  if (got && !(got instanceof Promise)) return got;
+  if (!got) {
+    clearTimeout(smartTimer);
+    smartTimer = setTimeout(() => {
+      SMART[key] = api(`/api/search?smart=1&limit=200&q=${encodeURIComponent(q)}`).then((r) => {
+        const n = r.hits.length;
+        SMART[key] = { rank: new Map(r.hits.map((x, i) => [x.code, 1000 + n - i])), smart: r.smart,
+          note: r.smart ? tr("Also searched for: {x}", { x: [r.expansion?.en, r.expansion?.zh].filter(Boolean).join(" · ").slice(0, 180) + "…" }) : r.note || "" };
+        if (current.view === "catalogue") renderCatalogue();
+      }).catch(() => { SMART[key] = { rank: null, note: tr("Smart search did not answer; showing plain search.") }; if (current.view === "catalogue") renderCatalogue(); });
+      if (current.view === "catalogue") renderCatalogue();
+    }, 450);
+  }
+  return null;  // still waiting: plain search meanwhile
+}
 const planCodes = () => new Set([...(plan.done || []), ...exemptCodes(plan), ...plan.terms.flat(), ...activeSummers(plan).flat()]);
+const INSIGHTS = initInsights({ h, tr, api, CATALOG, CAT, planCodes, store, refresh: () => rerender() });
 const unmetPrereqs = (code, have) => (CAT[code]?.prereq || []).filter((g) => !g.some((x) => have.has(x)));
 const meetsPrereqs = (code, have) => !unmetPrereqs(code, have).length;
 const prereqText = (groups) => groups.map((g) => (g.length > 1 ? `(${g.join(` ${tr("or")} `)})` : g[0])).join(` ${tr("and")} `);
@@ -423,13 +450,19 @@ function renderCatalogue() {
   const level = Number($("#cat-level").value) || 0;
   const eligible = $("#cat-eligible").checked, noPrereq = $("#cat-noprereq").checked, withOutline = $("#cat-outline").checked;
   const have = planCodes();
+  const smartOn = $("#cat-smart").checked && words.length > 0;
+  const smart = smartOn ? smartScore($("#cat-search").value) : null;
+  const note = $("#cat-smart-note");
+  note.hidden = !smartOn;
+  note.textContent = !smartOn ? "" : smart ? smart.note : tr("Smart search is thinking…");
   const rows = [];
   for (const c of CATALOG.courses) {
     if ((school && c.school !== school) || (subject && c.subject !== subject) || (career && c.career !== career)) continue;
     if (level && Math.min(c.level || 0, 5000) !== level) continue;
     if ((noPrereq && c.prereq.length) || (withOutline && !c.outline)) continue;
     if (eligible && (have.has(c.code) || !meetsPrereqs(c.code, have))) continue;
-    const s = matchScore(c, words);
+    const plain = matchScore(c, words);
+    const s = smart?.rank ? (smart.rank.get(c.code) || 0) + (plain ? 500 + plain : 0) : plain;  // exact word hits stay on top
     if (s) rows.push([c, s]);
   }
   const sort = $("#cat-sort").value;
@@ -453,6 +486,7 @@ const catReset = () => { catShown = 48; renderCatalogue(); };
 $("#cat-search").addEventListener("input", catReset);
 $("#cat-school").addEventListener("change", () => { fillSubjects(); catReset(); });
 for (const id of ["#cat-subject", "#cat-career", "#cat-sort", "#cat-eligible", "#cat-noprereq", "#cat-outline", "#cat-level"]) $(id).addEventListener("change", catReset);
+$("#cat-smart").addEventListener("change", (e) => { store.set("cx-smart", e.target.checked); catReset(); });
 $("#cat-reset").addEventListener("click", () => {
   $("#cat-search").value = ""; $("#cat-school").value = ""; fillSubjects(); $("#cat-subject").value = ""; $("#cat-level").value = "";
   $("#cat-career").value = "Undergraduate"; $("#cat-sort").value = "relevance";
@@ -579,6 +613,7 @@ async function renderCoursePage(code) {
       p.intensity ? [h("p", { class: "sub-label" }, tr("Intensity (1-5)")), ...Object.entries(p.intensity).map(([k, v]) => h("div", { class: "bar" }, k, h("div", {}, h("i", { style: `width:${(v / 5) * 100}%` })), v))] : null,
       assessment.length ? [h("p", { class: "sub-label" }, tr("Assessment")), assessmentBar(assessment)] : null,
       o.hours_per_week?.length ? [h("p", { class: "sub-label" }, tr("Workload")), h("p", { class: "small" }, o.hours_per_week.map((x) => tr("{a}: {n} h/week", { a: x.activity, n: x.hours })).join(" · "))] : null),
+    sis ? section(tr("Across the catalogue"), INSIGHTS.courseExtras(code)) : null,
     section(tr("Weekly plan"), o.teaching_plan?.length ? h("details", {}, h("summary", {}, tr("Show {n} weeks", { n: o.teaching_plan.length })), h("ol", { class: "small" }, o.teaching_plan.map((w) => h("li", {}, w.topic || w.week)))) : null),
     section(tr("Learning outcomes"), o.learning_outcomes ? h("details", {}, h("summary", {}, tr("Show")), h("p", { class: "small", style: "white-space:pre-wrap; margin-top:8px" }, o.learning_outcomes)) : null),
     section(tr("How to prepare"), p.prep?.before?.length ? h("ul", {}, p.prep.before.map((x) => h("li", {}, x))) : null,
@@ -1027,6 +1062,8 @@ function termColumn(t, ctx) {
     h("header", {}, summer ? tr("Summer session") : tr("Term {n}", { n: (t % 2) + 1 }),
       o === plan.now ? h("span", { class: "badge" }, tr("Next")) : o < plan.now ? h("span", { class: "badge done" }, tr("Done")) : summer ? h("span", { class: "badge opt" }, tr("Optional")) : null,
       h("span", { class: `u ${over ? "over" : ""}`, title: over ? tr("Over {max} units", { max: S.max_units_per_term_warning }) : "" }, unitsLabel(units))));
+  const load = INSIGHTS.termLoad(codes);  // contact hours + finals (insights.js)
+  if (load) col.append(load);
   const removeBtn = (i) => h("button", { class: "icon-btn x", type: "button", title: tr("Remove"), "aria-label": tr("Remove"), onclick: () => { colList(t).splice(i, 1); savePlan(); renderPlanner(); } }, icon("x"));
   const slotCard = (i, name, opts) => {
     const card = h("div", { class: "card placeholder" }, h("div", { class: "t" },
@@ -1211,6 +1248,10 @@ function renderChecks(result, G, ai) {
   const moved = result.requirements.find((r) => r.group === "free")?.exemptUnits || 0;
   if (result.exempt?.length) optCol.append(h("p", { class: "note small" },
     tr("Exempted: {x}. They count as passed but give no units: take {n} more units of free electives instead.", { x: result.exempt.join(" + "), n: moved || result.exempt.length * 3 })));
+  const cols = [...plan.terms.map((_, i) => i), ...(plan.summer ? plan.summers.map((_, y) => `s${y}`) : [])].filter((k) => colOrder(k) >= plan.now);
+  const heavy = INSIGHTS.heavyTerms(cols.map((k) => [colLong(k), colList(k)]));
+  if (heavy.length) optCol.append(h("p", { class: "note small" },
+    tr("Heavy terms (22+ contact hours a week or 5+ final exams): {x}. Moving one course to a lighter term helps.", { x: heavy.join(", ") })));
   body.append(fixCol, reqCol, optCol.childElementCount > 1 ? optCol : null);
   strip.append(head, body);
 }

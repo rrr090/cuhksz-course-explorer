@@ -9,6 +9,7 @@
   <link rel="apple-touch-icon" href="img/icon-180.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme-dark.css">
+  <link rel="stylesheet" href="insights.css">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -27,6 +28,7 @@
       <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
       <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4.5M12 17.2h.01"/></symbol>
+      <symbol id="i-graph" viewBox="0 0 24 24"><circle cx="5.5" cy="6" r="2.2"/><circle cx="5.5" cy="18" r="2.2"/><circle cx="18.5" cy="12" r="2.2"/><path d="M7.6 6.8l8.8 4.4M7.6 17.2l8.8-4.4"/></symbol>
       <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3.5l1.8 5.2 5.2 1.8-5.2 1.8L12 17.5l-1.8-5.2L5 10.5l5.2-1.8z"/><path d="M18.5 16v4M16.5 18h4"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
       <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
@@ -50,6 +52,7 @@
         <a class="nav" href="#/plan" data-route="plan"><svg class="ic"><use href="#i-plan"/></svg><span>My plan</span></a>
         <a class="nav" href="#/advisor" data-route="advisor"><svg class="ic"><use href="#i-chat"/></svg><span>Advisor</span></a>
         <a class="nav" href="#/saved" data-route="saved"><svg class="ic"><use href="#i-heart"/></svg><span>Saved</span><em class="count" id="saved-count" hidden></em></a>
+        <a class="nav" href="#/insights" data-route="insights"><svg class="ic"><use href="#i-graph"/></svg><span>Insights</span></a>
       </div>
       <div class="side-foot">
         <a class="nav" href="#/about" data-route="about"><svg class="ic"><use href="#i-book"/></svg><span>About</span></a>
@@ -82,6 +85,7 @@
           </div>
           <div class="filter-row">
             <label class="toggle" title="Uses every course in your plan"><input type="checkbox" id="cat-eligible"><svg class="ic"><use href="#i-check"/></svg><span>I can take it now</span></label>
+            <label class="toggle" id="cat-smart-wrap" title="AI turns your words into topic keywords in English and Chinese, then the normal search ranks the courses" hidden><input type="checkbox" id="cat-smart"><svg class="ic"><use href="#i-sparkle"/></svg><span>Smart search</span></label>
             <details class="pop more" id="cat-filters">
               <summary class="pill"><svg class="ic"><use href="#i-filter"/></svg><span>Filters</span><em class="count" id="cat-filter-n" hidden></em></summary>
               <div class="pop-body">
@@ -110,6 +114,7 @@
               </div>
             </details>
           </div>
+          <p class="muted small smart-note" id="cat-smart-note" hidden></p>
           <div class="list-head"><span id="cat-count" class="muted"></span><button class="link" type="button" id="cat-reset" hidden>Clear filters</button></div>
           <div class="card-grid" id="cat-list"></div>
           <button class="ghost wide-btn" type="button" id="cat-more" hidden>Show more</button>
@@ -119,6 +124,9 @@
 
       <!-- One course -->
       <section id="view-course" class="view page"><div class="page-inner wide" id="course-page"></div></section>
+
+      <!-- Insights: prerequisite map, assessment and workload, topic overlap (insights.js) -->
+      <section id="view-insights" class="view page"><div class="page-inner wide" id="insights"></div></section>
 
       <!-- Planner -->
       <section id="view-planner" class="view">
