@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CUHK-SZ Course Explorer · 选课助手</title>
+  <meta name="description" content="Plan your CUHK-Shenzhen degree: every course with its official prerequisites, a 4-year plan that checks itself, and next-term suggestions. In English and 中文.">
+  <meta name="theme-color" content="#08090b">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CUHK-SZ Course Explorer">
+  <meta property="og:title" content="CUHK-SZ Course Explorer · 选课助手">
+  <meta property="og:description" content="Plan your whole degree in one place: official prerequisites, a 4-year plan that checks itself, next-term suggestions. English and 中文.">
+  <meta property="og:url" content="https://cuhksz-course-explorer.onrender.com/">
+  <meta property="og:image" content="https://cuhksz-course-explorer.onrender.com/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CUHK-SZ Course Explorer: plan your whole degree in one place">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="stylesheet" href="ws.css">
+  <link rel="stylesheet" href="welcome.css">
+</head>
+<body class="welcome">
+  <!-- WeChat takes the first large image on a page as the chat thumbnail. -->
+  <div class="share-thumb" aria-hidden="true"><img src="img/icon-300.png" width="300" height="300" alt=""></div>
+
+  <header class="w-top">
+    <a class="w-brand" href="/">
+      <span class="w-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12M6 12h12M6 16h7"/></svg></span>
+      <span>Course Explorer</span>
+    </a>
+    <nav class="w-links" aria-label="Sections">
+      <a href="#why">Why</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Your data</a>
+    </nav>
+    <div class="w-top-end">
+      <button class="w-btn ghost" type="button" id="lang-toggle">中文</button>
+      <a class="w-btn primary" href="login.html">Sign in</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="w-hero">
+      <div class="w-hero-text rise">
+        <p class="w-eyebrow">For CUHK-Shenzhen undergraduates</p>
+        <h1>Plan your whole degree in one place.</h1>
+        <p class="w-lead">Every course with its official prerequisites, a 4-year plan that checks itself, and suggestions for next term. In English and 中文.</p>
+        <div class="w-cta">
+          <a class="w-btn primary big" href="login.html">Sign in with campus email</a>
+          <a class="w-btn ghost big" href="#how">See how it works</a>
+        </div>
+        <p class="w-note">Free · No password: a one-time code goes to your @link.cuhk.edu.cn email</p>
+      </div>
+      <figure class="w-shot w-hero-shot rise">
+        <div class="w-chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img src="img/home.webp" width="1440" height="900" alt="Home page: progress to graduation and the courses planned for next term">
+      </figure>
+    </section>
+
+    <section class="w-stats" aria-label="In numbers">
+      <div><b>1,733</b><span>courses from the SIS catalogue</span></div>
+      <div><b>40</b><span>study schemes, every major</span></div>
+      <div><b>8</b><span>terms checked in one plan</span></div>
+      <div><b>2</b><span>languages: English and 中文</span></div>
+    </section>
+
+    <section class="w-section" id="why">
+      <h2>Why this exists</h2>
+      <div class="w-qa">
+        <article class="reveal">
+          <span class="w-q">01</span>
+          <h3>Who it is for</h3>
+          <p>Undergraduates at CUHK-Shenzhen, especially first-year and international students who have to plan four years from a study-scheme PDF.</p>
+        </article>
+        <article class="reveal">
+          <span class="w-q">02</span>
+          <h3>The problem</h3>
+          <p>The study scheme is a PDF, prerequisites are in SIS, and nothing checks your plan. You find out about a missing prerequisite during course selection.</p>
+        </article>
+        <article class="reveal">
+          <span class="w-q">03</span>
+          <h3>How you use it</h3>
+          <p>Sign in with your campus email, pick your major and fill the recommended plan in one click. Then move courses around and ask the advisor what to take next term.</p>
+        </article>
+        <article class="reveal">
+          <span class="w-q">04</span>
+          <h3>What testing changed</h3>
+          <p>Fewer buttons on each page. Official SIS prerequisites instead of guesses. A short picker with the best 6 courses instead of dropdowns with up to 74.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="w-section" id="how">
+      <h2>How it works</h2>
+      <div class="w-step reveal">
+        <div class="w-step-text">
+          <span class="w-num">1</span>
+          <h3>Find any course</h3>
+          <p>Search all 1,733 courses by code, title or topic. Each course page shows the official prerequisites, when the course usually runs, and the library guide.</p>
+        </div>
+        <figure class="w-shot"><img src="img/courses.webp" width="1440" height="900" loading="lazy" alt="Course search with colour-coded course cards"></figure>
+      </div>
+      <div class="w-step flip reveal">
+        <div class="w-step-text">
+          <span class="w-num">2</span>
+          <h3>Plan four years</h3>
+          <p>Pick your major and fill the recommended plan in one click. Drag courses between terms. The bar at the top says in plain words what is still missing.</p>
+        </div>
+        <figure class="w-shot"><img src="img/plan.webp" width="1440" height="900" loading="lazy" alt="The 4-year plan board with year and term columns"></figure>
+      </div>
+      <div class="w-step reveal">
+        <div class="w-step-text">
+          <span class="w-num">3</span>
+          <h3>Ask what to take next</h3>
+          <p>The advisor suggests next term's courses from your plan and your interests. Every suggestion meets the official prerequisites.</p>
+        </div>
+        <figure class="w-shot"><img src="img/advisor.webp" width="1440" height="900" loading="lazy" alt="Advisor suggestions, each with a reason"></figure>
+      </div>
+      <div class="w-pair">
+        <article class="w-card reveal">
+          <h3>English or 中文</h3>
+          <p>The whole interface switches language with one click.</p>
+          <figure class="w-shot"><img src="img/plan-zh.webp" width="1440" height="900" loading="lazy" alt="The plan with the interface in Chinese"></figure>
+        </article>
+        <article class="w-card phone reveal">
+          <h3>On your phone</h3>
+          <p>A phone layout with a bottom tab bar.</p>
+          <figure class="w-shot w-phone"><img src="img/phone-home.webp" width="780" height="1688" loading="lazy" alt="The home page on a phone"></figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="w-section" id="privacy">
+      <h2>Your data</h2>
+      <div class="w-privacy">
+        <div class="reveal"><h3>Your plan stays with you</h3><p>The plan is saved only in your browser. It is never sent to the server.</p></div>
+        <div class="reveal"><h3>No accounts, no passwords</h3><p>Sign-in only checks that you have a campus email. There is no user database.</p></div>
+        <div class="reveal"><h3>Check SIS before you enrol</h3><p>Course data comes from the SIS catalogue and may be out of date. SIS is the authority.</p></div>
+      </div>
+    </section>
+
+    <section class="w-final reveal">
+      <h2>Start your plan in about a minute.</h2>
+      <a class="w-btn primary big" href="login.html">Sign in with campus email</a>
+    </section>
+  </main>
+
+  <footer class="w-foot">
+    <p class="w-disclaimer">A student project, not an official CUHK-Shenzhen service. No university logo or material is used.</p>
+    <p class="w-foot-links"><a href="login.html">Sign in</a><a href="https://github.com/rrr090/cuhksz-course-explorer">Source code</a></p>
+    <div class="attribution">
+      <p lang="zh-CN"><b>2026 AI Vibe Coding 大赛</b><br>主办单位｜香港中文大学（深圳）人文社科学院跨文化交流学科部</p>
+      <p lang="en"><b>2026 AI Vibe Coding Competition</b><br>Presented by the Division of Intercultural Communication<br>School of Humanities and Social Science<br>The Chinese University of Hong Kong, Shenzhen</p>
+    </div>
+  </footer>
+  <script type="module" src="welcome.js"></script>
+</body>
+</html>

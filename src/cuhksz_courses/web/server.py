@@ -22,8 +22,8 @@ from cuhksz_courses.web.catalog import Catalog
 from cuhksz_courses.web.mail import send_code
 from cuhksz_courses.web.settings import Settings
 
-PUBLIC_PAGES = {"login.html"}
-STATIC_TYPES = {".js", ".css", ".svg", ".png", ".ico", ".woff2"}
+PUBLIC_PAGES = {"login.html", "welcome.html"}
+STATIC_TYPES = {".js", ".css", ".svg", ".png", ".webp", ".gif", ".jpg", ".ico", ".woff2"}
 NEVER_SERVE = {"data.json", "package.json"}
 
 
@@ -230,6 +230,10 @@ def create_app(settings: Settings, catalog: Catalog | None = None, log=_log, llm
     @app.get("/")
     def index(request: Request):
         if not current_user(request):
+            # Visitors (and link-preview crawlers) get the public welcome page, not a bare sign-in form.
+            welcome = app_dir / "welcome.html"
+            if welcome.is_file():
+                return FileResponse(welcome, headers={"Cache-Control": "no-cache"})
             return RedirectResponse("/login.html", status_code=303)
         return FileResponse(app_dir / "index.html", headers={"Cache-Control": "no-cache"})
 

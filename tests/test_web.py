@@ -58,6 +58,20 @@ def test_everything_but_login_needs_a_session(root):
         assert c.get(path).status_code == 401, path
 
 
+def test_visitors_get_the_welcome_page(root):
+    (root / "app" / "welcome.html").write_text("<h1>welcome</h1>", encoding="utf-8")
+    (root / "app" / "img").mkdir()
+    (root / "app" / "img" / "home.webp").write_bytes(b"RIFF")
+    c, logs = make(root)
+    r = c.get("/", follow_redirects=False)
+    assert r.status_code == 200 and "welcome" in r.text
+    assert c.get("/welcome.html").status_code == 200
+    assert c.get("/img/home.webp").status_code == 200
+    assert c.get("/api/catalog").status_code == 401
+    login(c, logs)
+    assert "app" in c.get("/").text
+
+
 def test_login_flow_then_catalogue(root):
     c, logs = make(root)
     login(c, logs)

@@ -10,13 +10,24 @@
 
 **[English](#english) · [中文](#中文)**
 
-**Live site:** https://cuhksz-course-explorer.onrender.com (campus email login)
+**Live site:** https://cuhksz-course-explorer.onrender.com (a public welcome page; the app itself needs a campus email login)
 **Demo account:** *to be added before submission*
 **Category:** Campus Life (course planning), with Language and Intercultural Communication (English / 中文 interface)
 
 This is a student project, not an official CUHK-Shenzhen service. 本项目为学生个人作品，并非香港中文大学（深圳）官方服务。
 
-![Home: progress to graduation and next term](docs/screenshots/home.png)
+![27-second demo: fill a plan, search a course, ask the advisor, switch to Chinese](docs/screenshots/demo.gif)
+
+*The demo above: pick a major and fill the recommended plan, search for a course, ask the advisor for next term, switch the interface to 中文. (SIS description text is blurred.)*
+
+### At a glance · 一览
+
+| | English | 中文 |
+|---|---|---|
+| **Who is it for?** | CUHK-Shenzhen undergraduates, especially first-year and international students planning four years from a study-scheme PDF. | 港中深本科生，尤其是需要对着修读方案 PDF 规划四年的新生和国际学生。 |
+| **What problem does it solve?** | The study scheme is a PDF, prerequisites are in SIS, and nothing checks a plan, so mistakes show up only in course selection. | 修读方案是 PDF，先修要求在 SIS 里，也没有工具检查规划，错误往往到选课时才暴露。 |
+| **How is it used?** | Sign in with a campus email, pick a major, press *Fill recommended plan*, adjust it, then ask the *Advisor* what to take next term. | 用校园邮箱登录，选择专业，点 *填入推荐规划* 并调整，再让 *选课建议* 推荐下学期的课程。 |
+| **What changed after feedback?** | Official SIS prerequisites instead of guesses, fewer controls on each page, and a short course picker instead of long dropdowns. Details: [User feedback and improvements](#user-feedback-and-improvements). | 先修要求改用 SIS 官方数据；每页控件更少；长下拉菜单换成简短的选课框。详见 [用户反馈与改进](#用户反馈与改进)。 |
 
 ---
 
@@ -54,14 +65,17 @@ Students end up keeping their plan in a spreadsheet and checking rules by hand.
 | **Compare / Saved** | Up to 4 courses side by side; a heart keeps a course for later. |
 | **English / 中文** | The whole interface switches language with one click. Course titles show both names where SIS has them. |
 | **Phone** | A phone layout with a bottom tab bar. |
+| **Welcome page** | A public page before sign-in: who the site is for, the problem, how it works (with screenshots), what happens to your data, and the competition attribution. Shared links show a preview card. |
 
 | My plan | Advisor |
 |---|---|
 | ![Plan board with year and term columns](docs/screenshots/plan.png) | ![Advisor suggestions with reasons](docs/screenshots/advisor.png) |
 | **Courses** | **Course page** |
 | ![Course search cards](docs/screenshots/courses.png) | ![Course page with prerequisites and facts](docs/screenshots/course.png) |
-| **中文界面** | **Workspace view (alternative layout)** |
-| ![The plan in Chinese](docs/screenshots/plan-zh.png) | ![One-screen workspace board](docs/screenshots/workspace.png) |
+| **中文界面** | **Home** |
+| ![The plan in Chinese](docs/screenshots/plan-zh.png) | ![Home: progress to graduation and next term](docs/screenshots/home.png) |
+| **Welcome page (public, before sign-in)** | |
+| ![Public welcome page with the four questions](docs/screenshots/welcome.png) | |
 
 | Sign in | Phone: home | Phone: advisor |
 |---|---|---|
@@ -72,7 +86,7 @@ record. Course descriptions copied from SIS are blurred, because SIS text is not
 
 ### How to use it
 
-1. Open the site and sign in with your `@link.cuhk.edu.cn` email. A 6-digit code is sent to that address.
+1. Open the site. The welcome page explains what it does; press **Sign in** and enter your `@link.cuhk.edu.cn` email. A 6-digit code is sent to that address.
 2. Go to **My plan**, choose your major (and stream, if you have one), and press **Fill recommended plan**.
 3. Set **Next term**, so that earlier terms count as done. Move courses by dragging them, or with **+ Add course**.
 4. Read the bar at the top: *No problems*, or a list of what is wrong (a missing prerequisite, too many units, an unfilled elective).
@@ -117,7 +131,7 @@ created. The full history is in this repository's commits.
 |---|---|
 | Prerequisites were guessed from course titles and could be wrong | The SIS catalogue is now crawled and its enrolment rules parsed, so the planner checks the official rules |
 | Pages had too many buttons and options | Fewer controls per page; the plan setup folds into one summary line (`060d8fb`) |
-| The one-screen "workspace" redesign was harder to use than the classic layout | Classic layout kept as the main page, with the new dark colours; the workspace stays as an optional view |
+| The one-screen "workspace" redesign was harder to use than the classic layout | Classic layout kept as the main page, with the new dark colours; the workspace link was later taken out of the menu, so there is one interface |
 | The advisor showed "no programme chosen yet" after a major was picked in My plan | The advisor now takes the major, term and finished courses from the plan when it opens |
 | On a phone the advisor's suggestion cards ran off the right edge | The card headers now wrap on small screens |
 | The elective slots in My plan opened a dropdown of every possible course (up to 74), which looked cluttered | Each slot now opens a short picker: the 6 best fits first (prerequisites met, runs that term), a search box for the rest |
@@ -217,12 +231,13 @@ No licence: the code may be read, but all rights are reserved.
 | **比较 / 收藏** | 最多 4 门课并排比较；点爱心可以收藏课程。 |
 | **English / 中文** | 一键切换整个界面的语言。SIS 有中文课名时，同时显示中英文课名。 |
 | **手机** | 手机版布局，底部有标签栏。 |
+| **欢迎页** | 登录前即可打开的公开页面：介绍面向谁、解决什么问题、怎么用（附截图）、数据如何处理，以及大赛署名。分享链接时会显示预览卡片。 |
 
 截图见上方 [English](#english) 部分。截图中的计划是用官方推荐方案填写的，并非真实学生的记录；从 SIS 复制的课程介绍已模糊处理，因为本仓库不公开 SIS 文本。
 
 ### 使用方法
 
-1. 打开网站，用 `@link.cuhk.edu.cn` 邮箱登录，系统会向该邮箱发送 6 位验证码。
+1. 打开网站，欢迎页会介绍网站的用途；点 **登录**，输入 `@link.cuhk.edu.cn` 邮箱，系统会向该邮箱发送 6 位验证码。
 2. 进入 **我的规划**，选择专业（如有方向也一并选择），点 **填入推荐规划**。
 3. 设置 **下学期**，之前的学期会算作已修。可以拖动课程，或用 **+ 添加课程** 调整。
 4. 看顶部的提示：显示 *没有问题*，或列出问题（缺少先修课、学分过多、选修课未选等）。
@@ -264,7 +279,7 @@ No licence: the code may be read, but all rights are reserved.
 |---|---|
 | 先修要求是根据课程名称推测的，可能不准确 | 现在会爬取 SIS 课程目录并解析选课要求，规划器检查的是官方规则 |
 | 页面上的按钮和选项太多 | 每页减少控件；规划设置收进一行摘要（`060d8fb`） |
-| 一屏式"工作台"新布局比经典布局难用 | 主页面保留经典布局并使用新的深色配色；工作台作为可选视图保留 |
+| 一屏式"工作台"新布局比经典布局难用 | 主页面保留经典布局并使用新的深色配色；之后又从菜单中移除了工作台入口，只保留一个界面 |
 | 在"我的规划"中选好专业后，选课建议仍显示"还没有选择专业" | 打开选课建议时，会从规划中读取专业、学期和已修课程 |
 | 在手机上，推荐课程卡片超出屏幕右侧 | 小屏幕上卡片标题会自动换行 |
 | "我的规划"中的选修位置会打开一个列出所有可选课程（最多 74 门）的下拉框，显得很乱 | 现在每个位置打开一个简短的选课框：先显示最合适的 6 门（已满足先修、该学期开课），其余可以搜索 |
