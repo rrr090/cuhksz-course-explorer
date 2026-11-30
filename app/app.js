@@ -1,6 +1,6 @@
-import { UNIVERSITY_CORE, blockPool, canonical, checkPlan, entryLabel, evaluate, evaluateScheme, isCoreCode, patternToPlan, placeholderOptions, schemePattern, termName, unitsOf, variantOf } from "./rules.js";
+import { EXEMPTABLE, SUMMER_FREE_UNITS, UNIVERSITY_CORE, activeSummers, blockPool, canonical, checkPlan, entryLabel, evaluate, evaluateScheme, exemptCodes, isCoreCode, patternToPlan, placeholderOptions, schemePattern, summerOrder, termName, unitsOf, variantOf } from "./rules.js";
 import { initAdvisor } from "./advisor-ui.js";
-import { LANG, setLang, termLong, tr, translateTree } from "./i18n.js";
+import { LANG, setLang, summerLong, termLong, tr, translateTree } from "./i18n.js";
 
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -240,11 +240,13 @@ function openTermMenu(anchor, code) {
   const n = plan.terms.length;
   for (let y = 0; y * 2 < n; y++) {
     termMenu.append(h("div", { class: "yr" }, tr("Year {n}", { n: y + 1 })));
-    for (const i of [y * 2, y * 2 + 1]) {
-      if (i >= n) continue;
-      const when = i === plan.now ? ` · ${tr("next")}` : i < plan.now ? ` · ${tr("done")}` : "";
-      termMenu.append(h("button", { type: "button", role: "menuitem", class: i === plan.now ? "next" : i < plan.now ? "past" : "", onclick: () => { closeTermMenu(); addToPlan(code, i); } },
-        h("span", {}, tr("Term {n}", { n: (i % 2) + 1 }) + when), h("span", { class: "muted small" }, unitsLabel(termUnitsOf(i)))));
+    const keys = [y * 2, y * 2 + 1].filter((i) => i < n);
+    if (plan.summer && y < plan.summers.length) keys.push(`s${y}`);
+    for (const k of keys) {
+      const o = colOrder(k);
+      const when = o === plan.now ? ` · ${tr("next")}` : o < plan.now ? ` · ${tr("done")}` : "";
+      termMenu.append(h("button", { type: "button", role: "menuitem", class: o === plan.now ? "next" : o < plan.now ? "past" : "", onclick: () => { closeTermMenu(); addToPlan(code, k); } },
+        h("span", {}, (isSummerKey(k) ? tr("Summer") : tr("Term {n}", { n: (k % 2) + 1 })) + when), h("span", { class: "muted small" }, unitsLabel(colUnits(k)))));
     }
   }
   placeMenu(anchor);
@@ -265,42 +267,75 @@ document.addEventListener("pointerdown", (e) => { if (!termMenu.hidden && !termM
 document.addEventListener("scroll", (e) => { if (!termMenu.contains(e.target) && !typingInMenu()) closeTermMenu(); }, true);
 window.addEventListener("resize", () => { if (!typingInMenu()) closeTermMenu(); });
 
-// Elective slot picker. A slot can accept 70+ courses; show the few that fit best (prerequisites met
-// by that term, lower levels first) and keep the rest behind a search box.
+// Course picker in the shared popover: the few best fits first, a search box for the rest. Used for
+// elective slots, "+ Add course" in a term and Compare, instead of the browser's own dropdown,
+// which listed every course at once.
 const SLOT_SHOW = 6;
-function openSlotPicker(anchor, t, i, name, opts) {
-  const before = new Set([...(plan.done || []), ...plan.terms.slice(0, t).flat()]);
-  const unmet = (c) => unmetPrereqs(c, before);
-  // Order: prerequisites met, then runs in this term, then not a catch-all course, then lower level.
-  const runsThen = (c) => { const u = courseOf(c)?.offerings?.usual_terms || []; return !u.length || u.includes(termOfIndex(t)); };
-  const generic = (c) => /independent study|special topics|directed (study|reading)/i.test(titleOf(c) || "");
-  const score = (c) => (unmet(c).length ? 4 : 0) + (runsThen(c) ? 0 : 2) + (generic(c) ? 1 : 0);
-  const ranked = [...opts].sort((a, b) => score(a) - score(b) || (CAT[a]?.level || 0) - (CAT[b]?.level || 0) || a.localeCompare(b));
-  const input = h("input", { type: "search", class: "slot-search", placeholder: tr("Search {n} courses", { n: opts.length }), "aria-label": tr("Search {n} courses", { n: opts.length }) });
+const needsText = (miss) => tr("Needs first: {x}", { x: miss.map((a) => a.join(` ${tr("or")} `)).join("; ") });
+function openCoursePicker(anchor, { title, ranked = [], search, onPick, noteFor = () => null, caption = "", emptyHint = "", placeholder = tr("Search by code, title or topic") }) {
+  const input = h("input", { type: "search", class: "slot-search", placeholder, "aria-label": placeholder });
   const list = h("div", { class: "slot-list", role: "listbox" });
-  const pick = (code) => { closeTermMenu(); plan.terms[t][i] = code; savePlan(); renderPlanner(); };
   const item = (code) => {
-    const miss = unmet(code);
-    return h("button", { type: "button", role: "option", class: "slot-opt", onclick: () => pick(code) },
+    const note = noteFor(code);
+    return h("button", { type: "button", role: "option", class: "slot-opt", onclick: () => { closeTermMenu(); onPick(code); } },
       h("span", { class: "slot-opt-code" }, code), h("span", { class: "slot-opt-title" }, titleOf(code) || ""),
-      miss.length ? h("span", { class: "slot-opt-note warn" }, tr("Needs first: {x}", { x: miss.map((a) => a.join(` ${tr("or")} `)).join("; ") })) : null);
+      note ? h("span", { class: `slot-opt-note ${note.kind || "warn"}` }, note.text) : null);
   };
   function draw() {
     const words = searchWords(input.value);
-    const hits = words.length ? ranked.filter((c) => { const s = `${c} ${titleOf(c) || ""}`.toLowerCase(); return words.every((w) => s.includes(w)); }) : ranked;
+    const hits = words.length ? search(words) : ranked;
     const shown = hits.slice(0, words.length ? 30 : SLOT_SHOW);
-    list.replaceChildren(...shown.map(item));
-    if (!hits.length) list.append(h("p", { class: "muted small slot-more" }, tr("No courses found")));
+    list.replaceChildren(...(caption && !words.length && shown.length ? [h("p", { class: "slot-caption" }, caption)] : []), ...shown.map(item));
+    if (!hits.length) list.append(h("p", { class: "muted small slot-more" }, words.length || !emptyHint ? tr("No courses found") : emptyHint));
     else if (hits.length > shown.length) list.append(h("p", { class: "muted small slot-more" }, tr("+{n} more: type to search", { n: hits.length - shown.length })));
   }
   input.addEventListener("input", draw);
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); list.querySelector(".slot-opt")?.click(); } });
   termMenu.innerHTML = "";
   termMenu.classList.add("slot-pick");
-  termMenu.append(h("div", { class: "pop-title" }, name), input, list);
+  termMenu.append(h("div", { class: "pop-title" }, title), input, list);
   draw();
   placeMenu(anchor, true);
   if (matchMedia("(hover: hover)").matches) input.focus({ preventScroll: true }); // no keyboard pop-up on phones
+}
+// Every undergraduate course plus the AI scheme's own codes (FREE and the like), best match first.
+const PICK_EXTRA = Object.keys(C).filter((c) => (!C[c].slot || C[c].repeatable) && !CAT[c]);
+function searchAll(words) {
+  const hits = CATALOG.courses.filter((c) => c.career === "Undergraduate").map((c) => [c.code, matchScore(c, words)]).filter(([, s]) => s);
+  for (const code of PICK_EXTRA) { const s = `${code} ${titleOf(code) || ""}`.toLowerCase(); if (words.every((w) => s.includes(w))) hits.push([code, 5]); }
+  return hits.sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([c]) => c);
+}
+// Elective slot: a slot can accept 70+ courses. Order: prerequisites met by that term, then runs
+// in this term, then not a catch-all course, then lower level.
+function openSlotPicker(anchor, t, i, name, opts) {
+  const before = codesBefore(t);
+  const unmet = (c) => unmetPrereqs(c, before);
+  const generic = (c) => /independent study|special topics|directed (study|reading)/i.test(titleOf(c) || "");
+  const score = (c) => (unmet(c).length ? 4 : 0) + (runsIn(c, t) ? 0 : 2) + (generic(c) ? 1 : 0);
+  const ranked = [...opts].sort((a, b) => score(a) - score(b) || (CAT[a]?.level || 0) - (CAT[b]?.level || 0) || a.localeCompare(b));
+  openCoursePicker(anchor, { title: name, ranked, placeholder: tr("Search {n} courses", { n: opts.length }),
+    search: (words) => ranked.filter((c) => { const s = `${c} ${titleOf(c) || ""}`.toLowerCase(); return words.every((w) => s.includes(w)); }),
+    onPick: (code) => { colList(t)[i] = code; savePlan(); renderPlanner(); },
+    noteFor: (c) => { const miss = unmet(c); return miss.length ? { text: needsText(miss) } : null; } });
+}
+// "+ Add course" in a term: courses of your major that fit this term first, then search everything.
+function openAddPicker(anchor, k) {
+  const before = codesBefore(k), have = planCodes(), summer = isSummerKey(k);
+  const unmet = (c) => unmetPrereqs(c, before);
+  // Few courses run in summer: there, suggest only those that have run in a summer session before.
+  const fitsThen = (c) => (summer ? (courseOf(c)?.offerings?.usual_terms || []).includes(3) : runsIn(c, k));
+  const fits = Object.keys(majorBlocks()).filter((c) => CAT[c] && !covered(c) && !unmet(c).length && fitsThen(c))
+    .sort((a, b) => (CAT[a].level || 0) - (CAT[b].level || 0) || a.localeCompare(b));
+  openCoursePicker(anchor, { title: tr("Add to {term}", { term: colLong(k) }), ranked: fits, search: searchAll,
+    caption: summer ? tr("Have run in a summer session before") : tr("Fit this term: prerequisites met, usually offered then"), emptyHint: tr("Type a code, title or topic"),
+    onPick: (code) => addToPlan(code, k),
+    noteFor: (c) => {
+      if (have.has(c)) return { kind: "muted", text: tr("Already in your plan") };
+      const miss = unmet(c);
+      if (miss.length) return { text: needsText(miss) };
+      const usual = courseOf(c)?.offerings?.usual_terms || [];
+      return usual.length && !runsIn(c, k) ? { text: tr("Usually runs in {x}", { x: offeredText(usual) }) } : null;
+    } });
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeTermMenu(); closeMenus(); } });
 // "/" jumps to search: the shelf search in My plan, the course search everywhere else.
@@ -328,7 +363,7 @@ function matchScore(c, words) {
   return s;
 }
 const searchWords = (text) => text.trim().toLowerCase().split(/\s+/).filter(Boolean);
-const planCodes = () => new Set([...(plan.done || []), ...plan.terms.flat()]);
+const planCodes = () => new Set([...(plan.done || []), ...exemptCodes(plan), ...plan.terms.flat(), ...activeSummers(plan).flat()]);
 const unmetPrereqs = (code, have) => (CAT[code]?.prereq || []).filter((g) => !g.some((x) => have.has(x)));
 const meetsPrereqs = (code, have) => !unmetPrereqs(code, have).length;
 const prereqText = (groups) => groups.map((g) => (g.length > 1 ? `(${g.join(` ${tr("or")} `)})` : g[0])).join(` ${tr("and")} `);
@@ -577,9 +612,17 @@ function renderSaved() {
 function renderCompare() {
   const pick = $("#compare-pickers");
   pick.innerHTML = "";
-  for (let i = 0; i < 4; i++)
-    pick.append(h("input", { list: "course-options", placeholder: tr("Add a course"), value: compare[i] ? label(compare[i]) : "",
-      onchange: (e) => { const code = parseCode(e.target.value); const next = [...compare]; if (anyCourse(code)) next[i] = code; else next.splice(i, 1); compare = next.filter(Boolean); store.set("cx-compare", compare); compareCount(); renderCompare(); } }));
+  const setCompare = (next) => { compare = [...new Set(next.filter(Boolean))]; store.set("cx-compare", compare); compareCount(); renderCompare(); };
+  for (let i = 0; i < 4; i++) {
+    const code = compare[i];
+    const open = (e) => openCoursePicker(e.currentTarget, { title: code ? tr("Replace {code}", { code }) : tr("Add a course to compare"),
+      ranked: saved.filter((c) => !compare.includes(c)), caption: tr("Saved courses"), search: searchAll, emptyHint: tr("Type a code, title or topic"),
+      onPick: (c) => { const next = [...compare]; next[code ? i : compare.length] = c; setCompare(next); } });
+    pick.append(h("div", { class: `compare-pick ${code ? "filled sub" : ""}`, style: code ? hueStyle(code) : null },
+      h("button", { type: "button", class: "compare-pick-btn", "aria-haspopup": "listbox", onclick: open },
+        code ? [h("b", {}, code), h("span", {}, titleOf(code) || "")] : [icon("plus"), h("span", {}, tr("Add a course"))]),
+      code ? h("button", { type: "button", class: "icon-btn x", title: tr("Remove"), "aria-label": tr("Remove"), onclick: () => setCompare(compare.filter((c) => c !== code)) }, icon("x")) : null));
+  }
   const quick = $("#compare-saved");
   quick.innerHTML = "";
   const fromSaved = saved.filter((c) => !compare.includes(c)).slice(0, 10);
@@ -624,14 +667,34 @@ const DEFAULT_DEGREE_UNITS = 120; // usual CUHK-SZ minimum when a scheme gives n
 const peekNotes = new Map(); // planner warnings per course, shown in the preview
 const AI_SLOTS = { "@core": tr("Core AIE elective"), "@stream": tr("Stream elective"), "@elective": tr("Major elective") };
 const ENROLLED = (DATA.enrolled || []).map((e) => e.code);
-const EMPTY = () => ({ major: ENROLLED.length ? "ai" : "", stream: "none", variant: null, now: 0, terms: Array.from({ length: 8 }, (_, i) => (i === 0 ? [...ENROLLED] : [])), done: [] });
+const EMPTY = () => ({ major: ENROLLED.length ? "ai" : "", stream: "none", variant: null, now: 0, terms: Array.from({ length: 8 }, (_, i) => (i === 0 ? [...ENROLLED] : [])), done: [],
+  summer: false, summers: [[], [], []], exempt: [] });
 let plan = Object.assign(EMPTY(), store.get("cx-plan", {}));
+// Summer sessions after year 1, 2, ... (none after the last year); all optional.
+function ensureSummers() {
+  plan.summers ||= [];
+  plan.exempt = (plan.exempt || []).filter((c) => EXEMPTABLE.includes(c)); // older plans allowed more
+  while (plan.summers.length < plan.terms.length / 2 - 1) plan.summers.push([]);
+}
+ensureSummers();
 const TERMS = () => plan.terms.map((_, i) => termName(i));
 if (isGeneric(plan.major)) await loadScheme(plan.major).catch(() => { plan.major = ""; });
 const GS = () => (isGeneric(plan.major) ? SCHEME_CACHE[plan.major] : null);
 const genericUnits = (code) => GS()?.units?.[code] ?? S.catalog_units[code] ?? C[code]?.units ?? (/^PED1[12]/.test(code) ? 1 : 3);
 const uOf = (code) => (plan.major === "ai" ? unitsOf(S, code) : genericUnits(code));
 const termUnitsOf = (i) => plan.terms[i].filter((c) => !c.startsWith("@")).reduce((s, c) => s + uOf(c), 0);
+// A planner column is a term index (0, 1, ...) or a summer key ("s0" = the summer after year 1).
+const isSummerKey = (k) => typeof k === "string";
+const parseCol = (v) => (/^s\d+$/.test(v) ? v : Number(v));
+const colList = (k) => (isSummerKey(k) ? plan.summers[Number(k.slice(1))] : plan.terms[k]);
+const colOrder = (k) => (isSummerKey(k) ? summerOrder(Number(k.slice(1))) : k);
+const colLong = (k) => (isSummerKey(k) ? summerLong(Number(k.slice(1))) : termLong(k));
+const colUnits = (k) => colList(k).filter((c) => !c.startsWith("@")).reduce((s, c) => s + uOf(c), 0);
+const allColumns = () => [...plan.terms.map((_, i) => i), ...activeSummers(plan).map((_, y) => `s${y}`)];
+// Courses passed or exempted before column k starts.
+const codesBefore = (k) => new Set([...(plan.done || []), ...exemptCodes(plan), ...allColumns().filter((c) => colOrder(c) < colOrder(k)).flatMap(colList)]);
+// SIS offering terms are 1, 2 and 3 (summer).
+const runsIn = (code, k) => { const u = courseOf(code)?.offerings?.usual_terms || []; return !u.length || u.includes(isSummerKey(k) ? 3 : termOfIndex(k)); };
 const ALL_CODES = CATALOG.courses.filter((c) => c.career === "Undergraduate").map((c) => c.code);
 // Terms a scheme needs: 8, or more for longer programmes (Clinical Medicine: 6 years).
 function ensureTerms(scheme) {
@@ -639,20 +702,22 @@ function ensureTerms(scheme) {
   for (const v of scheme?.variants || []) for (const b of v.blocks) { const m = /year\s*(\d)/i.exec(b.id + " " + b.label); if (m) years = Math.max(years, Number(m[1])); }
   for (const terms of Object.values(scheme?.pattern || {})) for (const t of terms) years = Math.max(years, Number(t.term[1]) || 4);
   while (plan.terms.length < years * 2) plan.terms.push([]);
+  ensureSummers();
 }
 delete plan.noChinese; // older saved plans
 const savePlan = () => store.set("cx-plan", plan);
 const known = (code) => !!(C[code] || CAT[code] || C[canonical(S, code)]);
 const courseOf = (code) => C[code] || C[canonical(S, code)];
 function addToPlan(code, t) {
-  if (!plan.terms[t].includes(code) || courseOf(code)?.repeatable) { plan.terms[t].push(code); toast(tr("Added {code} to {term}", { code, term: termLong(t) })); }
-  else toast(tr("{code} is already in {term}", { code, term: termLong(t) }));
+  const list = colList(t);
+  if (!list.includes(code) || courseOf(code)?.repeatable) { list.push(code); toast(tr("Added {code} to {term}", { code, term: colLong(t) })); }
+  else toast(tr("{code} is already in {term}", { code, term: colLong(t) }));
   savePlan(); afterPlanChange();
 }
 function afterPlanChange() { if (current.view !== "planner") renderPlanner(); rerender(); }
 // Does the plan already hold `code` or a course filling the same University Core slot?
 function covered(code) {
-  const inPlan = [...(plan.done || []), ...plan.terms.flat()];
+  const inPlan = [...(plan.done || []), ...exemptCodes(plan), ...plan.terms.flat(), ...activeSummers(plan).flat()];
   if (inPlan.includes(code)) return true;
   if (code === "CHI1000" && inPlan.some((c) => /^CLC\d{4}$/.test(c))) return true;
   const slot = UNIVERSITY_CORE.flatMap((b) => b.slots).find((s) => new RegExp(s.re).test(code));
@@ -686,11 +751,35 @@ $("#plan-stream").addEventListener("change", (e) => { plan.stream = e.target.val
 $("#plan-variant").addEventListener("change", (e) => { plan.variant = e.target.value; savePlan(); renderPlanner(); });
 $("#plan-now").addEventListener("change", (e) => { plan.now = Number(e.target.value); savePlan(); renderPlanner(); });
 $("#plan-major").addEventListener("change", (e) => setMajor(e.target.value));
+$("#plan-summer").addEventListener("change", (e) => {
+  plan.summer = e.target.checked;
+  ensureSummers(); savePlan(); renderPlanner();
+  toast(plan.summer ? tr("Summer sessions added: {n} units are free over the whole degree", { n: SUMMER_FREE_UNITS }) : tr("Summer sessions hidden"));
+});
+$("#plan-exempt").addEventListener("change", (e) => setExemption(e.target.value));
+// Exempted from ENG1001 and/or ENG1002: they count as passed, so they leave the plan;
+// their units have to be taken as free electives instead.
+function setExemption(value) {
+  const before = plan.exempt;
+  plan.exempt = value.split(",").filter((c) => EXEMPTABLE.includes(c));
+  const n = plan.exempt.length;
+  const res = plan.exempt.map((c) => new RegExp(`^${c}[A-Z]?$`));
+  const removed = [];
+  for (const codes of [...plan.terms, ...plan.summers]) for (let i = codes.length - 1; i >= 0; i--) if (res.some((re) => re.test(codes[i]))) removed.push(...codes.splice(i, 1));
+  // No longer exempted: put the course back in its usual term, if the plan has the English courses at all.
+  const hasEnglish = [...plan.terms, ...plan.summers].flat().some((c) => /^ENG[12]00[12]/.test(c));
+  const back = before.filter((c) => !plan.exempt.includes(c) && hasEnglish && !covered(c));
+  for (const c of back) plan.terms[{ ENG1001: 0, ENG1002: 1 }[c]].push(c);
+  savePlan(); renderPlanner();
+  const parts = [removed.length ? tr("removed {x} from your plan", { x: removed.join(", ") }) : "", back.length ? tr("put {x} back in your plan", { x: back.join(", ") }) : ""].filter(Boolean);
+  toast(parts.length ? `${n ? tr("Exemption saved") : tr("No English exemption")}: ${parts.join("; ")}` : n ? tr("Exemption saved") : tr("No English exemption"));
+}
+const exemptLabel = () => plan.exempt.join(" + ");
 
 // Same shape as evaluate() for majors without a loaded study scheme.
 function evaluateOther(p = plan) {
   const r = checkPlan(p, { ...RULES, units: S.catalog_units });
-  return { ...r, requirements: [], hashOverflow: [], placeholders: p.terms.flat().filter((c) => c.startsWith("@")),
+  return { ...r, requirements: [], hashOverflow: [], placeholders: [...p.terms, ...activeSummers(p)].flat().filter((c) => c.startsWith("@")),
     overloadedTerms: r.termUnits.map((u, i) => (u > S.max_units_per_term_warning ? i : -1)).filter((i) => i >= 0), majorUnits: 0 };
 }
 function evaluatePlan(p = plan) {
@@ -703,12 +792,13 @@ function planIssues(result) {
   const ai = plan.major === "ai";
   const or = (alts) => alts.map((a) => a.join(` ${tr("or")} `)).join(` ${tr("and")} `);
   return [
-    ...result.prereqIssues.map((i) => tr("{code} ({term}) needs {x} in an earlier term", { code: i.code, term: TERMS()[i.term], x: or(i.unmet) })),
-    ...result.coreqIssues.map((i) => tr("{code} ({term}) needs {x} in the same or an earlier term", { code: i.code, term: TERMS()[i.term], x: or(i.unmet) })),
+    ...result.prereqIssues.map((i) => tr("{code} ({term}) needs {x} in an earlier term", { code: i.code, term: termName(i.term), x: or(i.unmet) })),
+    ...result.coreqIssues.map((i) => tr("{code} ({term}) needs {x} in the same or an earlier term", { code: i.code, term: termName(i.term), x: or(i.unmet) })),
     ...result.exclusionIssues.map((i) => tr("{code} and {other} exclude each other in SIS: only one can count", { code: i.code, other: i.other })),
     ...result.duplicates.map((d) => tr("{code} is listed twice", { code: d })),
     ...result.hashOverflow.map((c) => tr("{code} does not count: # courses are capped at {n} units", { code: c, n: S.hash_cap_units })),
     ...result.overloadedTerms.map((t) => tr("{term} has {n} units (over {max})", { term: TERMS()[t], n: result.termUnits[t], max: S.max_units_per_term_warning })),
+    ...(result.summerOver > 0 ? [tr("Summer sessions have {n} units: only {free} are free over the whole degree", { n: result.summerTotal, free: SUMMER_FREE_UNITS })] : []),
     ...result.unknown.map((c) => (ai ? (CAT[c] ? tr("{code} is not in the AI scheme; it counts as a free elective", { code: c }) : tr("{code} is not in the scheme or the SIS catalogue", { code: c })) : tr("{code} is not in the SIS catalogue", { code: c }))),
   ];
 }
@@ -720,7 +810,7 @@ function fillPattern() {
     const pat = schemePattern(g, plan.variant, plan.terms.length);
     if (!pat.some((t) => t.length)) return false;
     ensureTerms(g);
-    const placed = new Set(plan.terms.filter((codes, i) => i < plan.now).flat());
+    const placed = new Set([...plan.terms.filter((codes, i) => i < plan.now).flat(), ...activeSummers(plan).flat(), ...exemptCodes(plan)]);
     plan.terms = plan.terms.map((codes, i) => {
       if (i < plan.now && codes.length) return codes; // your real history stays as it is
       const keep = codes.filter((c) => isCoreCode(c));
@@ -732,9 +822,10 @@ function fillPattern() {
   if (plan.major !== "ai") return false;
   const p = patternToPlan(S, plan.stream);
   // Keep University Core / slot courses and this term's real enrolment; replace the major courses.
+  const elsewhere = new Set([...activeSummers(plan).flat(), ...exemptCodes(plan)]);
   plan.terms = plan.terms.map((codes, i) => {
-    const keep = codes.filter((c) => courseOf(c)?.core || courseOf(c)?.slot || (i === 0 && ENROLLED.includes(c)));
-    return [...new Set([...keep, ...(p.terms[i] || [])])];
+    const keep = codes.filter((c) => (courseOf(c)?.core || courseOf(c)?.slot || (i === 0 && ENROLLED.includes(c))) && !elsewhere.has(c));
+    return [...new Set([...keep, ...(p.terms[i] || []).filter((c) => !elsewhere.has(c))])];
   });
   return true;
 }
@@ -775,7 +866,9 @@ function syncPlanSetup() {
   const opt = (sel) => (sel.hidden ? "" : sel.selectedOptions[0]?.textContent || "");
   const parts = [plan.major ? opt($("#plan-major")) : tr("Choose your major"),
     plan.major === "ai" ? opt($("#plan-stream")) : opt($("#plan-variant")),
-    `${tr("Next")}: ${termLong(plan.now)}`].filter(Boolean);
+    `${tr("Next")}: ${termLong(plan.now)}`,
+    plan.summer ? tr("Summers on") : "",
+    plan.exempt.length ? tr("Exempt: {x}", { x: exemptLabel() }) : ""].filter(Boolean);
   $("#plan-setup-text").textContent = parts.join(" · ");
 }
 $("#plan-setup-toggle").addEventListener("click", () => { planSetupOpen = !planSetupOpen; syncPlanSetup(); });
@@ -853,7 +946,7 @@ function makeDraggable(el, payload) {
       const target = over, dragged = !!ghost;
       stop();
       if (dragged) { suppressClick = true; setTimeout(() => (suppressClick = false), 0); }
-      if (dragged && target) dropOnTerm(Number(target.dataset.dropTerm), payload);
+      if (dragged && target) dropOnTerm(parseCol(target.dataset.dropTerm), payload);
     };
     if (touch) timer = setTimeout(begin, 280);
     window.addEventListener("pointermove", move, { passive: false });
@@ -867,10 +960,10 @@ function makeDraggable(el, payload) {
 function dropOnTerm(t, payload) {
   if (payload.from != null) {
     if (payload.from === t) return;
-    const [code] = plan.terms[payload.from].splice(payload.i, 1);
-    plan.terms[t].push(code);
+    const [code] = colList(payload.from).splice(payload.i, 1);
+    colList(t).push(code);
     savePlan(); renderPlanner();
-    if (!code.startsWith("@")) toast(tr("Moved {code} to {term}", { code, term: termLong(t) }));
+    if (!code.startsWith("@")) toast(tr("Moved {code} to {term}", { code, term: colLong(t) }));
   } else addToPlan(payload.code, t);
 }
 
@@ -926,13 +1019,15 @@ function renderShelf() {
 // ---------- planner ----------
 function termColumn(t, ctx) {
   const { result, prereqBad, coreqBad, exclBad, G } = ctx;
-  const codes = plan.terms[t];
-  const over = result.termUnits[t] > S.max_units_per_term_warning;
-  const col = h("div", { class: `term ${t < plan.now ? "past" : t === plan.now ? "now" : ""}`, "data-drop-term": t },
-    h("header", {}, tr("Term {n}", { n: (t % 2) + 1 }),
-      t === plan.now ? h("span", { class: "badge" }, tr("Next")) : t < plan.now ? h("span", { class: "badge done" }, tr("Done")) : null,
-      h("span", { class: `u ${over ? "over" : ""}`, title: over ? tr("Over {max} units", { max: S.max_units_per_term_warning }) : "" }, unitsLabel(result.termUnits[t]))));
-  const removeBtn = (i) => h("button", { class: "icon-btn x", type: "button", title: tr("Remove"), "aria-label": tr("Remove"), onclick: () => { plan.terms[t].splice(i, 1); savePlan(); renderPlanner(); } }, icon("x"));
+  const codes = colList(t);
+  const summer = isSummerKey(t), o = colOrder(t);
+  const units = summer ? result.summerUnits?.[Number(t.slice(1))] ?? colUnits(t) : result.termUnits[t];
+  const over = !summer && units > S.max_units_per_term_warning;
+  const col = h("div", { class: `term ${summer ? "summer" : ""} ${o < plan.now ? "past" : o === plan.now ? "now" : ""}`, "data-drop-term": t },
+    h("header", {}, summer ? tr("Summer session") : tr("Term {n}", { n: (t % 2) + 1 }),
+      o === plan.now ? h("span", { class: "badge" }, tr("Next")) : o < plan.now ? h("span", { class: "badge done" }, tr("Done")) : summer ? h("span", { class: "badge opt" }, tr("Optional")) : null,
+      h("span", { class: `u ${over ? "over" : ""}`, title: over ? tr("Over {max} units", { max: S.max_units_per_term_warning }) : "" }, unitsLabel(units))));
+  const removeBtn = (i) => h("button", { class: "icon-btn x", type: "button", title: tr("Remove"), "aria-label": tr("Remove"), onclick: () => { colList(t).splice(i, 1); savePlan(); renderPlanner(); } }, icon("x"));
   const slotCard = (i, name, opts) => {
     const card = h("div", { class: "card placeholder" }, h("div", { class: "t" },
       h("b", {}, name),
@@ -947,12 +1042,13 @@ function termColumn(t, ctx) {
   codes.forEach((code, i) => {
     if (code.startsWith("@") && G) {
       const block = variantOf(G, plan.variant).blocks.find((b) => b.id === code.slice(1));
-      const inPlan = new Set(plan.terms.flat());
+      const inPlan = planCodes();
       col.append(slotCard(i, block?.label || code, block ? blockPool(block, ALL_CODES).filter((o) => !inPlan.has(o)).sort() : []));
       return;
     }
     if (code.startsWith("@")) {
-      col.append(slotCard(i, AI_SLOTS[code] || code, placeholderOptions(S, plan.stream === "none" && code === "@stream" ? "theory" : plan.stream, code).filter((o) => !plan.terms.flat().includes(o))));
+      const inPlan = planCodes();
+      col.append(slotCard(i, AI_SLOTS[code] || code, placeholderOptions(S, plan.stream === "none" && code === "@stream" ? "theory" : plan.stream, code).filter((o) => !inPlan.has(o))));
       return;
     }
     const c = courseOf(code);
@@ -961,7 +1057,7 @@ function termColumn(t, ctx) {
     if (prereqBad.has(code)) warnings.push(tr("Needs first: {x}", { x: prereqBad.get(code).unmet.map((a) => a.join(` ${tr("or")} `)).join("; ") }));
     if (coreqBad.has(code)) warnings.push(tr("Needs (same term or earlier): {x}", { x: coreqBad.get(code).unmet.map((a) => a.join(` ${tr("or")} `)).join("; ") }));
     if (exclBad.has(code)) warnings.push(tr("Excludes {x}: SIS allows only one", { x: exclBad.get(code) }));
-    if (usual.length && !usual.includes(termOfIndex(t))) {
+    if (usual.length && !runsIn(code, t)) {
       const when = offeredText(usual);
       warnings.push(c.offerings.runs.length >= 3 ? tr("Usually runs in {x}", { x: when }) : tr("Has only run in {x} so far", { x: when }));
     }
@@ -977,8 +1073,8 @@ function termColumn(t, ctx) {
     makeDraggable(card, { from: t, i });
     col.append(card);
   });
-  col.append(h("input", { class: "add", list: "course-options", placeholder: tr("+ Add course"), "aria-label": tr("Add a course to {term}", { term: termLong(t) }),
-    onchange: (e) => { const code = parseCode(e.target.value); if (known(code)) addToPlan(code, t); else e.target.value = ""; } }));
+  col.append(h("button", { type: "button", class: "add", "aria-haspopup": "listbox", "aria-label": tr("Add a course to {term}", { term: colLong(t) }),
+    onclick: (e) => openAddPicker(e.currentTarget, t) }, tr("+ Add course")));
   return col;
 }
 
@@ -987,6 +1083,8 @@ function renderPlanner() {
   const ai = plan.major === "ai";
   $("#plan-major").value = plan.major || "";
   $("#plan-stream").value = plan.stream;
+  $("#plan-summer").checked = !!plan.summer;
+  $("#plan-exempt").value = plan.exempt.join(",");
   for (const el of $$(".ai-only")) el.hidden = !ai;
   const variants = G?.variants || [];
   $("#plan-variant").hidden = variants.length < 2;
@@ -1017,7 +1115,8 @@ function renderPlanner() {
   for (let y = 0; y * 2 < plan.terms.length; y++) {
     const row = h("div", { class: "year-terms" });
     for (const t of [y * 2, y * 2 + 1]) if (t < plan.terms.length) row.append(termColumn(t, ctx));
-    termsEl.append(h("section", { class: "year" }, h("h3", {}, tr("Year {n}", { n: y + 1 })), row));
+    const summer = plan.summer && y < plan.summers.length ? h("div", { class: "summer-row" }, termColumn(`s${y}`, ctx)) : null;
+    termsEl.append(h("section", { class: "year" }, h("h3", {}, tr("Year {n}", { n: y + 1 })), row, summer));
   }
   renderShelf();
   renderChecks(result, G, ai);
@@ -1107,6 +1206,11 @@ function renderChecks(result, G, ai) {
     optCol.append(fit);
     if (ENROLLED.length) optCol.append(h("p", { class: "muted small" }, tr("Y1 T1 starts from your Blackboard enrolment: {x}.", { x: ENROLLED.join(", ") })));
   }
+  if (plan.summer) optCol.append(h("p", { class: `small summer-note ${result.summerOver ? "over" : ""}` },
+    tr("Summer sessions: {n} units planned; {free} units are free over the whole degree", { n: result.summerTotal ?? 0, free: SUMMER_FREE_UNITS })));
+  const moved = result.requirements.find((r) => r.group === "free")?.exemptUnits || 0;
+  if (result.exempt?.length) optCol.append(h("p", { class: "note small" },
+    tr("Exempted: {x}. They count as passed but give no units: take {n} more units of free electives instead.", { x: result.exempt.join(" + "), n: moved || result.exempt.length * 3 })));
   body.append(fixCol, reqCol, optCol.childElementCount > 1 ? optCol : null);
   strip.append(head, body);
 }
@@ -1176,7 +1280,7 @@ function renderHome() {
   root.innerHTML = "";
   const G = GS(), ai = plan.major === "ai", hasMajor = ai || !!G;
   const result = evaluatePlan();
-  const doneRes = evaluatePlan({ ...plan, terms: plan.terms.map((c, i) => (i < plan.now ? c : [])) });
+  const doneRes = evaluatePlan({ ...plan, terms: plan.terms.map((c, i) => (i < plan.now ? c : [])), summers: plan.summers.map((c, y) => (summerOrder(y) < plan.now ? c : [])) });
   const planned = plan.terms.flat().filter((c) => !c.startsWith("@")).length;
   const name = majorName();
   root.append(h("div", { class: "home-hero" }, h("div", {},

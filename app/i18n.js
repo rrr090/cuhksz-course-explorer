@@ -29,6 +29,9 @@ export function termLong(i) {
   return LANG === "zh" ? `大${YEARS_ZH[y - 1] || y} 第${n}学期` : `Year ${y}, Term ${n}`;
 }
 
+// "Year 1 Summer" / "大一 暑期": the summer session after year y + 1
+export const summerLong = (y) => (LANG === "zh" ? `大${YEARS_ZH[y] || y + 1} 暑期` : `Year ${y + 1} Summer`);
+
 // Translates the static text of a page: text nodes plus placeholder/title/aria-label.
 export function translateTree(root) {
   if (LANG === "en") return;
@@ -598,6 +601,31 @@ const ZH = {
   "Panel": "面板",
   "Search by code, title or topic…": "按课程代码、名称或主题搜索…",
   "Sections": "栏目",
+  // planner: summer sessions, English exemption, course picker
+  "Summer session": "暑期学期",
+  "Optional": "可选",
+  "None": "无",
+  "Summer sessions": "暑期学期",
+  "English exemption": "英语免修",
+  "Exempted English courses count as passed; their units are taken as free electives instead": "免修的英语课视为已修；相应学分需改修自由选修课补足",
+  "Optional summer sessions; 6 units are free over the whole degree": "可选的暑期学期；整个本科期间有 6 个免费学分",
+  "Summer sessions added: {n} units are free over the whole degree": "已添加暑期学期：整个本科期间有 {n} 个免费学分",
+  "Summer sessions hidden": "已隐藏暑期学期",
+  "removed {x} from your plan": "已从规划中移除 {x}",
+  "put {x} back in your plan": "已将 {x} 放回规划",
+  "Exemption saved": "已保存免修",
+  "No English exemption": "没有英语免修",
+  "Summers on": "含暑期",
+  "Exempt: {x}": "免修：{x}",
+  "Summer sessions have {n} units: only {free} are free over the whole degree": "暑期学期共 {n} 学分：整个本科期间只有 {free} 学分免费",
+  "Summer sessions: {n} units planned; {free} units are free over the whole degree": "暑期学期：已规划 {n} 学分；整个本科期间有 {free} 学分免费",
+  "Have run in a summer session before": "以往在暑期学期开过的课",
+  "Exempted: {x}. They count as passed but give no units: take {n} more units of free electives instead.": "免修：{x}。这些课视为已修，但不计学分：需要多修 {n} 学分的自由选修课来补足。",
+  "Fit this term: prerequisites met, usually offered then": "适合这个学期：已满足先修要求，通常在该学期开课",
+  "Type a code, title or topic": "输入课程代码、名称或主题",
+  "Already in your plan": "已在你的规划中",
+  "Replace {code}": "替换 {code}",
+  "Add a course to compare": "添加要比较的课程",
   // welcome page
   "Why": "为什么",
   "How it works": "怎么用",

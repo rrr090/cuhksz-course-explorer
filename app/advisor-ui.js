@@ -4,6 +4,7 @@
 
 import { codesIn, matchScheme, matchVariant, parseTerm, recommend } from "./advisor.js";
 import { tr } from "./i18n.js";
+import { activeSummers, exemptCodes, summerOrder } from "./rules.js";
 
 const TERM_COUNT = 12;
 const TOKEN = /^([A-Z]{2,5}\d{4}[A-Z]{0,2}|PED1[12]XX|GE[A-D])$/;
@@ -18,7 +19,8 @@ export function initAdvisor(X) {
   // ---------------------------------------------------------- defaults from the planner
   function planDone(term) {
     const p = X.getPlan();
-    return [...(p.done || []), ...p.terms.slice(0, term).flat()].filter((c) => !c.startsWith("@"));
+    const summers = activeSummers(p).filter((_, y) => summerOrder(y) < term).flat();
+    return [...(p.done || []), ...exemptCodes(p), ...p.terms.slice(0, term).flat(), ...summers].filter((c) => !c.startsWith("@"));
   }
   function fromPlanner() {
     const p = X.getPlan();
@@ -146,7 +148,7 @@ export function initAdvisor(X) {
     }
     X.ensureTerms(last.scheme);
     while (p.terms.length <= t) p.terms.push([]);
-    const inPlan = new Set(p.terms.flat());
+    const inPlan = new Set([...p.terms.flat(), ...activeSummers(p).flat(), ...exemptCodes(p)]);
     for (const c of codes) if (!inPlan.has(c)) p.terms[t].push(c);
     p.now = t;
     X.setPlan(p);

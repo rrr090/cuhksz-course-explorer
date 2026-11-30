@@ -2,11 +2,27 @@
 // and tested with `node --test app/`.
 //
 // A plan is { terms: [[code, ...], ...], done: [code, ...] }. `done` holds
-// courses already passed before term 0 (or exemptions). A requirement item is a
-// course code or an array of alternative codes (take one).
+// courses already passed before term 0. A requirement item is a course code or
+// an array of alternative codes (take one).
+//
+// Optional parts of a plan:
+//   summer: true, summers: [[code, ...], ...]  summer session after year 1, 2, ...
+//     (summer y sits between Y(y+1) T2 and the next year's T1: order 2y + 1.5)
+//   exempt: ["ENG1001", "ENG1002"]  English courses the student is exempted from (one or
+//     both). They count as passed for prerequisites and University Core but give no units:
+//     the same number of units must be taken as free electives instead.
 
 const isAlt = (item) => Array.isArray(item);
 const flat = (items) => items.flatMap((i) => (isAlt(i) ? i : [i]));
+
+// Free summer-session units over the whole degree.
+export const SUMMER_FREE_UNITS = 6;
+export const summerOrder = (y) => 2 * y + 1.5;
+export const activeSummers = (plan) => (plan.summer ? plan.summers || [] : []);
+
+// English courses a student can be exempted from.
+export const EXEMPTABLE = ["ENG1001", "ENG1002"];
+export const exemptCodes = (plan) => (plan.exempt || []).filter((c) => EXEMPTABLE.includes(c));
 
 // Real course codes that fill a generic slot, e.g. PED1123 (Yoga) -> PED11XX.
 export function canonical(scheme, code) {
@@ -24,8 +40,8 @@ export function unitsOf(scheme, code) {
 // Used for majors whose scheme is not loaded yet.
 export function checkPlan(plan, { prereqs = {}, coreqs = {}, exclusions = {}, units = {} } = {}) {
   const bare = { courses: {}, slot_patterns: {}, catalog_units: units };
-  const { term: termOf, duplicates } = indexPlan(bare, plan);
-  const termUnits = plan.terms.map((codes) => codes.filter((c) => !c.startsWith("@")).reduce((s, c) => s + unitsOf(bare, c), 0));
+  const { term: termOf, duplicates, exempt } = indexPlan(bare, plan);
+  const u = (c) => (exempt.has(c) ? 0 : unitsOf(bare, c));
   const preIssues = prereqIssues(plan, prereqs, termOf);
   const coIssues = coreqIssues(coreqs, termOf);
   const exIssues = exclusionIssues(exclusions, termOf);
@@ -34,20 +50,34 @@ export function checkPlan(plan, { prereqs = {}, coreqs = {}, exclusions = {}, un
     coreqIssues: coIssues,
     exclusionIssues: exIssues,
     duplicates,
-    termUnits,
-    totalUnits: [...termOf.keys()].reduce((s, c) => s + unitsOf(bare, c), 0),
-    unknown: [...termOf.keys()].filter((c) => !(c in units)),
+    ...termTotals(plan, u),
+    totalUnits: [...termOf.keys()].reduce((s, c) => s + u(c), 0),
+    unknown: [...termOf.keys()].filter((c) => !(c in units) && !exempt.has(c)),
+    exempt: [...exempt],
   };
 }
 
-// Map code -> earliest term index (-1 for done). Duplicates are reported,
-// except repeatable slots such as FREE, which are expanded to FREE#1, FREE#2...
+// Units per term and per summer, and whether the summers go past the free units.
+function termTotals(plan, u) {
+  const sum = (codes) => codes.filter((c) => !c.startsWith("@")).reduce((s, c) => s + u(c), 0);
+  const summerUnits = activeSummers(plan).map(sum);
+  const summerTotal = summerUnits.reduce((s, x) => s + x, 0);
+  return { termUnits: plan.terms.map(sum), summerUnits, summerTotal, summerOver: Math.max(0, summerTotal - SUMMER_FREE_UNITS) };
+}
+
+// Map code -> earliest term (-1 for done or exempt; summers have .5 orders). Duplicates are
+// reported, except repeatable slots such as FREE, which are expanded to FREE#1, FREE#2...
 function indexPlan(scheme, plan) {
   const term = new Map();
   const duplicates = [];
   const repeat = {};
   (plan.done || []).forEach((code) => term.set(canonical(scheme, code), -1));
-  plan.terms.forEach((codes, t) => {
+  const exempt = new Set(exemptCodes(plan).filter((c) => !term.has(c)));
+  exempt.forEach((code) => term.set(code, -1));
+  const columns = plan.terms.map((codes, t) => [t, codes]);
+  activeSummers(plan).forEach((codes, y) => columns.push([summerOrder(y), codes]));
+  columns.sort((a, b) => a[0] - b[0]);
+  columns.forEach(([t, codes]) => {
     for (const raw of codes) {
       if (raw.startsWith("@")) continue; // unfilled placeholder
       let code = canonical(scheme, raw);
@@ -59,7 +89,7 @@ function indexPlan(scheme, plan) {
       else term.set(code, t);
     }
   });
-  return { term, duplicates };
+  return { term, duplicates, exempt };
 }
 
 const baseCode = (code) => code.split("#")[0];
@@ -161,7 +191,11 @@ export function exclusionIssues(exclusions, termOf) {
 }
 
 export function evaluate(scheme, plan, { stream = "none", prereqs = {}, coreqs = {}, exclusions = {} } = {}) {
-  const { term: termOf, duplicates } = indexPlan(scheme, plan);
+  const { term: termOf, duplicates, exempt } = indexPlan(scheme, plan);
+  // Exempted courses fill their requirement but give no units, so the block needs that much less.
+  const original = scheme;
+  const exemptUnits = (items) => flat(items).filter((c) => exempt.has(c)).reduce((s, c) => s + unitsOf(original, c), 0);
+  if (exempt.size) scheme = { ...scheme, courses: { ...scheme.courses, ...Object.fromEntries([...exempt].filter((c) => scheme.courses[c]).map((c) => [c, { ...scheme.courses[c], units: 0 }])) } };
   const taken = new Set(termOf.keys());
   const used = new Set();
   const hashState = { used: 0, overflow: [] };
@@ -194,21 +228,25 @@ export function evaluate(scheme, plan, { stream = "none", prereqs = {}, coreqs =
     reqs.push(requirement("stream_electives", `${s.label}: electives`, s.electives_units, el, { group: "major", options: s.electives }));
   }
 
+  let movedUnits = 0; // units of exempted courses, to be taken as free electives instead
   for (const block of scheme.university_core) {
     const alloc = allocateAll(scheme, block.all, taken, used);
-    reqs.push(requirement(`core_${block.id}`, block.label, block.units, alloc, { group: "core" }));
+    const off = exemptUnits(block.all);
+    movedUnits += off;
+    reqs.push(requirement(`core_${block.id}`, block.label, block.units - off, alloc, { group: "core", ...(off ? { exemptUnits: off } : {}) }));
   }
 
   // Everything not used above is a free elective (FREE#n slots included).
-  const freeCourses = [...taken].filter((c) => !used.has(c));
+  const freeCourses = [...taken].filter((c) => !used.has(c) && !exempt.has(c));
   const freeUnits = freeCourses.reduce((s, c) => s + unitsOf(scheme, baseCode(c)), 0);
-  reqs.push(requirement("free", "Free electives", scheme.free_elective_units, { courses: freeCourses, units: freeUnits }, { group: "free" }));
+  reqs.push(requirement("free", "Free electives", scheme.free_elective_units + movedUnits, { courses: freeCourses, units: freeUnits }, { group: "free", ...(movedUnits ? { exemptUnits: movedUnits } : {}) }));
 
-  const termUnits = plan.terms.map((codes) => codes.filter((c) => !c.startsWith("@")).reduce((s, c) => s + unitsOf(scheme, c), 0));
+  const totals = termTotals(plan, (c) => unitsOf(scheme, c));
+  const termUnits = totals.termUnits;
   const totalUnits = [...taken].reduce((s, c) => s + unitsOf(scheme, baseCode(c)), 0);
   const majorUnits = reqs.filter((r) => r.group === "major").reduce((s, r) => s + r.units, 0);
   const unknown = [...taken].map(baseCode).filter((c) => !scheme.courses[c]);
-  const placeholders = plan.terms.flat().filter((c) => c.startsWith("@"));
+  const placeholders = [...plan.terms, ...activeSummers(plan)].flat().filter((c) => c.startsWith("@"));
   const issues = prereqIssues(plan, prereqs, termOf);
   const coIssues = coreqIssues(coreqs, termOf);
   const exIssues = exclusionIssues(exclusions, termOf);
@@ -224,10 +262,11 @@ export function evaluate(scheme, plan, { stream = "none", prereqs = {}, coreqs =
     hashOverflow: hashState.overflow,
     unknown,
     placeholders,
-    termUnits,
+    ...totals,
     overloadedTerms: termUnits.map((u, i) => (u > scheme.max_units_per_term_warning ? i : -1)).filter((i) => i >= 0),
     majorUnits,
     totalUnits,
+    exempt: [...exempt],
     majorComplete: majorMet,
     complete: majorMet && reqs.every((r) => r.met) && totalUnits >= scheme.total_units && issues.length + coIssues.length + exIssues.length === 0,
   };
@@ -343,7 +382,8 @@ function evalBlock(block, taken, used, units) {
   return { ...base, courses: [], units: 0, missing: [], manual: true, met: false };
 }
 
-export function evaluateCore(taken, used, units) {
+// `waived(code)`: units a slot's course would have had when the student is exempted from it.
+export function evaluateCore(taken, used, units, waived = () => 0) {
   return UNIVERSITY_CORE.map((b) => {
     const courses = [], missing = [];
     for (const slot of b.slots) {
@@ -352,7 +392,8 @@ export function evaluateCore(taken, used, units) {
       if (hit) { used.add(hit); courses.push(hit); } else missing.push(slot);
     }
     const u = courses.reduce((s, c) => s + units(c), 0);
-    return { id: `core_${b.id}`, label: b.label, needed: b.units, units: u, courses, missing: missing.map((s) => s.label), missingSlots: missing, group: "core", met: missing.length === 0 };
+    const off = courses.reduce((s, c) => s + waived(c), 0);
+    return { id: `core_${b.id}`, label: b.label, needed: b.units - off, units: u, ...(off ? { exemptUnits: off } : {}), courses, missing: missing.map((s) => s.label), missingSlots: missing, group: "core", met: missing.length === 0 };
   });
 }
 
@@ -360,14 +401,18 @@ export function evaluateCore(taken, used, units) {
 export function evaluateScheme(scheme, variantId, plan, { units = {}, unitsFn, prereqs = {}, coreqs = {}, exclusions = {}, maxTermUnits = 18 } = {}) {
   const variant = variantOf(scheme, variantId);
   const bare = { courses: {}, slot_patterns: {} };
-  const { term: termOf, duplicates } = indexPlan(bare, plan);
+  const { term: termOf, duplicates, exempt } = indexPlan(bare, plan);
   const taken = new Set(termOf.keys());
   const used = new Set();
-  const u = unitsFn || ((c) => scheme.units?.[c] ?? units[c] ?? 3);
+  const u0 = unitsFn || ((c) => scheme.units?.[c] ?? units[c] ?? 3);
+  const u = (c) => (exempt.has(c) ? 0 : u0(c));
   const requirements = variant.blocks.map((b) => evalBlock(b, taken, used, u));
-  requirements.push(...evaluateCore(taken, used, u));
-  const freeCourses = [...taken].filter((c) => !used.has(c));
-  requirements.push({ id: "free", label: "Other courses (free electives)", needed: 0, units: freeCourses.reduce((s, c) => s + u(c), 0), courses: freeCourses, missing: [], group: "free", met: true });
+  const core = evaluateCore(taken, used, u, (c) => (exempt.has(c) ? u0(c) : 0));
+  requirements.push(...core);
+  const moved = core.reduce((s, r) => s + (r.exemptUnits || 0), 0);
+  const freeCourses = [...taken].filter((c) => !used.has(c) && !exempt.has(c));
+  const freeUnits = freeCourses.reduce((s, c) => s + u(c), 0);
+  requirements.push({ id: "free", label: "Other courses (free electives)", needed: moved, units: freeUnits, courses: freeCourses, missing: [], group: "free", met: freeUnits >= moved, ...(moved ? { exemptUnits: moved } : {}) });
   const specializations = (scheme.specializations || []).map((sp) => {
     const codes = new Set(entryCodes(sp.courses));
     const hit = [...taken].filter((c) => codes.has(c));
@@ -375,7 +420,8 @@ export function evaluateScheme(scheme, variantId, plan, { units = {}, unitsFn, p
     const need = sp.min_count ?? sp.min_units;
     return { id: sp.id, label: sp.label, got, need, by: sp.min_count != null ? "courses" : "units", met: got >= need, note: sp.note };
   });
-  const termUnits = plan.terms.map((codes) => codes.filter((c) => !c.startsWith("@")).reduce((s, c) => s + u(c), 0));
+  const totals = termTotals(plan, u);
+  const termUnits = totals.termUnits;
   const major = requirements.filter((r) => r.group === "major");
   const majorUnits = major.reduce((s, r) => s + r.units, 0);
   const pre = prereqIssues(plan, prereqs, termOf), co = coreqIssues(coreqs, termOf), ex = exclusionIssues(exclusions, termOf);
@@ -384,8 +430,8 @@ export function evaluateScheme(scheme, variantId, plan, { units = {}, unitsFn, p
     scheme: scheme.id, variant: variant.id, requirements, specializations,
     prereqIssues: pre, coreqIssues: co, exclusionIssues: ex, duplicates, hashOverflow: [],
     unknown: [...taken].filter((c) => !(c in units) && !(c in (scheme.units || {})) && !isCoreCode(c)),
-    placeholders: plan.terms.flat().filter((c) => c.startsWith("@")),
-    termUnits, overloadedTerms: termUnits.map((x, i) => (x > maxTermUnits ? i : -1)).filter((i) => i >= 0),
+    placeholders: [...plan.terms, ...activeSummers(plan)].flat().filter((c) => c.startsWith("@")),
+    ...totals, exempt: [...exempt], overloadedTerms: termUnits.map((x, i) => (x > maxTermUnits ? i : -1)).filter((i) => i >= 0),
     majorUnits, majorNeeded: variant.total_units, totalUnits: [...taken].reduce((s, c) => s + u(c), 0),
     majorComplete, manual: major.filter((r) => r.manual).map((r) => r.label),
     complete: majorComplete && requirements.every((r) => r.met || r.manual) && pre.length + co.length + ex.length === 0,
@@ -397,7 +443,7 @@ export const termIndex = (label) => {
   if (!m) return -1;
   return (Number(m[1]) - 1) * 2 + (m[3] ? Number(m[3]) - 1 : 1);
 };
-export const termName = (i) => `Y${Math.floor(i / 2) + 1} T${(i % 2) + 1}`;
+export const termName = (i) => (Number.isInteger(i) ? `Y${Math.floor(i / 2) + 1} T${(i % 2) + 1}` : `Y${Math.floor(i / 2) + 1} Summer`);
 
 // Recommended pattern -> plan terms. Concrete entries take their first option;
 // "any N electives" become "@<block>" placeholders. Summer items go to T2.

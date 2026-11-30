@@ -189,3 +189,91 @@ test("checkPlan works without a study scheme and uses catalogue units", async ()
   assert.equal(r.totalUnits, 12);
   assert.deepEqual(r.unknown, []);
 });
+
+// ---------------------------------------------------------------- summer sessions and English exemption
+
+const ENG_PREREQS = { ENG1002: [["ENG1001"]], ENG2001: [["ENG1002"]], ENG2002S: [["ENG2001"]] };
+
+test("summer courses sit between T2 and the next T1 for prerequisites", async () => {
+  const { checkPlan, termName, summerOrder } = await import("./rules.js");
+  const prereqs = { CSC3100: [["CSC1001"]], CSC3001: [["CSC3100"]] };
+  const units = { CSC1001: 3, CSC3100: 3, CSC3001: 3 };
+  // CSC1001 in summer after year 1 opens CSC3100 in Y2 T1
+  const ok = checkPlan({ terms: [[], [], ["CSC3100"], []], summer: true, summers: [["CSC1001"]] }, { prereqs, units });
+  assert.deepEqual(ok.prereqIssues, []);
+  // CSC3100 in summer after year 1 is too early for CSC1001 in Y2 T1
+  const bad = checkPlan({ terms: [[], [], ["CSC1001"], []], summer: true, summers: [["CSC3100"]] }, { prereqs, units });
+  assert.deepEqual(bad.prereqIssues.map((i) => [i.code, termName(i.term)]), [["CSC3100", "Y1 Summer"]]);
+  assert.equal(summerOrder(0), 1.5);
+});
+
+test("summer units count, and more than 6 over the degree is reported", async () => {
+  const { checkPlan } = await import("./rules.js");
+  const units = { A1001: 3, A1002: 3, A1003: 3 };
+  const two = checkPlan({ terms: [["A1001"]], summer: true, summers: [["A1002"], ["A1003"]] }, { units });
+  assert.deepEqual(two.summerUnits, [3, 3]);
+  assert.equal(two.totalUnits, 9);
+  assert.equal(two.summerOver, 0);
+  const three = checkPlan({ terms: [[]], summer: true, summers: [["A1001", "A1002"], ["A1003"]] }, { units });
+  assert.equal(three.summerTotal, 9);
+  assert.equal(three.summerOver, 3);
+  // switched off: summer courses are kept but ignored
+  const off = checkPlan({ terms: [[]], summer: false, summers: [["A1001"]] }, { units });
+  assert.equal(off.totalUnits, 0);
+  assert.deepEqual(off.summerUnits, []);
+});
+
+test("English exemption: ENG1002 needs nothing more, the core is met, but no units are given", () => {
+  const plan = filledPattern("none");
+  plan.terms[0].push("CHI1000", "DAI1000", "PED11XX");
+  plan.terms[1].push("ENG1002", "GFH1000", "PED12XX");
+  plan.terms[2].push("ENG2001", "GFN1000");
+  plan.terms[3].push("ENG2002S", "GEA");
+  const before = evaluate(scheme, plan, { stream: "none", prereqs: ENG_PREREQS });
+  assert.deepEqual(before.prereqIssues.map((i) => i.code), ["ENG1002"]);
+  const after = evaluate(scheme, { ...plan, exempt: ["ENG1001"] }, { stream: "none", prereqs: ENG_PREREQS });
+  assert.deepEqual(after.prereqIssues, []);
+  const lang = req(after, "core_language");
+  assert.ok(lang.courses.includes("ENG1001"));
+  assert.equal(lang.met, true, JSON.stringify(lang));
+  assert.equal(after.totalUnits, before.totalUnits); // the exemption adds no units
+  assert.ok(!req(after, "free").courses.includes("ENG1001"));
+  assert.deepEqual(after.exempt, ["ENG1001"]);
+  // the 3 exempted units move to free electives: 12 -> 15
+  assert.equal(req(before, "free").needed, 12);
+  assert.equal(req(after, "free").needed, 15);
+  assert.equal(req(after, "free").exemptUnits, 3);
+});
+
+test("English exemption: ENG1002 alone or both; anything else is ignored", () => {
+  const plan = filledPattern("none");
+  plan.terms[0].push("CHI1000", "ENG1001", "DAI1000", "PED11XX");
+  plan.terms[2].push("ENG2001", "GFN1000");
+  plan.terms[3].push("ENG2002S");
+  const one = evaluate(scheme, { ...plan, exempt: ["ENG1002"] }, { stream: "none", prereqs: ENG_PREREQS });
+  assert.deepEqual(one.prereqIssues, []); // ENG2001 needs ENG1002: the exemption counts
+  assert.equal(req(one, "core_language").met, true);
+  const noEng = { ...plan, terms: plan.terms.map((t) => t.filter((c) => c !== "ENG1001")) };
+  const both = evaluate(scheme, { ...noEng, exempt: ["ENG1001", "ENG1002"] }, { stream: "none", prereqs: ENG_PREREQS });
+  assert.equal(req(both, "core_language").needed, 9);
+  assert.equal(req(both, "core_language").met, true);
+  assert.equal(req(both, "free").needed, 18);
+  const odd = evaluate(scheme, { ...plan, exempt: ["ENG2001", "ENG1002"] }, { stream: "none" });
+  assert.deepEqual(odd.exempt, ["ENG1002"]);
+});
+
+test("English exemption in a generic scheme fills the University Core slots", async () => {
+  const { evaluateScheme } = await import("./rules.js");
+  const tiny = { id: "x", variants: [{ id: "default", label: "x", total_units: 3, blocks: [{ id: "req", label: "Req", type: "all", courses: [["X1001"]], units: 3 }] }], units: { X1001: 3 } };
+  const plan = { terms: [["X1001", "ENG2001"], ["ENG2002S"]], done: [], exempt: ["ENG1001", "ENG1002"] };
+  const r = evaluateScheme(tiny, "default", plan, { units: { X1001: 3, ENG1001: 3, ENG1002: 3, ENG2001: 3, ENG2002S: 3 }, prereqs: ENG_PREREQS });
+  const eng = r.requirements.find((x) => x.id === "core_english");
+  assert.equal(eng.met, true);
+  assert.equal(eng.needed, 6);
+  assert.equal(eng.units, 6);
+  assert.deepEqual(r.prereqIssues, []);
+  assert.equal(r.totalUnits, 9);
+  const free = r.requirements.find((x) => x.id === "free");
+  assert.equal(free.needed, 6); // the 6 exempted units, as free electives
+  assert.equal(free.met, false);
+});

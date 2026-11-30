@@ -136,6 +136,14 @@
               <option value="business">AI for Business</option>
             </select>
             <label class="pill-label" title="Terms before this one count as done"><span>Next term</span> <select id="plan-now" class="pill"></select></label>
+            <label class="pill-label" title="Exempted English courses count as passed; their units are taken as free electives instead"><span>English exemption</span>
+              <select id="plan-exempt" class="pill">
+                <option value="">None</option>
+                <option value="ENG1001">ENG1001</option>
+                <option value="ENG1002">ENG1002</option>
+                <option value="ENG1001,ENG1002">ENG1001 + ENG1002</option>
+              </select></label>
+            <label class="pill-check" title="Optional summer sessions; 6 units are free over the whole degree"><input type="checkbox" id="plan-summer"> <span>Summer sessions</span></label>
           </div>
           <div class="bar-actions">
             <button type="button" class="ghost" id="shelf-toggle" aria-expanded="true"><svg class="ic"><use href="#i-plus"/></svg><span>Add courses</span></button>
