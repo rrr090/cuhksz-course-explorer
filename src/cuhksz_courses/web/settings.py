@@ -41,7 +41,14 @@ class Settings:
     advisor_per_user_day: int = 30
     advisor_global_day: int = 2000
     trust_proxy: bool = False             # behind Render/Koyeb: client IP from X-Forwarded-For
+    # Test login (for judges and testers): this address signs in with a fixed 6-digit code and
+    # no email is sent. Off unless COURSES_DEMO_CODE is set; keep the code out of public repos.
+    demo_email: str = "000000000@link.cuhk.edu.cn"
+    demo_code: str = ""
     secret_was_generated: bool = False
+
+    def is_demo(self, email: str) -> bool:
+        return bool(self.demo_code) and email == self.demo_email
 
     @classmethod
     def from_env(cls, root: Path) -> "Settings":
@@ -49,6 +56,7 @@ class Settings:
         env = os.environ.get
         secret = env("COURSES_SECRET", "")
         generated = not secret
+        demo_code = "".join(ch for ch in env("COURSES_DEMO_CODE", "") if ch.isdigit())
         return cls(
             root=root,
             secret=secret or secrets.token_urlsafe(32),
@@ -67,4 +75,6 @@ class Settings:
             advisor_per_user_day=int(env("COURSES_ADVISOR_PER_USER_DAY", "30")),
             advisor_global_day=int(env("COURSES_ADVISOR_GLOBAL_DAY", "2000")),
             trust_proxy=_flag("COURSES_TRUST_PROXY", False),
+            demo_email=env("COURSES_DEMO_EMAIL", "000000000@link.cuhk.edu.cn").strip().lower(),
+            demo_code=demo_code if len(demo_code) == 6 else "",
         )

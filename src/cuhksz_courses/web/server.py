@@ -77,6 +77,9 @@ def create_app(settings: Settings, catalog: Catalog | None = None, log=_log, llm
             state["search"] = adv.Search({k: v for k, v in cat.full.items() if v.get("career") == "Undergraduate"})
         return state["search"]
 
+    def quota_key(email: str, request: Request) -> str:
+        return f"{email}|{client_ip(request, settings.trust_proxy)}" if settings.is_demo(email) else email
+
     def current_user(request: Request) -> str | None:
         if not settings.auth:
             return "local@localhost"
@@ -115,20 +118,23 @@ def create_app(settings: Settings, catalog: Catalog | None = None, log=_log, llm
 
     @app.post("/api/auth/start", dependencies=[Depends(require_json)])
     def start(body: StartBody, request: Request):
-        email = auth.normalize_email(body.email, settings.allowed_domains)
+        raw = (body.email or "").strip().lower()
+        demo = settings.is_demo(raw)  # test login: fixed code, no email (shared, so no per-address limit)
+        email = raw if demo else auth.normalize_email(body.email, settings.allowed_domains)
         if not email:
             raise HTTPException(400, "Use your CUHK-SZ email (" + " or ".join("@" + d for d in settings.allowed_domains) + ").")
         ip = client_ip(request, settings.trust_proxy)
-        if not (throttle.allow(f"mail-min:{email}", 1, 60) and throttle.allow(f"mail-day:{email}", 8, 86400)
+        if not ((demo or (throttle.allow(f"mail-min:{email}", 1, 60) and throttle.allow(f"mail-day:{email}", 8, 86400)))
                 and throttle.allow(f"ip:{ip}", 30, 3600)):
             raise HTTPException(429, "Too many codes requested. Wait a minute and try again.")
-        code, token = auth.new_challenge(settings.secret, email)
-        try:
-            send_code(settings, email, code, log=log)
-        except Exception as e:  # noqa: BLE001 - report mail failures without leaking details
-            log(f"mail error for {email}: {e!r}")
-            raise HTTPException(502, "Could not send the email. Try again later.")
-        resp = JSONResponse({"sent": True, "email": email})
+        code, token = auth.new_challenge(settings.secret, email, settings.demo_code if demo else None)
+        if not demo:
+            try:
+                send_code(settings, email, code, log=log)
+            except Exception as e:  # noqa: BLE001 - report mail failures without leaking details
+                log(f"mail error for {email}: {e!r}")
+                raise HTTPException(502, "Could not send the email. Try again later.")
+        resp = JSONResponse({"sent": not demo, "email": email, **({"demo": True} if demo else {})})
         cookie(resp, auth.CHALLENGE_COOKIE, token, auth.CODE_MINUTES * 60)
         return resp
 
@@ -154,8 +160,9 @@ def create_app(settings: Settings, catalog: Catalog | None = None, log=_log, llm
         return resp
 
     @app.get("/api/me")
-    def me(email: str = Depends(require_user)):
-        return {"email": email, "auth": settings.auth, "advisor": llm is not None, "advisor_left": limits.left(email) if llm else 0}
+    def me(request: Request, email: str = Depends(require_user)):
+        return {"email": email, "auth": settings.auth, "advisor": llm is not None, "advisor_left": limits.left(quota_key(email, request)) if llm else 0,
+                **({"demo": True} if settings.is_demo(email) else {})}
 
     # ------------------------------------------------------------ data (login required)
 
@@ -186,7 +193,7 @@ def create_app(settings: Settings, catalog: Catalog | None = None, log=_log, llm
         return s
 
     @app.get("/api/search")
-    def search(q: str = "", limit: int = 40, smart: bool = False, email: str = Depends(require_user)):
+    def search(request: Request, q: str = "", limit: int = 40, smart: bool = False, email: str = Depends(require_user)):
         q, limit = q[:200], max(1, min(limit, 200))
         if not smart or not q.strip():
             return {"q": q, "hits": [{"code": c, "score": sc} for c, sc in get_search().query(q, limit=limit)]}
@@ -197,7 +204,7 @@ def create_app(settings: Settings, catalog: Catalog | None = None, log=_log, llm
         if expansion is None:
             if llm is None:
                 note = "Smart search is not configured on this server; showing plain search."
-            elif not search_limits.take(email):
+            elif not search_limits.take(quota_key(email, request)):
                 note = "You have used today's smart searches; showing plain search."
             else:
                 try:
@@ -242,14 +249,14 @@ def create_app(settings: Settings, catalog: Catalog | None = None, log=_log, llm
         return out
 
     @app.post("/api/advisor/refine", dependencies=[Depends(require_json)])
-    def advisor_refine(body: AdvisorBody, email: str = Depends(require_user)):
-        return advisor_call(email, body, lambda ctx, cands: adv.refine(llm, ctx, cands, get_catalog()))
+    def advisor_refine(body: AdvisorBody, request: Request, email: str = Depends(require_user)):
+        return advisor_call(quota_key(email, request), body, lambda ctx, cands: adv.refine(llm, ctx, cands, get_catalog()))
 
     @app.post("/api/advisor/chat", dependencies=[Depends(require_json)])
-    def advisor_chat(body: AdvisorBody, email: str = Depends(require_user)):
+    def advisor_chat(body: AdvisorBody, request: Request, email: str = Depends(require_user)):
         if not body.messages:
             raise HTTPException(400, "No message.")
-        return advisor_call(email, body, lambda ctx, cands: adv.chat(llm, body.messages, ctx, cands, get_catalog(), get_search()))
+        return advisor_call(quota_key(email, request), body, lambda ctx, cands: adv.chat(llm, body.messages, ctx, cands, get_catalog(), get_search()))
 
     @app.get("/api/ai")
     def ai_data(_: str = Depends(require_user)):

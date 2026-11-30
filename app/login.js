@@ -23,12 +23,14 @@ $("#step-email").addEventListener("submit", async (e) => {
   btn.disabled = true;
   msg(tr("Sending…"), false);
   try {
-    const { email } = await post("/api/auth/start", { email: $("#email").value });
+    const { email, demo } = await post("/api/auth/start", { email: $("#email").value });
     $("#sent-to").textContent = email;
+    $("#code-sent").hidden = !!demo;
+    $("#code-demo").hidden = !demo;
     $("#step-email").hidden = true;
     $("#step-code").hidden = false;
     $("#code").focus();
-    msg(tr("Check your inbox (and the junk folder)."), false);
+    msg(demo ? "" : tr("Check your inbox (and the junk folder)."), false);
   } catch (err) {
     msg(err.message);
   } finally {

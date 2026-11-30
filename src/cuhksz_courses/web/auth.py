@@ -69,9 +69,9 @@ def code_hash(secret: str, email: str, nonce: str, code: str) -> str:
     return hmac.new(secret.encode(), f"{email}|{nonce}|{code}".encode(), hashlib.sha256).hexdigest()
 
 
-def new_challenge(secret: str, email: str) -> tuple[str, str]:
-    """(code to email, challenge token for the cookie)"""
-    code = f"{secrets.randbelow(10**6):06d}"
+def new_challenge(secret: str, email: str, code: str | None = None) -> tuple[str, str]:
+    """(code to email, challenge token for the cookie); `code` fixes it (the test login)"""
+    code = code or f"{secrets.randbelow(10**6):06d}"
     nonce = secrets.token_urlsafe(12)
     token = sign({"email": email, "nonce": nonce, "h": code_hash(secret, email, nonce, code),
                   "exp": int(time.time()) + CODE_MINUTES * 60}, secret, "challenge")

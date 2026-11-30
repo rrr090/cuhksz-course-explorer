@@ -111,6 +111,26 @@ def test_code_requests_are_throttled(root):
     assert c.post("/api/auth/start", json={"email": "s@link.cuhk.edu.cn"}).status_code == 429
 
 
+def test_test_login_needs_no_email(root):
+    c, logs = make(root, demo_code="482913")
+    for _ in range(3):  # shared account: no per-address throttle
+        r = c.post("/api/auth/start", json={"email": " 000000000@LINK.cuhk.edu.cn "})
+        assert r.status_code == 200 and r.json() == {"sent": False, "email": "000000000@link.cuhk.edu.cn", "demo": True}
+    assert logs == []  # no email sent
+    assert c.post("/api/auth/verify", json={"code": "111111"}).status_code == 400
+    assert c.post("/api/auth/verify", json={"code": "482 913"}).status_code == 200
+    me = c.get("/api/me").json()
+    assert me["email"] == "000000000@link.cuhk.edu.cn" and me["demo"] is True
+    assert c.get("/api/catalog").status_code == 200
+
+
+def test_test_login_is_off_without_a_code(root):
+    c, logs = make(root)
+    assert c.post("/api/auth/start", json={"email": "000000000@link.cuhk.edu.cn"}).json()["sent"] is True
+    assert re.search(r"\d{6}", logs[-1])  # an ordinary emailed code
+    assert Settings(root=root, demo_code="").is_demo("000000000@link.cuhk.edu.cn") is False
+
+
 def test_json_required_for_posts(root):
     c, _ = make(root)
     r = c.post("/api/auth/start", content="email=s@link.cuhk.edu.cn", headers={"content-type": "application/x-www-form-urlencoded"})

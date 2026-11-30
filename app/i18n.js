@@ -548,6 +548,7 @@ const ZH = {
   "A student project, not an official university service. Course data comes from the SIS course catalogue and may be out of date: always check SIS before you enrol.": "这是学生项目，不是学校官方服务。课程数据来自 SIS 课程目录，可能不是最新的，选课前请务必在 SIS 上核对。",
   "Sending…": "正在发送…",
   "Check your inbox (and the junk folder).": "请查收邮件（也看看垃圾邮件）。",
+  "Test account: enter the 6-digit test code you were given. No email is sent.": "测试账号：请输入你拿到的 6 位测试验证码，不会发送邮件。",
 
   // planner summary strip
   "Plan summary": "规划概览",

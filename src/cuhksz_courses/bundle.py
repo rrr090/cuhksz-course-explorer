@@ -75,6 +75,7 @@ university-internal: keep the repository / image **private**.
 | `COURSES_SECRET` | yes | long random string; signs login codes and sessions (`python -c "import secrets; print(secrets.token_urlsafe(48))"`) |
 | `COURSES_MAIL` | yes | `brevo` (HTTP API, works on hosts that block SMTP) or `smtp` |
 | `COURSES_MAIL_FROM` | yes | sender address verified at the mail provider |
+| `COURSES_DEMO_CODE` | no | 6 digits: the test login (`COURSES_DEMO_EMAIL`, default `000000000@link.cuhk.edu.cn`) signs in with this code and no email. Baked into the Dockerfile when set in the local `.env` at bundle time |
 | `BREVO_API_KEY` | with brevo | Brevo API key |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | with smtp | SMTP login |
 | `DEEPSEEK_API_KEY` | optional | turns on the AI review and AI chat; without it the rule-based advisor still works |
@@ -146,7 +147,12 @@ def build(root: Path, out: Path) -> Path:
     for f in (root / "data" / "schemes").glob("*.json"):
         _copy(f, out / "data" / "schemes" / f.name)
 
-    (out / "Dockerfile").write_text(DOCKERFILE, encoding="utf-8")
+    from cuhksz_courses.web.settings import Settings
+    demo = Settings.from_env(root)  # reads the local .env
+    dockerfile = DOCKERFILE
+    if demo.demo_code:  # test login, only in this private bundle (a Render env var overrides it)
+        dockerfile = dockerfile.replace("PORT=8000\n", f"PORT=8000 COURSES_DEMO_EMAIL={demo.demo_email} COURSES_DEMO_CODE={demo.demo_code}\n", 1)
+    (out / "Dockerfile").write_text(dockerfile, encoding="utf-8")
     (out / ".dockerignore").write_text(DOCKERIGNORE, encoding="utf-8")
     (out / ".gitignore").write_text(GITIGNORE, encoding="utf-8")
     (out / "DEPLOY.md").write_text(DEPLOY_MD, encoding="utf-8")
