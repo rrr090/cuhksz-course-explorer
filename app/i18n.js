@@ -787,4 +787,14 @@ const ZH = {
   "Start your plan in about a minute.": "大约一分钟就能开始你的规划。",
   "A student project, not an official CUHK-Shenzhen service. No university logo or material is used.": "本项目为学生个人作品，并非香港中文大学（深圳）官方服务，未使用任何大学标志或材料。",
   "What is this site?": "这个网站是做什么的？",
+  // My plan on one flat screen
+  "Add a course…": "添加课程…",
+  "Choose a course ({n} options)": "选一门课（{n} 个选项）",
+  "Export": "导出",
+  "Import": "导入",
+  "Progress and requirements": "进度与毕业要求",
+  // AI-generated course profiles
+  "AI-generated": "由 AI 生成",
+  "Written by AI from the library course guides and general subject knowledge, not from SIS. Check the real syllabus.": "由 AI 根据图书馆课程指南和学科常识撰写，并非来自 SIS。请以实际教学大纲为准。",
+  "Your 4-year plan on one screen. Set your major at the top, press \"Fill recommended plan\", then drag courses between terms. Progress and problems are always on the right.": "一屏看完四年规划。先在顶部选专业，点击“填入推荐规划”，再在学期之间拖动课程。进度和问题始终显示在右侧。",
 };

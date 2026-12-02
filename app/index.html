@@ -128,61 +128,43 @@
       <!-- Insights: prerequisite map, assessment and workload, topic overlap (insights.js) -->
       <section id="view-insights" class="view page"><div class="page-inner wide" id="insights"></div></section>
 
-      <!-- Planner -->
+      <!-- Planner: one flat screen. Every setting and action is visible; nothing opens a further layer. -->
       <section id="view-planner" class="view">
-        <div class="planner-bar">
+        <div class="pl-top">
           <h1>My plan</h1>
-          <button type="button" class="plan-setup-btn" id="plan-setup-toggle" aria-expanded="false" aria-controls="plan-fields"><span id="plan-setup-text"></span><svg class="ic"><use href="#i-chevron"/></svg></button>
-          <div class="bar-fields" id="plan-fields" hidden>
-            <select id="plan-major" class="pill" aria-label="Major"></select>
-            <select id="plan-variant" class="pill" aria-label="Stream" hidden></select>
-            <select id="plan-stream" class="pill ai-only" aria-label="Stream">
-              <option value="none">No stream</option>
-              <option value="theory">AI Theory and Technology</option>
-              <option value="embodied">Embodied AI</option>
-              <option value="science">AI for Science</option>
-              <option value="business">AI for Business</option>
-            </select>
-            <label class="pill-label" title="Terms before this one count as done"><span>Next term</span> <select id="plan-now" class="pill"></select></label>
-            <label class="pill-label" title="Exempted English courses count as passed; their units are taken as free electives instead"><span>English exemption</span>
-              <select id="plan-exempt" class="pill">
+          <div class="pl-settings">
+            <label class="pl-field"><span>Major</span><select id="plan-major"></select></label>
+            <label class="pl-field" id="plan-variant-wrap" hidden><span id="plan-variant-label">Stream</span><select id="plan-variant"></select></label>
+            <label class="pl-field ai-only"><span>Stream</span>
+              <select id="plan-stream">
+                <option value="none">No stream</option>
+                <option value="theory">AI Theory and Technology</option>
+                <option value="embodied">Embodied AI</option>
+                <option value="science">AI for Science</option>
+                <option value="business">AI for Business</option>
+              </select></label>
+            <label class="pl-field" title="Terms before this one count as done"><span>Next term</span><select id="plan-now"></select></label>
+            <label class="pl-field" title="Exempted English courses count as passed; their units are taken as free electives instead"><span>English exemption</span>
+              <select id="plan-exempt">
                 <option value="">None</option>
                 <option value="ENG1001">ENG1001</option>
                 <option value="ENG1002">ENG1002</option>
                 <option value="ENG1001,ENG1002">ENG1001 + ENG1002</option>
               </select></label>
-            <label class="pill-check" title="Optional summer sessions; 6 units are free over the whole degree"><input type="checkbox" id="plan-summer"> <span>Summer sessions</span></label>
+            <label class="pl-field pl-switch" title="Optional summer sessions; 6 units are free over the whole degree"><span>Summer sessions</span><span class="sw"><input type="checkbox" id="plan-summer"><i></i></span></label>
           </div>
-          <div class="bar-actions">
-            <button type="button" class="ghost" id="shelf-toggle" aria-expanded="true"><svg class="ic"><use href="#i-plus"/></svg><span>Add courses</span></button>
-            <button type="button" id="plan-pattern" title="Adds the official recommended courses for your major plus the University Core"><svg class="ic"><use href="#i-sparkle"/></svg><span>Fill recommended plan</span></button>
-            <details class="pop menu">
-              <summary class="ghost button" aria-label="More"><svg class="ic"><use href="#i-dots"/></svg></summary>
-              <div class="pop-body menu-body">
-                <button class="ghost" type="button" id="plan-refill" hidden>Refill with recommended plan</button>
-                <button class="ghost" type="button" id="plan-core">Add University Core only</button>
-                <button class="ghost" type="button" id="plan-export">Export plan</button>
-                <label class="ghost button">Import plan <input id="plan-import" type="file" accept="application/json" hidden></label>
-                <button class="ghost danger" type="button" id="plan-clear">Clear plan</button>
-              </div>
-            </details>
+          <div class="pl-actions">
+            <button type="button" id="plan-pattern" title="Adds the official recommended courses for your major plus the University Core"><svg class="ic"><use href="#i-sparkle"/></svg><span id="plan-pattern-text">Fill recommended plan</span></button>
+            <button class="ghost" type="button" id="plan-core">Add University Core</button>
+            <span class="pl-gap"></span>
+            <button class="link" type="button" id="plan-export">Export</button>
+            <label class="link button">Import <input id="plan-import" type="file" accept="application/json" hidden></label>
+            <button class="link danger" type="button" id="plan-clear">Clear plan</button>
           </div>
         </div>
-        <section class="plan-strip" id="plan-strip" aria-label="Plan summary"></section>
-        <div class="planner">
-          <aside class="shelf" id="shelf">
-            <div class="seg" role="tablist">
-              <button type="button" role="tab" data-shelf="search" aria-selected="true">Search</button>
-              <button type="button" role="tab" data-shelf="saved" aria-selected="false">Saved</button>
-            </div>
-            <div class="search-box small">
-              <svg class="ic"><use href="#i-search"/></svg>
-              <input id="shelf-search" type="search" placeholder="Search to add…" aria-label="Search courses to add">
-            </div>
-            <p class="muted small shelf-hint" id="shelf-hint">Drag a course into a term, or press +.</p>
-            <ol class="shelf-list" id="shelf-list"></ol>
-          </aside>
+        <div class="pl-body">
           <div class="terms" id="terms"></div>
+          <aside class="pl-side" id="plan-side" aria-label="Progress and requirements"></aside>
         </div>
       </section>
 

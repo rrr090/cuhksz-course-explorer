@@ -140,7 +140,6 @@ function toggleSave(code) {
   savedCount();
   toast(on ? tr("Saved {code}", { code }) : tr("Removed {code} from saved", { code }));
   if (current.view === "saved") renderSaved();
-  if (current.view === "planner" && shelfMode === "saved") renderShelf();
 }
 savedCount();
 function heartBtn(code, { withLabel = false } = {}) {
@@ -309,42 +308,63 @@ function searchAll(words) {
 }
 // Elective slot: a slot can accept 70+ courses. Order: prerequisites met by that term, then runs
 // in this term, then not a catch-all course, then lower level.
-function openSlotPicker(anchor, t, i, name, opts) {
+function slotRanked(t, opts) {
   const before = codesBefore(t);
-  const unmet = (c) => unmetPrereqs(c, before);
   const generic = (c) => /independent study|special topics|directed (study|reading)/i.test(titleOf(c) || "");
-  const score = (c) => (unmet(c).length ? 4 : 0) + (runsIn(c, t) ? 0 : 2) + (generic(c) ? 1 : 0);
-  const ranked = [...opts].sort((a, b) => score(a) - score(b) || (CAT[a]?.level || 0) - (CAT[b]?.level || 0) || a.localeCompare(b));
-  openCoursePicker(anchor, { title: name, ranked, placeholder: tr("Search {n} courses", { n: opts.length }),
-    search: (words) => ranked.filter((c) => { const s = `${c} ${titleOf(c) || ""}`.toLowerCase(); return words.every((w) => s.includes(w)); }),
-    onPick: (code) => { colList(t)[i] = code; savePlan(); renderPlanner(); },
-    noteFor: (c) => { const miss = unmet(c); return miss.length ? { text: needsText(miss) } : null; } });
+  const score = (c) => (unmetPrereqs(c, before).length ? 4 : 0) + (runsIn(c, t) ? 0 : 2) + (generic(c) ? 1 : 0);
+  return [...opts].sort((a, b) => score(a) - score(b) || (CAT[a]?.level || 0) - (CAT[b]?.level || 0) || a.localeCompare(b));
 }
-// "+ Add course" in a term: courses of your major that fit this term first, then search everything.
-function openAddPicker(anchor, k) {
+// Adding to a term: courses of your major that fit this term first (shown on focus), then search everything.
+function addCandidates(k) {
   const before = codesBefore(k), have = planCodes(), summer = isSummerKey(k);
   const unmet = (c) => unmetPrereqs(c, before);
   // Few courses run in summer: there, suggest only those that have run in a summer session before.
   const fitsThen = (c) => (summer ? (courseOf(c)?.offerings?.usual_terms || []).includes(3) : runsIn(c, k));
   const fits = Object.keys(majorBlocks()).filter((c) => CAT[c] && !covered(c) && !unmet(c).length && fitsThen(c))
     .sort((a, b) => (CAT[a].level || 0) - (CAT[b].level || 0) || a.localeCompare(b));
-  openCoursePicker(anchor, { title: tr("Add to {term}", { term: colLong(k) }), ranked: fits, search: searchAll,
-    caption: summer ? tr("Have run in a summer session before") : tr("Fit this term: prerequisites met, usually offered then"), emptyHint: tr("Type a code, title or topic"),
-    onPick: (code) => addToPlan(code, k),
-    noteFor: (c) => {
-      if (have.has(c)) return { kind: "muted", text: tr("Already in your plan") };
-      const miss = unmet(c);
-      if (miss.length) return { text: needsText(miss) };
-      const usual = courseOf(c)?.offerings?.usual_terms || [];
-      return usual.length && !runsIn(c, k) ? { text: tr("Usually runs in {x}", { x: offeredText(usual) }) } : null;
-    } });
+  const note = (c) => {
+    if (have.has(c)) return { kind: "muted", text: tr("Already in your plan") };
+    const miss = unmet(c);
+    if (miss.length) return { text: needsText(miss) };
+    const usual = courseOf(c)?.offerings?.usual_terms || [];
+    return usual.length && !runsIn(c, k) ? { text: tr("Usually runs in {x}", { x: offeredText(usual) }) } : null;
+  };
+  return { fits, note, caption: summer ? tr("Have run in a summer session before") : tr("Fit this term: prerequisites met, usually offered then") };
+}
+// The add box at the bottom of every term: type, and the matches show right under it, inside the term.
+function addBox(k) {
+  const input = h("input", { type: "search", class: "add-input", placeholder: tr("Add a course…"), "aria-label": tr("Add a course to {term}", { term: colLong(k) }), autocomplete: "off" });
+  const list = h("div", { class: "add-results", role: "listbox", hidden: true });
+  function draw() {
+    const words = searchWords(input.value);
+    const { fits, note, caption } = addCandidates(k);
+    const hits = (words.length ? searchAll(words) : fits).slice(0, words.length ? 8 : 5);
+    list.replaceChildren(...[
+      !words.length && hits.length ? h("p", { class: "slot-caption" }, caption) : null,
+      ...hits.map((code) => {
+        const n = note(code);
+        return h("button", { type: "button", role: "option", class: `slot-opt ${n?.kind === "muted" ? "in-plan" : ""}`, onpointerdown: (e) => e.preventDefault(), onclick: () => addToPlan(code, k) },
+          h("span", { class: "slot-opt-code" }, code), h("span", { class: "slot-opt-title" }, titleOf(code) || ""),
+          n ? h("span", { class: `slot-opt-note ${n.kind || "warn"}` }, n.text) : null);
+      }),
+      hits.length ? null : h("p", { class: "muted small slot-more" }, words.length ? tr("No courses found") : tr("Type a code, title or topic"))].filter(Boolean));
+    list.hidden = false;
+  }
+  input.addEventListener("focus", draw);
+  input.addEventListener("input", draw);
+  input.addEventListener("blur", () => { list.hidden = true; });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); list.querySelector(".slot-opt:not(.in-plan)")?.click(); }
+    else if (e.key === "Escape") { input.value = ""; input.blur(); }
+  });
+  return h("div", { class: "add-inline" }, icon("search"), input, list);
 }
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeTermMenu(); closeMenus(); } });
 // "/" jumps to search: the shelf search in My plan, the course search everywhere else.
 document.addEventListener("keydown", (e) => {
   if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || e.target.closest?.("input, textarea, select, [contenteditable]")) return;
   e.preventDefault();
-  if (current.view === "planner") { if (!shelfOpen) $("#shelf-toggle").click(); $("#shelf-search").focus(); return; }
+  if (current.view === "planner") { $(".term.now .add-input, .add-input")?.focus(); return; }
   if (current.view !== "catalogue") showView("catalogue");
   setTimeout(() => $("#cat-search").focus(), 30);
 });
@@ -422,7 +442,7 @@ function courseCard(code, have, blockOf = {}) {
     onclick: () => openCourse(code), onkeydown: (e) => { if (e.key === "Enter" && e.target === card) openCourse(code); } },
     h("div", { class: "ccard-top" }, h("span", { class: "ccard-code", title: c.subject_name || "" }, code), heartBtn(code)),
     h("h3", {}, titleOf(code) || code),
-    h("p", { class: "ccard-desc" }, c.desc || a?.sis?.description || a?.profile?.summary || tr("No description in SIS.")),
+    h("p", { class: "ccard-desc" }, descWithMark(c, a) || tr("No description in SIS.")),
     h("p", { class: "ccard-meta" }, units != null ? unitsLabel(units) : null, forMajor ? [" · ", h("b", { title: tr("Counts toward: {x}", { x: forMajor }) }, forMajor)] : null),
     h("div", { class: "ccard-foot" },
       h("span", { class: `status ${st.kind}`, title: st.text }, h("i", { class: "sdot" }), h("span", {}, short)),
@@ -494,6 +514,15 @@ $("#cat-reset").addEventListener("click", () => {
   catReset();
 });
 $("#cat-more").addEventListener("click", () => { catShown += 48; renderCatalogue(); });
+
+// ---------- AI-generated data: marked with an asterisk ----------
+// Course profiles (summary, topics, intensity, helpful background, preparation tips) were written by AI from the
+// library guides and general subject knowledge, not taken from SIS. Every place that shows them carries this mark.
+const AI_NOTE = () => tr("Written by AI from the library course guides and general subject knowledge, not from SIS. Check the real syllabus.");
+const aiMark = () => h("sup", { class: "ai-mark", title: AI_NOTE(), "aria-label": tr("AI-generated") }, "*");
+const aiFoot = () => h("p", { class: "ai-foot" }, h("span", { class: "ai-mark" }, "*"), " ", AI_NOTE());
+// A description from SIS, or else the AI summary with its mark.
+const descWithMark = (c, a) => (c?.desc || a?.sis?.description) || (a?.profile?.summary ? [a.profile.summary, aiMark()] : null);
 
 // ---------- course page ----------
 function prereqChips(list, caption) {
@@ -592,38 +621,38 @@ async function renderCoursePage(code) {
     section(tr("About this course"),
       sis?.description ? h("p", {}, sis.description) : null,
       sis?.description_zh ? h("details", {}, h("summary", {}, "中文简介"), h("p", { style: "margin-top:8px" }, sis.description_zh)) : null,
-      p.summary && !sis?.description ? h("p", {}, p.summary) : null,
+      p.summary && !sis?.description ? h("p", {}, p.summary, aiMark()) : null,
       a?.guide?.title_mismatch ? h("p", { class: "note" }, tr("The library guide for this code has a different title (\"{x}\"), so treat it as a hint.", { x: a.guide.listed_title })) : null,
       !p.summary && !sis?.description ? h("p", { class: "muted" }, tr("No description in SIS.")) : null,
       a?.guide?.url ? h("p", { class: "small" }, h("a", { href: a.guide.url, target: "_blank", rel: "noopener" }, tr("Library course guide"), " ↗")) : null),
-    section(tr("Topics"), p.topics?.length ? h("div", { class: "chips" }, p.topics.map((x) => h("span", { class: "chip" }, x))) : null),
+    section([tr("Topics"), aiMark()], p.topics?.length ? h("div", { class: "chips" }, p.topics.map((x) => h("span", { class: "chip" }, x))) : null),
     section(tr("Prerequisites"),
       ...prereqChips(groupChips(groups), tr("Needed first (official SIS rule, checked by the planner):")),
       sis && !groups.length ? h("p", { class: "muted" }, tr("SIS lists no prerequisite.")) : null,
       !sis ? h("p", { class: "muted" }, tr("SIS does not list this course yet, so there is no prerequisite data.")) : null,
       ...(sis?.coreq?.length ? prereqChips(groupChips(sis.coreq), tr("Corequisite (same term or earlier):")) : []),
       ...(sis?.exclusion?.length ? prereqChips(sis.exclusion.map((k) => ({ code: k, kind: "official", note: "" })), tr("Excluded (SIS allows only one of these with this course):")) : []),
-      ...prereqChips(recommended, tr("Helpful background (not checked):")),
+      ...prereqChips(recommended, [tr("Helpful background (not checked):"), aiMark()]),
       sis?.requirement ? h("details", { style: "margin-top:10px" }, h("summary", {}, tr("SIS wording")), h("pre", { class: "small", style: "white-space:pre-wrap" }, sis.requirement),
         sis.check?.length ? h("p", { class: "note" }, tr("Parsed with doubts: {x}", { x: sis.check.join("; ") })) : null) : null,
       sis?.notes?.length ? h("p", { class: "muted small" }, sis.notes.join(" ")) : null,
       sis?.overridden?.length ? h("p", { class: "note" }, sis.overridden.join(". ")) : null),
     section(tr("Opens the way to"), unlocks.length ? h("div", { class: "chips" }, unlocks.slice(0, 40).map((k) => h("a", { class: "chip link", href: `#/course/${encodeURIComponent(k)}` }, k))) : null),
     section(tr("What it's like"),
-      p.intensity ? [h("p", { class: "sub-label" }, tr("Intensity (1-5)")), ...Object.entries(p.intensity).map(([k, v]) => h("div", { class: "bar" }, k, h("div", {}, h("i", { style: `width:${(v / 5) * 100}%` })), v))] : null,
+      p.intensity ? [h("p", { class: "sub-label" }, tr("Intensity (1-5)"), aiMark()), ...Object.entries(p.intensity).map(([k, v]) => h("div", { class: "bar" }, k, h("div", {}, h("i", { style: `width:${(v / 5) * 100}%` })), v))] : null,
       assessment.length ? [h("p", { class: "sub-label" }, tr("Assessment")), assessmentBar(assessment)] : null,
       o.hours_per_week?.length ? [h("p", { class: "sub-label" }, tr("Workload")), h("p", { class: "small" }, o.hours_per_week.map((x) => tr("{a}: {n} h/week", { a: x.activity, n: x.hours })).join(" · "))] : null),
     sis ? section(tr("Across the catalogue"), INSIGHTS.courseExtras(code)) : null,
     section(tr("Weekly plan"), o.teaching_plan?.length ? h("details", {}, h("summary", {}, tr("Show {n} weeks", { n: o.teaching_plan.length })), h("ol", { class: "small" }, o.teaching_plan.map((w) => h("li", {}, w.topic || w.week)))) : null),
     section(tr("Learning outcomes"), o.learning_outcomes ? h("details", {}, h("summary", {}, tr("Show")), h("p", { class: "small", style: "white-space:pre-wrap; margin-top:8px" }, o.learning_outcomes)) : null),
-    section(tr("How to prepare"), p.prep?.before?.length ? h("ul", {}, p.prep.before.map((x) => h("li", {}, x))) : null,
+    section([tr("How to prepare"), aiMark()], p.prep?.before?.length ? h("ul", {}, p.prep.before.map((x) => h("li", {}, x))) : null,
       p.prep?.resources?.length ? h("ul", {}, p.prep.resources.map((r) => h("li", {}, r.url ? h("a", { href: r.url, target: "_blank", rel: "noopener" }, r.title) : r.title, r.note ? h("span", { class: "muted" }, ` — ${r.note}`) : null))) : null),
     section(tr("Books"), books.length ? h("ul", { class: "books" }, books) : null),
     section(tr("Your materials"), a?.materials?.length ? h("ul", { class: "small" }, a.materials.map((m) => h("li", {}, m.source.startsWith("bb:") ? m.source.slice(3) : h("a", { href: `../${m.source}`, target: "_blank" }, m.source.replace(`materials/${code}/`, "")), h("span", { class: "muted" }, ` ${m.kind}${m.pages ? `, ${m.pages} p.` : ""}`)))) : null),
-    section(tr("Similar courses"), similar.length ? h("div", { class: "chips" }, similar.slice(0, 8).map(([k, w]) => h("a", { class: "chip link", href: `#/course/${encodeURIComponent(k)}` }, `${k} · ${Math.round(w * 100)}%`))) : null),
+    section([tr("Similar courses"), aiMark()], similar.length ? h("div", { class: "chips" }, similar.slice(0, 8).map(([k, w]) => h("a", { class: "chip link", href: `#/course/${encodeURIComponent(k)}` }, `${k} · ${Math.round(w * 100)}%`))) : null),
     section(tr("Links"), p.links?.length ? h("ul", {}, p.links.map((l) => h("li", {}, h("a", { href: l.url, target: "_blank", rel: "noopener" }, l.title)))) : null),
     cat && !sis?.outline ? h("p", { class: "note" }, tr("No course outline in SIS.")) : null,
-    p.confidence ? h("p", { class: "note" }, tr("Profile confidence: {x}.", { x: p.confidence }), " ", p.reviewed ? tr("Reviewed.") : tr("Not reviewed yet: check against the real syllabus.")) : null);
+    a?.profile && !p.reviewed ? aiFoot() : null);
 
   root.replaceChildren(crumb, hero, h("div", { class: "course-layout" }, main, side));
 }
@@ -677,15 +706,15 @@ function renderCompare() {
     [tr("School"), (c) => cat(c).school || ""],
     [tr("Counts toward (AI)"), (c) => h("div", { class: "chips" }, (C[c]?.roles || []).map((r) => h("span", { class: "chip" }, r.label)))],
     [tr("Usually offered"), (c) => { const o = C[c]?.offerings; if (!C[c]) return h("span", { class: "muted" }, tr("unknown")); return !o?.runs.length ? h("span", { class: "muted" }, tr("Not run yet")) : `${offeredText(o.usual_terms)} (${tr("last")} ${o.latest})`; }],
-    [tr("Topics"), (c) => h("div", { class: "chips" }, (prof(c).topics || []).map((t) => h("span", { class: `chip ${topicCount[t] > 1 ? "shared" : ""}` }, t)))],
-    [tr("Intensity"), (c) => (prof(c).intensity ? Object.entries(prof(c).intensity).map(([k, v]) => h("div", { class: "bar" }, k, h("div", {}, h("i", { style: `width:${v * 20}%` })), v)) : "")],
+    [[tr("Topics"), aiMark()], (c) => h("div", { class: "chips" }, (prof(c).topics || []).map((t) => h("span", { class: `chip ${topicCount[t] > 1 ? "shared" : ""}` }, t)))],
+    [[tr("Intensity"), aiMark()], (c) => (prof(c).intensity ? Object.entries(prof(c).intensity).map(([k, v]) => h("div", { class: "bar" }, k, h("div", {}, h("i", { style: `width:${v * 20}%` })), v)) : "")],
     [tr("Prerequisites"), (c) => (PREREQS[c] || []).length
       ? h("span", {}, PREREQS[c].map((g, i) => [i ? "; " : null, g.map((x, j) => [j ? ` ${tr("or")} ` : null, courseLink(x)])]).flat(Infinity))
       : h("span", { class: "muted" }, tr("none"))],
-    [tr("Helpful background"), (c) => (prof(c).prereqs || []).filter((x) => x.kind === "recommended").flatMap((x, i) => [i ? ", " : null, courseLink(x.code)]).filter(Boolean)],
+    [[tr("Helpful background"), aiMark()], (c) => (prof(c).prereqs || []).filter((x) => x.kind === "recommended").flatMap((x, i) => [i ? ", " : null, courseLink(x.code)]).filter(Boolean)],
     [tr("Assessment"), (c) => (prof(c).assessment || []).map((a) => `${a.item} ${a.weight}`).join(" · ")],
-    [tr("Description"), (c) => C[c]?.sis?.description || prof(c).summary || cat(c).desc || h("span", { class: "muted" }, tr("none yet"))],
-    [tr("Prepare by"), (c) => ((prof(c).prep?.before) || []).join("; ")],
+    [tr("Description"), (c) => C[c]?.sis?.description || cat(c).desc || (prof(c).summary ? [prof(c).summary, aiMark()] : h("span", { class: "muted" }, tr("none yet")))],
+    [[tr("Prepare by"), aiMark()], (c) => ((prof(c).prep?.before) || []).join("; ")],
     [tr("Books"), (c) => [...(prof(c).textbooks || []).map((b) => (typeof b === "string" ? b : b.title)), ...(C[c]?.guide?.books || []).map((b) => b.title)].slice(0, 4).join("; ")],
   ];
   const blank = (v) => v == null || v === "" || (Array.isArray(v) && !v.length);
@@ -695,6 +724,7 @@ function renderCompare() {
     const head = name === tr("Course");
     tbl.append(h("tr", {}, h("th", { scope: "row" }, name), cells.map((v, i) => h("td", head ? { class: "sub cmp-head", style: hueStyle(compare[i]) } : {}, v))));
   }
+  if (tbl.querySelector(".ai-mark")) tbl.prepend(h("caption", {}, aiFoot()));
 }
 
 // ---------- planner state ----------
@@ -888,25 +918,9 @@ for (const d of $$("details.pop")) d.addEventListener("toggle", () => {
 });
 document.addEventListener("click", (e) => { for (const d of $$("details.pop[open]")) if (!d.contains(e.target)) d.removeAttribute("open"); });
 $("#plan-pattern").addEventListener("click", () => {
-  if (!plan.major || plan.major === "other") { toast(tr("Choose your major first")); planSetupOpen = true; syncPlanSetup(); $("#plan-major").focus(); return; }
+  if (!plan.major || plan.major === "other") { toast(tr("Choose your major first")); $("#plan-major").focus(); return; }
   fillRecommended();
 });
-$("#plan-refill").addEventListener("click", () => { closeMenus(); $("#plan-pattern").click(); });
-// Major, stream and "next term" sit behind one summary button; open by default until a major is chosen.
-let planSetupOpen = false;
-function syncPlanSetup() {
-  const open = planSetupOpen || !plan.major;
-  $("#plan-fields").hidden = !open;
-  $("#plan-setup-toggle").setAttribute("aria-expanded", String(open));
-  const opt = (sel) => (sel.hidden ? "" : sel.selectedOptions[0]?.textContent || "");
-  const parts = [plan.major ? opt($("#plan-major")) : tr("Choose your major"),
-    plan.major === "ai" ? opt($("#plan-stream")) : opt($("#plan-variant")),
-    `${tr("Next")}: ${termLong(plan.now)}`,
-    plan.summer ? tr("Summers on") : "",
-    plan.exempt.length ? tr("Exempt: {x}", { x: exemptLabel() }) : ""].filter(Boolean);
-  $("#plan-setup-text").textContent = parts.join(" · ");
-}
-$("#plan-setup-toggle").addEventListener("click", () => { planSetupOpen = !planSetupOpen; syncPlanSetup(); });
 $("#plan-core").addEventListener("click", () => { closeMenus(); const n = addCore(); savePlan(); renderPlanner(); toast(n ? tr("Added {n} University Core slots", { n }) : tr("University Core is already in your plan")); });
 $("#plan-clear").addEventListener("click", () => { closeMenus(); if (!confirm(tr("Clear your whole plan?"))) return; plan = EMPTY(); savePlan(); renderPlanner(); toast(tr("Plan cleared")); });
 $("#plan-export").addEventListener("click", () => {
@@ -1002,55 +1016,6 @@ function dropOnTerm(t, payload) {
   } else addToPlan(payload.code, t);
 }
 
-// ---------- planner: shelf of courses to add ----------
-let shelfMode = "search";
-let shelfOpen = store.get("cx-shelf", innerWidth > 1200);
-function syncShelf() {
-  $("#shelf").hidden = !shelfOpen;
-  $("#shelf-toggle").setAttribute("aria-expanded", String(shelfOpen));
-}
-syncShelf();
-$("#shelf-toggle").addEventListener("click", () => { shelfOpen = !shelfOpen; store.set("cx-shelf", shelfOpen); syncShelf(); if (shelfOpen) { renderShelf(); $("#shelf-search").focus(); } });
-for (const b of $$("[data-shelf]")) b.addEventListener("click", () => { shelfMode = b.dataset.shelf; renderShelf(); });
-$("#shelf-search").addEventListener("input", () => renderShelf());
-
-function dragItem(code, have) {
-  const c = CAT[code] || {};
-  const li = h("li", { class: `drag-item sub ${have.has(code) ? "in-plan" : ""}`, style: hueStyle(code), "data-peek": code },
-    icon("grip", "ic grip"),
-    h("div", { class: "di", onclick: () => openCourse(code) }, h("b", {}, `${code} · ${c.units ?? C[code]?.units ?? "?"}u`), h("span", {}, titleOf(code) || "")),
-    h("button", { class: "icon-btn", type: "button", title: tr("Add to plan"), "aria-label": tr("Add to plan"), onclick: (e) => openTermMenu(e.currentTarget, code) }, icon("plus")));
-  makeDraggable(li, { code });
-  return li;
-}
-function renderShelf() {
-  if (!shelfOpen) return;
-  for (const b of $$("[data-shelf]")) b.setAttribute("aria-selected", String(b.dataset.shelf === shelfMode));
-  $("#shelf-search").parentElement.hidden = shelfMode !== "search";
-  const list = $("#shelf-list");
-  list.innerHTML = "";
-  const have = planCodes();
-  const hint = $("#shelf-hint");
-  hint.textContent = tr("Drag a course into a term, or press +.");
-  if (shelfMode === "saved") {
-    if (!saved.length) hint.textContent = tr("No saved courses yet. Press the heart on a course to save it.");
-    for (const code of saved) list.append(dragItem(code, have));
-    return;
-  }
-  const words = searchWords($("#shelf-search").value);
-  if (words.length) {
-    const hits = CATALOG.courses.filter((c) => c.career === "Undergraduate").map((c) => [c, matchScore(c, words)]).filter(([, s]) => s)
-      .sort((a, b) => b[1] - a[1] || a[0].code.localeCompare(b[0].code)).slice(0, 40);
-    if (!hits.length) hint.textContent = tr("No courses found");
-    for (const [c] of hits) list.append(dragItem(c.code, have));
-    return;
-  }
-  const pool = Object.keys(majorBlocks()).filter((c) => CAT[c] && !have.has(c) && meetsPrereqs(c, have)).sort((a, b) => (CAT[a].level || 0) - (CAT[b].level || 0) || a.localeCompare(b));
-  if (!pool.length) { hint.textContent = tr("Type a code or topic to find courses."); return; }
-  list.append(h("li", { class: "shelf-group" }, tr("Your major: you can take these now")));
-  for (const code of pool.slice(0, 50)) list.append(dragItem(code, have));
-}
-
 // ---------- planner ----------
 function termColumn(t, ctx) {
   const { result, prereqBad, coreqBad, exclBad, G } = ctx;
@@ -1066,13 +1031,13 @@ function termColumn(t, ctx) {
   if (load) col.append(load);
   const removeBtn = (i) => h("button", { class: "icon-btn x", type: "button", title: tr("Remove"), "aria-label": tr("Remove"), onclick: () => { colList(t).splice(i, 1); savePlan(); renderPlanner(); } }, icon("x"));
   const slotCard = (i, name, opts) => {
-    const card = h("div", { class: "card placeholder" }, h("div", { class: "t" },
-      h("b", {}, name),
-      opts.length
-        ? h("button", { type: "button", class: "ghost slot-choose", "aria-haspopup": "listbox", onclick: (e) => openSlotPicker(e.currentTarget, t, i, name, opts) },
-          h("span", {}, tr("Choose a course")), h("span", { class: "muted" }, String(opts.length)), icon("chevron"))
-        : h("span", { class: "muted small" }, tr("No courses left for this slot"))),
-      removeBtn(i));
+    const before = codesBefore(t);
+    const pick = opts.length
+      ? h("select", { class: "slot-select", "aria-label": name, onchange: (e) => { if (!e.target.value) return; colList(t)[i] = e.target.value; savePlan(); renderPlanner(); } },
+        h("option", { value: "" }, tr("Choose a course ({n} options)", { n: opts.length })),
+        slotRanked(t, opts).map((c) => { const miss = unmetPrereqs(c, before); return h("option", { value: c }, `${c} · ${titleOf(c) || ""}${miss.length ? ` (${needsText(miss)})` : ""}`); }))
+      : h("span", { class: "muted small" }, tr("No courses left for this slot"));
+    const card = h("div", { class: "card placeholder" }, h("div", { class: "t" }, h("b", {}, name), pick), removeBtn(i));
     makeDraggable(card, { from: t, i });
     return card;
   };
@@ -1110,8 +1075,7 @@ function termColumn(t, ctx) {
     makeDraggable(card, { from: t, i });
     col.append(card);
   });
-  col.append(h("button", { type: "button", class: "add", "aria-haspopup": "listbox", "aria-label": tr("Add a course to {term}", { term: colLong(t) }),
-    onclick: (e) => openAddPicker(e.currentTarget, t) }, tr("+ Add course")));
+  col.append(addBox(t));
   return col;
 }
 
@@ -1124,21 +1088,20 @@ function renderPlanner() {
   $("#plan-exempt").value = plan.exempt.join(",");
   for (const el of $$(".ai-only")) el.hidden = !ai;
   const variants = G?.variants || [];
-  $("#plan-variant").hidden = variants.length < 2;
+  $("#plan-variant-wrap").hidden = variants.length < 2;
   if (variants.length > 1) {
     const sel = $("#plan-variant");
-    sel.title = G.variant_label || tr("Stream");
+    $("#plan-variant-label").textContent = G.variant_label || tr("Stream");
     sel.innerHTML = "";
     sel.append(...variants.map((v) => h("option", { value: v.id, selected: v.id === plan.variant }, v.label)));
   }
   const nowSel = $("#plan-now");
   nowSel.innerHTML = "";
   nowSel.append(...TERMS().map((name, i) => h("option", { value: i, selected: i === plan.now }, termLong(i))));
-  syncPlanSetup();
-  // The big "Fill recommended plan" button is for an empty plan; afterwards it lives in the menu.
+  // Bright while the plan is empty; once it has courses the same button refills, in a quieter style.
   const ownCourses = plan.terms.flat().filter((c) => !ENROLLED.includes(c)).length;
-  $("#plan-pattern").hidden = ownCourses >= 6;
-  $("#plan-refill").hidden = ownCourses < 6;
+  $("#plan-pattern").classList.toggle("ghost", ownCourses >= 6);
+  $("#plan-pattern-text").textContent = ownCourses >= 6 ? tr("Refill with recommended plan") : tr("Fill recommended plan");
   const result = evaluatePlan();
   const ctx = {
     result, G,
@@ -1155,106 +1118,98 @@ function renderPlanner() {
     const summer = plan.summer && y < plan.summers.length ? h("div", { class: "summer-row" }, termColumn(`s${y}`, ctx)) : null;
     termsEl.append(h("section", { class: "year" }, h("h3", {}, tr("Year {n}", { n: y + 1 })), row, summer));
   }
-  renderShelf();
-  renderChecks(result, G, ai);
+  renderSide(result, G, ai);
 }
 
-// Summary strip above the terms: one line of progress; details open below it.
-let stripOpen = store.get("cx-strip", false);
-function renderChecks(result, G, ai) {
-  const strip = $("#plan-strip");
-  strip.innerHTML = "";
+// Right-hand panel of My plan, always open: progress, what to fix, every requirement. No folds.
+function renderSide(result, G, ai) {
+  const side = $("#plan-side");
   const issues = planIssues(result);
   const need = ai ? S.total_units : DEFAULT_DEGREE_UNITS;
   const majorNeed = ai ? S.major_units : result.majorNeeded;
-  const reqs = result.requirements.filter((r) => r.group !== "free" || r.needed);
-  const metCount = reqs.filter((r) => r.met && !r.manual).length;
-  const body = h("div", { class: "strip-body", id: "strip-body", hidden: !stripOpen });
-  const more = h("span", {}, stripOpen ? tr("Hide details") : tr("Details"));
-  const head = h("button", { type: "button", class: "strip-head", "aria-expanded": String(stripOpen), "aria-controls": "strip-body",
-    onclick: () => {
-      stripOpen = !stripOpen;
-      store.set("cx-strip", stripOpen);
-      body.hidden = !stripOpen;
-      head.setAttribute("aria-expanded", String(stripOpen));
-      more.textContent = stripOpen ? tr("Hide details") : tr("Details");
-    } },
-    h("span", { class: "strip-prog" }, h("span", { class: "strip-bar" }, h("i", { style: `width:${Math.min(100, (result.totalUnits / need) * 100)}%` })),
-      h("b", {}, `${result.totalUnits} / ${need}`), h("span", { class: "muted" }, tr("units"))),
-    issues.length ? h("span", { class: "strip-chip warn" }, icon("alert"), issues.length === 1 ? tr("1 thing to fix") : tr("{n} things to fix", { n: issues.length }))
-      : result.placeholders.length ? h("span", { class: "strip-chip" }, tr("{n} slots to choose", { n: result.placeholders.length }))
-      : h("span", { class: "strip-chip ok" }, icon("check"), tr("No problems")),
-    h("span", { class: "strip-more" }, more, icon("chevron")));
+  const sec = (cls, title, ...body) => h("section", { class: `pl-sec ${cls}` }, h("h2", {}, title), ...body);
+  const doneRes = evaluatePlan({ ...plan, terms: plan.terms.map((c, i) => (i < plan.now ? c : [])), summers: plan.summers.map((c, y) => (summerOrder(y) < plan.now ? c : [])) });
 
-  // Column 1: what to fix
-  const fixCol = h("div", { class: "strip-col" }, h("h3", {}, tr("To fix")));
-  const manual = result.manual || [];
-  const slotName = (p) => (G ? variantOf(G, plan.variant).blocks.find((b) => b.id === p.slice(1))?.label : AI_SLOTS[p]) || p;
-  fixCol.append(issues.length
-    ? h("div", { class: "issues-box" }, h("b", {}, icon("alert"), issues.length === 1 ? tr("1 thing to fix") : tr("{n} things to fix", { n: issues.length })), h("ul", {}, issues.map((x) => h("li", {}, x))))
-    : h("p", { class: "all-good" }, icon("check"), tr("No problems with order or units")));
-  if (result.placeholders.length) fixCol.append(h("p", { class: "slots small" }, tr("{n} slots still to choose (dashed cards):", { n: result.placeholders.length }), " ",
-    [...new Set(result.placeholders.map(slotName))].join(", ")));
-  if (manual.length) fixCol.append(h("details", { class: "fold" }, h("summary", {}, h("span", {}, tr("Check by hand ({n})", { n: manual.length }))), h("ul", { class: "small" }, manual.map((m) => h("li", {}, m)))));
-  if (!Object.keys(PREREQS).length) fixCol.append(h("p", { class: "note small" }, tr("Prerequisites are not loaded yet, so ordering is not checked.")));
-
-  // Column 2: requirements
-  const reqCol = h("div", { class: "strip-col" }, h("h3", {}, tr("Requirements")));
-  if (ai || G) reqCol.append(h("p", { class: "small muted", style: "margin:0 0 8px" }, tr("Major"), " ", h("b", {}, `${result.majorUnits}/${majorNeed}`), " · ",
-    tr("{a}/{b} requirements", { a: metCount, b: reqs.length })));
-  if (!ai && !G) reqCol.append(h("p", { class: "note small" }, plan.major === "other" || !plan.major
+  // Progress
+  const prog = sec("pl-prog", tr("Progress"),
+    h("div", { class: "pl-total" }, h("b", {}, String(result.totalUnits)), h("span", {}, ` / ${need} ${tr("units")}`),
+      doneRes.totalUnits ? h("small", {}, tr("{n} done", { n: doneRes.totalUnits })) : null),
+    h("div", { class: "pl-bar" }, h("i", { style: `width:${Math.min(100, (result.totalUnits / need) * 100)}%` })));
+  if (ai || G) {
+    prog.append(groupBar(tr("Major"), Math.min(doneRes.majorUnits, majorNeed), Math.min(result.majorUnits, majorNeed), majorNeed, 252));
+    const core = groupUnits(result, "core"), coreDone = groupUnits(doneRes, "core");
+    if (core.need) prog.append(groupBar(tr("University Core"), coreDone.got, core.got, core.need, 32));
+    const free = groupUnits(result, "free"), freeDone = groupUnits(doneRes, "free");
+    if (free.need) prog.append(groupBar(tr("Free electives"), freeDone.got, free.got, free.need, 168));
+  } else prog.append(h("p", { class: "note small" }, plan.major === "other" || !plan.major
     ? tr("Choose your major at the top to check your degree requirements. Prerequisites and units per term are checked anyway.")
     : tr("No study scheme is loaded for your major yet, so degree requirements are not checked.")));
-  const fold = (title, list, line) => {
-    if (!list.length) return null;
-    const done = list.filter((r) => r.met && !r.manual).length;
-    return h("details", { class: "fold", open: done < list.length },
-      h("summary", {}, h("span", {}, title), h("span", { class: done === list.length ? "okc" : "muted" }, done === list.length ? `✓ ${tr("done")}` : tr("{a}/{b} done", { a: done, b: list.length }))),
-      list.map(line));
-  };
 
-  // Column 3: options and notes
-  const optCol = h("div", { class: "strip-col" }, h("h3", {}, tr("Options and notes")));
-  if (G) {
-    const major = result.requirements.filter((r) => r.group === "major");
-    for (const g of [...new Set(major.map((r) => r.block.group || "Major"))])
-      reqCol.append(fold(g === "Major" ? tr("Major") : g.replace(/^./, (x) => x.toUpperCase()), major.filter((x) => (x.block.group || "Major") === g), reqLine));
-    reqCol.append(fold(tr("University Core"), result.requirements.filter((r) => r.group === "core"), reqLine));
-    const free = result.requirements.find((r) => r.group === "free");
-    if (free?.courses.length) reqCol.append(h("p", { class: "small muted" }, tr("Free electives: {x} ({n} units).", { x: free.courses.join(", "), n: free.units })));
-    if (result.specializations.length)
-      optCol.append(h("details", { class: "fold" }, h("summary", {}, h("span", {}, tr("Optional specializations"))), result.specializations.map((sp) =>
-        h("div", { class: "fit", title: sp.note || "" }, h("label", {}, sp.label, h("meter", { min: 0, max: sp.need, value: Math.min(sp.got, sp.need) })), h("span", { class: "muted" }, `${sp.got}/${sp.need} ${sp.by === "courses" ? "c" : "u"}`)))));
-    window.__lastGeneric = result;
-    renderGenericFit(optCol, G);
-  } else if (ai) {
-    for (const [g, title] of Object.entries({ major: tr("Major"), core: tr("University Core"), free: tr("Free electives") }))
-      reqCol.append(fold(title, result.requirements.filter((x) => x.group === g), (r) =>
-        h("div", { class: "req" }, h("span", { class: r.met ? "ok" : "no" }, r.met ? "✓" : "✗"), r.label, h("span", { class: "muted" }, `${r.units}/${r.needed}`),
-          r.missing.length ? h("small", {}, tr("Missing: {x}", { x: r.missing.map((m) => (Array.isArray(m) ? m.join(` ${tr("or")} `) : m)).join(", ") })) : null)));
-    const fit = h("details", { class: "fold", open: true }, h("summary", {}, h("span", {}, tr("Which stream fits me?"))), h("p", { class: "muted small" }, tr("How far your courses go towards each option (stream courses only).")));
-    for (const key of Object.keys(STREAMS)) {
-      const r = evaluate(S, plan, { stream: key, ...RULES });
-      const ids = key === "none" ? ["core_electives", "other_electives"] : ["stream_required", "stream_electives"];
-      const parts = r.requirements.filter((x) => ids.includes(x.id));
-      const got = parts.reduce((sum, x) => sum + Math.min(x.units, x.needed), 0), needed = parts.reduce((sum, x) => sum + x.needed, 0);
-      fit.append(h("div", { class: "fit" }, h("label", {}, STREAMS[key], h("meter", { min: 0, max: needed, value: got })), h("span", { class: "muted" }, `${got}/${needed}`)));
-    }
-    optCol.append(fit);
-    if (ENROLLED.length) optCol.append(h("p", { class: "muted small" }, tr("Y1 T1 starts from your Blackboard enrolment: {x}.", { x: ENROLLED.join(", ") })));
-  }
-  if (plan.summer) optCol.append(h("p", { class: `small summer-note ${result.summerOver ? "over" : ""}` },
-    tr("Summer sessions: {n} units planned; {free} units are free over the whole degree", { n: result.summerTotal ?? 0, free: SUMMER_FREE_UNITS })));
-  const moved = result.requirements.find((r) => r.group === "free")?.exemptUnits || 0;
-  if (result.exempt?.length) optCol.append(h("p", { class: "note small" },
-    tr("Exempted: {x}. They count as passed but give no units: take {n} more units of free electives instead.", { x: result.exempt.join(" + "), n: moved || result.exempt.length * 3 })));
+  // To fix
+  const slotName = (p) => (G ? variantOf(G, plan.variant).blocks.find((b) => b.id === p.slice(1))?.label : AI_SLOTS[p]) || p;
+  const fix = sec("pl-fix", issues.length ? (issues.length === 1 ? tr("1 thing to fix") : tr("{n} things to fix", { n: issues.length })) : tr("To fix"),
+    issues.length ? h("ul", { class: "fix-list" }, issues.map((x) => h("li", {}, x))) : h("p", { class: "all-good" }, icon("check"), tr("No problems with order or units")));
+  if (result.placeholders.length) fix.append(h("p", { class: "slots small" }, tr("{n} slots still to choose (dashed cards):", { n: result.placeholders.length }), " ",
+    [...new Set(result.placeholders.map(slotName))].join(", ")));
   const cols = [...plan.terms.map((_, i) => i), ...(plan.summer ? plan.summers.map((_, y) => `s${y}`) : [])].filter((k) => colOrder(k) >= plan.now);
   const heavy = INSIGHTS.heavyTerms(cols.map((k) => [colLong(k), colList(k)]));
-  if (heavy.length) optCol.append(h("p", { class: "note small" },
+  if (heavy.length) fix.append(h("p", { class: "note small" },
     tr("Heavy terms (22+ contact hours a week or 5+ final exams): {x}. Moving one course to a lighter term helps.", { x: heavy.join(", ") })));
-  body.append(fixCol, reqCol, optCol.childElementCount > 1 ? optCol : null);
-  strip.append(head, body);
+  if (plan.summer) fix.append(h("p", { class: `small summer-note ${result.summerOver ? "over" : ""}` },
+    tr("Summer sessions: {n} units planned; {free} units are free over the whole degree", { n: result.summerTotal ?? 0, free: SUMMER_FREE_UNITS })));
+  const moved = result.requirements.find((r) => r.group === "free")?.exemptUnits || 0;
+  if (result.exempt?.length) fix.append(h("p", { class: "note small" },
+    tr("Exempted: {x}. They count as passed but give no units: take {n} more units of free electives instead.", { x: result.exempt.join(" + "), n: moved || result.exempt.length * 3 })));
+  const manual = result.manual || [];
+  if (manual.length) fix.append(h("h3", {}, tr("Check by hand ({n})", { n: manual.length })), h("ul", { class: "small" }, manual.map((m) => h("li", {}, m))));
+  if (!Object.keys(PREREQS).length) fix.append(h("p", { class: "note small" }, tr("Prerequisites are not loaded yet, so ordering is not checked.")));
+
+  // Requirements: every group listed, each line visible
+  const out = [prog, fix];
+  if (ai || G) {
+    const reqs = result.requirements.filter((r) => r.group !== "free" || r.needed);
+    const metCount = reqs.filter((r) => r.met && !r.manual).length;
+    const reqSec = sec("pl-reqs", tr("Requirements"), h("p", { class: "small muted" }, tr("{a}/{b} requirements", { a: metCount, b: reqs.length })));
+    const group = (title, list, line) => {
+      if (!list.length) return null;
+      const done = list.filter((r) => r.met && !r.manual).length;
+      return h("div", { class: "pl-group" }, h("h3", {}, h("span", {}, title), h("span", { class: done === list.length ? "okc" : "muted" }, done === list.length ? `✓ ${tr("done")}` : tr("{a}/{b} done", { a: done, b: list.length }))), list.map(line));
+    };
+    if (G) {
+      const major = result.requirements.filter((r) => r.group === "major");
+      for (const g of [...new Set(major.map((r) => r.block.group || "Major"))])
+        reqSec.append(group(g === "Major" ? tr("Major") : g.replace(/^./, (x) => x.toUpperCase()), major.filter((x) => (x.block.group || "Major") === g), reqLine));
+      reqSec.append(group(tr("University Core"), result.requirements.filter((r) => r.group === "core"), reqLine));
+      const free = result.requirements.find((r) => r.group === "free");
+      if (free?.courses.length) reqSec.append(h("p", { class: "small muted" }, tr("Free electives: {x} ({n} units).", { x: free.courses.join(", "), n: free.units })));
+      out.push(reqSec);
+      if (result.specializations.length) out.push(sec("", tr("Optional specializations"), result.specializations.map((sp) =>
+        h("div", { class: "fit", title: sp.note || "" }, h("label", {}, sp.label, h("meter", { min: 0, max: sp.need, value: Math.min(sp.got, sp.need) })), h("span", { class: "muted" }, `${sp.got}/${sp.need} ${sp.by === "courses" ? "c" : "u"}`)))));
+      window.__lastGeneric = result;
+      const extra = h("div", {});
+      renderGenericFit(extra, G);
+      out.push(...extra.children);
+    } else {
+      for (const [g, title] of Object.entries({ major: tr("Major"), core: tr("University Core"), free: tr("Free electives") }))
+        reqSec.append(group(title, result.requirements.filter((x) => x.group === g), (r) =>
+          h("div", { class: "req" }, h("span", { class: r.met ? "ok" : "no" }, r.met ? "✓" : "✗"), r.label, h("span", { class: "muted" }, `${r.units}/${r.needed}`),
+            r.missing.length ? h("small", {}, tr("Missing: {x}", { x: r.missing.map((m) => (Array.isArray(m) ? m.join(` ${tr("or")} `) : m)).join(", ") })) : null)));
+      out.push(reqSec);
+      const fit = sec("", tr("Which stream fits me?"), h("p", { class: "muted small" }, tr("How far your courses go towards each option (stream courses only).")));
+      for (const key of Object.keys(STREAMS)) {
+        const r = evaluate(S, plan, { stream: key, ...RULES });
+        const ids = key === "none" ? ["core_electives", "other_electives"] : ["stream_required", "stream_electives"];
+        const parts = r.requirements.filter((x) => ids.includes(x.id));
+        const got = parts.reduce((sum, x) => sum + Math.min(x.units, x.needed), 0), needed = parts.reduce((sum, x) => sum + x.needed, 0);
+        fit.append(h("div", { class: "fit" }, h("label", {}, STREAMS[key], h("meter", { min: 0, max: needed, value: got })), h("span", { class: "muted" }, `${got}/${needed}`)));
+      }
+      out.push(fit);
+      if (ENROLLED.length) out.push(h("p", { class: "muted small pl-foot" }, tr("Y1 T1 starts from your Blackboard enrolment: {x}.", { x: ENROLLED.join(", ") })));
+    }
+  }
+  side.replaceChildren(...out);
 }
+
 
 function reqLine(r) {
   const mark = r.manual ? ["?", "muted"] : r.met ? ["✓", "ok"] : ["✗", "no"];
@@ -1272,18 +1227,18 @@ function reqLine(r) {
 
 function renderGenericFit(checks, G) {
   if (G.variants.length > 1) {
-    const fit = h("details", { class: "fold" }, h("summary", {}, h("span", {}, tr("Which {x} fits me?", { x: (G.variant_label || "stream").toLowerCase() }))), h("p", { class: "muted small" }, tr("Major units your plan already covers under each option.")));
+    const fit = h("section", { class: "pl-sec" }, h("h2", {}, tr("Which {x} fits me?", { x: (G.variant_label || "stream").toLowerCase() })), h("p", { class: "muted small" }, tr("Major units your plan already covers under each option.")));
     for (const v of G.variants) {
       const r = evaluateScheme(G, v.id, plan, { units: S.catalog_units, unitsFn: genericUnits, ...RULES });
       fit.append(h("div", { class: "fit" }, h("label", {}, v.label, h("meter", { min: 0, max: v.total_units, value: Math.min(r.majorUnits, v.total_units) })), h("span", { class: "muted" }, `${r.majorUnits}/${v.total_units}`)));
     }
     checks.append(fit);
   }
-  checks.append(h("details", { class: "fold" }, h("summary", {}, h("span", {}, tr("About this study scheme"))), h("div", { class: "scheme-notes" },
+  checks.append(h("section", { class: "pl-sec" }, h("h2", {}, tr("About this study scheme")), h("div", { class: "scheme-notes" },
     h("p", { class: "small" }, `${G.programme}, ${G.cohort}. `, h("a", { href: G.source, target: "_blank", rel: "noopener" }, tr("Official PDF")), G.updated ? h("span", { class: "muted" }, ` (${tr("updated {x}", { x: G.updated })})`) : null),
     h("p", { class: "note small" }, tr("Converted from the registry PDF by this site. The registry's PDF and your school's advice are what count.")),
-    G.notes?.length ? h("details", {}, h("summary", { class: "small" }, tr("Notes ({n})", { n: G.notes.length })), h("ul", {}, G.notes.map((n) => h("li", {}, n)))) : null,
-    G.review?.length ? h("details", {}, h("summary", { class: "small muted" }, tr("Conversion caveats ({n})", { n: G.review.length })), h("ul", { class: "muted" }, G.review.map((n) => h("li", {}, n)))) : null)));
+    G.notes?.length ? [h("h3", {}, tr("Notes ({n})", { n: G.notes.length })), h("ul", { class: "small" }, G.notes.map((n) => h("li", {}, n)))] : null,
+    G.review?.length ? [h("h3", {}, tr("Conversion caveats ({n})", { n: G.review.length })), h("ul", { class: "small muted" }, G.review.map((n) => h("li", {}, n)))] : null)));
 }
 
 // ---------- home dashboard ----------
@@ -1424,7 +1379,7 @@ function peekBody(code, anchor) {
     ? h("div", { class: "status in" }, h("i", { class: "sdot" }), h("span", {}, tr("In your plan: {x}", { x: termLong(where) })))
     : h("div", { class: `status ${st.kind}` }, h("i", { class: "sdot" }), h("span", {}, st.kind === "ok" ? tr("You can take it") : st.kind === "lock" ? tr("Not yet") : st.text));
   const notes = anchor?.closest(".card") ? peekNotes.get(code) || [] : [];
-  const desc = c.desc || a?.sis?.description || a?.profile?.summary || "";
+  const desc = descWithMark(c, a);
   const reqList = (groups) => h("ul", { class: "peek-req" }, groups.map((g) => {
     const met = g.some((x) => have.has(x));
     return h("li", { class: met ? "met" : "unmet" }, icon(met ? "check" : "lock"), h("span", {}, ...g.flatMap((k, i) => [i ? ` ${tr("or")} ` : "", courseLink(k)])));
@@ -1542,7 +1497,7 @@ const TOUR = [
   { title: "Welcome!", text: "A 30-second tour of where everything is. You can replay it any time with \"Quick tour\"." },
   { sel: '.nav[data-route="home"]', title: "Home", text: "Your progress to graduation, next term's courses, and anything in your plan that needs fixing." },
   { sel: '.nav[data-route="courses"]', title: "Courses", text: "Search every course in SIS. Each card says if you can take it now. The heart saves it, + Plan puts it in a term." },
-  { sel: '.nav[data-route="plan"]', title: "My plan", text: "Your 4-year plan. Press \"Fill recommended plan\" to start, then drag courses between terms. Problems show in the strip at the top." },
+  { sel: '.nav[data-route="plan"]', title: "My plan", text: "Your 4-year plan on one screen. Set your major at the top, press \"Fill recommended plan\", then drag courses between terms. Progress and problems are always on the right." },
   { sel: '.nav[data-route="advisor"]', title: "Advisor", text: "Not sure what to take? Get next term's courses picked for your major, all meeting the prerequisites." },
   { sel: '.nav[data-route="saved"]', title: "Saved and Compare", text: "Courses you saved with the heart. Switch to Compare to see up to 4 side by side." },
   { sel: "#lang-toggle", title: "中文 / English", text: "Switch the interface language here." },
