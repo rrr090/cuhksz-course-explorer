@@ -1,6 +1,7 @@
 import { EXEMPTABLE, SUMMER_FREE_UNITS, UNIVERSITY_CORE, activeSummers, blockPool, canonical, checkPlan, entryLabel, evaluate, evaluateScheme, exemptCodes, isCoreCode, patternToPlan, placeholderOptions, schemePattern, summerOrder, termName, unitsOf, variantOf } from "./rules.js";
 import { initAdvisor } from "./advisor-ui.js";
 import { initInsights } from "./insights.js";
+import { initTimetable } from "./timetable.js";
 import { LANG, setLang, summerLong, termLong, tr, translateTree } from "./i18n.js";
 
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -163,7 +164,7 @@ function compareCount() { for (const el of $$(".compare-n")) { el.textContent = 
 compareCount();
 
 // ---------- routing ----------
-const ROUTES = { home: "home", courses: "catalogue", course: "course", plan: "planner", advisor: "advisor", saved: "saved", compare: "compare", about: "about", insights: "insights" };
+const ROUTES = { home: "home", courses: "catalogue", course: "course", plan: "planner", advisor: "advisor", saved: "saved", compare: "compare", about: "about", insights: "insights", timetable: "timetable" };
 const VIEW_ROUTE = Object.fromEntries(Object.entries(ROUTES).map(([r, v]) => [v, r]));
 const current = { view: null, arg: "" };
 let navDepth = 0;
@@ -190,7 +191,7 @@ function activate(view, arg) {
   for (const v of $$(".view")) v.classList.toggle("active", v.id === `view-${view}`);
   if (changed) { $(`#view-${view}`).scrollTop = 0; if (innerWidth <= 760) window.scrollTo(0, 0); }
   rerender();
-  const titles = { home: tr("Home"), catalogue: tr("Courses"), planner: tr("My plan"), advisor: tr("Advisor"), saved: tr("Saved"), compare: tr("Compare"), about: tr("About"), insights: tr("Insights") };
+  const titles = { home: tr("Home"), catalogue: tr("Courses"), planner: tr("My plan"), advisor: tr("Advisor"), saved: tr("Saved"), compare: tr("Compare"), about: tr("About"), insights: tr("Insights"), timetable: tr("Timetable") };
   document.title = `${view === "course" ? arg : titles[view]} · CUHK-SZ Course Explorer`;
 }
 function rerender() {
@@ -203,6 +204,7 @@ function rerender() {
   else if (v === "compare") renderCompare();
   else if (v === "about") renderAbout();
   else if (v === "insights") INSIGHTS.render($("#insights"), current.arg);
+  else if (v === "timetable") TIMETABLE.render($("#timetable"));
 }
 
 // ---------- attribution and About ----------
@@ -411,6 +413,8 @@ function smartScore(q) {
 }
 const planCodes = () => new Set([...(plan.done || []), ...exemptCodes(plan), ...plan.terms.flat(), ...activeSummers(plan).flat()]);
 const INSIGHTS = initInsights({ h, tr, api, CATALOG, CAT, planCodes, store, refresh: () => rerender() });
+const TIMETABLE = initTimetable({ h, tr, api, CAT, store, hueOf, toast, icon,
+  nextTerm: () => ({ label: termLong(plan.now), codes: (plan.terms[plan.now] || []).filter((c) => !c.startsWith("@")) }) });
 const unmetPrereqs = (code, have) => (CAT[code]?.prereq || []).filter((g) => !g.some((x) => have.has(x)));
 const meetsPrereqs = (code, have) => !unmetPrereqs(code, have).length;
 const prereqText = (groups) => groups.map((g) => (g.length > 1 ? `(${g.join(` ${tr("or")} `)})` : g[0])).join(` ${tr("and")} `);

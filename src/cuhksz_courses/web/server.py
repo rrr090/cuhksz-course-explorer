@@ -19,7 +19,7 @@ from pydantic import BaseModel
 from cuhksz_courses import insights
 from cuhksz_courses.schemes import load_all, summary
 from cuhksz_courses.web import advisor as adv
-from cuhksz_courses.web import auth
+from cuhksz_courses.web import auth, timetable
 from cuhksz_courses.web.catalog import Catalog
 from cuhksz_courses.web.mail import send_code
 from cuhksz_courses.web.settings import Settings
@@ -227,6 +227,20 @@ def create_app(settings: Settings, catalog: Catalog | None = None, log=_log, llm
             body = json.dumps(insights.build(get_catalog().full), ensure_ascii=False, separators=(",", ":")).encode()
             state["insights"] = (body, hashlib.sha256(body).hexdigest()[:16])
         body, etag = state["insights"]
+        if request.headers.get("if-none-match") == etag:
+            return Response(status_code=304)
+        return Response(body, media_type="application/json", headers={"ETag": etag, "Cache-Control": "private, no-cache"})
+
+    @app.get("/api/timetable")
+    def timetable_all(request: Request, _: str = Depends(require_user)):
+        """Class times for the timetable page (one term; `sample` marks a past term used for testing)."""
+        if "timetable" not in state:
+            data = timetable.load(settings.root)
+            body = json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode() if data else None
+            state["timetable"] = (body, hashlib.sha256(body).hexdigest()[:16] if body else "")
+        body, etag = state["timetable"]
+        if body is None:
+            raise HTTPException(404, "no class times yet")
         if request.headers.get("if-none-match") == etag:
             return Response(status_code=304)
         return Response(body, media_type="application/json", headers={"ETag": etag, "Cache-Control": "private, no-cache"})

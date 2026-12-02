@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="theme-dark.css">
   <link rel="stylesheet" href="insights.css">
+  <link rel="stylesheet" href="timetable.css">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -36,6 +37,7 @@
       <symbol id="i-grip" viewBox="0 0 24 24"><path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01" stroke-width="2.8"/></symbol>
       <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 16.9h.01"/></symbol>
       <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
       <symbol id="i-book" viewBox="0 0 24 24"><path d="M4.5 5.5A2 2 0 0 1 6.5 3.5h13v15h-13a2 2 0 0 0-2 2z"/><path d="M4.5 20.5a2 2 0 0 1 2-2h13v2"/></symbol>
     </defs>
   </svg>
@@ -50,6 +52,7 @@
         <a class="nav" href="#/home" data-route="home"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a>
         <a class="nav" href="#/courses" data-route="courses"><svg class="ic"><use href="#i-search"/></svg><span>Courses</span></a>
         <a class="nav" href="#/plan" data-route="plan"><svg class="ic"><use href="#i-plan"/></svg><span>My plan</span></a>
+        <a class="nav" href="#/timetable" data-route="timetable"><svg class="ic"><use href="#i-clock"/></svg><span>Timetable</span></a>
         <a class="nav" href="#/advisor" data-route="advisor"><svg class="ic"><use href="#i-chat"/></svg><span>Advisor</span></a>
         <a class="nav" href="#/saved" data-route="saved"><svg class="ic"><use href="#i-heart"/></svg><span>Saved</span><em class="count" id="saved-count" hidden></em></a>
         <a class="nav" href="#/insights" data-route="insights"><svg class="ic"><use href="#i-graph"/></svg><span>Insights</span></a>
@@ -127,6 +130,9 @@
 
       <!-- Insights: prerequisite map, assessment and workload, topic overlap (insights.js) -->
       <section id="view-insights" class="view page"><div class="page-inner wide" id="insights"></div></section>
+
+      <!-- Timetable: sections and the week grid (timetable.js) -->
+      <section id="view-timetable" class="view page"><div class="page-inner wide" id="timetable"></div></section>
 
       <!-- Planner: one flat screen. Every setting and action is visible; nothing opens a further layer. -->
       <section id="view-planner" class="view">

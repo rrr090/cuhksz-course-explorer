@@ -143,6 +143,11 @@ def build(root: Path, out: Path) -> Path:
     for name in ("catalog.json", "requirements.json"):
         if (snap / name).exists():
             _copy(snap / name, out / "data" / "sis" / snap.name / name)
+    from cuhksz_courses.web import timetable
+    times = timetable.load(root)  # class times only: no instructors or enrolment
+    if times:
+        (out / "data" / "sis" / snap.name / timetable.FILE).write_text(
+            json.dumps(times, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     _copy(root / "data" / "scheme.json", out / "data" / "scheme.json")
     for f in (root / "data" / "schemes").glob("*.json"):
         _copy(f, out / "data" / "schemes" / f.name)

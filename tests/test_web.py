@@ -289,4 +289,39 @@ def test_bundle_has_no_personal_data(tmp_path):
     assert (out / "Dockerfile").exists() and (out / "data" / "schemes" / "cse.json").exists()
     assert not list(out.rglob("*.test.js")) and not (out / "raw").exists() and not (out / "materials").exists()
     sis = list((out / "data" / "sis").rglob("*"))
-    assert {p.name for p in sis if p.is_file()} <= {"catalog.json", "requirements.json"}
+    assert {p.name for p in sis if p.is_file()} <= {"catalog.json", "requirements.json", "timetable.json"}
+    for p in sis:
+        if p.name == "timetable.json":
+            assert "instructor" not in p.read_text(encoding="utf-8")
+
+
+def test_timetable_serves_one_term_without_names(root):
+    snap = root / "data" / "sis" / "2026-11-26"
+    sec = lambda nbr, name, mtgs: {"class_nbr": nbr, "section": name, "component": name.split("-")[1], "days_times": "",
+                                   "room": "", "instructor": "Some TUTOR", "status": "Open", "enrolled": 5, "capacity": 9,
+                                   "meetings": [{"day": d, "start": s, "end": e, "room": r} for d, s, e, r in mtgs]}
+    classes = {"parsed_at": "2026-12-02T19:45:52", "terms": {
+        "2025-26_Term_2": {"label": "2025-26 Term 2", "courses": {"MAT2040": {"title": "Linear Algebra", "sections": [
+            sec("3001", "L01-LEC", [(0, 510, 620, "A101"), (2, 510, 620, "A101")]),
+            sec("3002", "LAB1-LAB", [(4, 900, 1070, "B518"), (4, 900, 1070, "B519")]),
+            sec("3003", "T01-TUT", [])]}}},
+        "2026-27_Term_2": {"label": "2026-27 Term 2", "courses": {"DDA4220": {"title": "Deep Learning", "sections": []}}}}}
+    (snap / "classes.json").write_text(json.dumps(classes), encoding="utf-8")
+    c, logs = make(root)
+    assert c.get("/api/timetable").status_code == 401
+    login(c, logs)
+    r = c.get("/api/timetable")
+    d = r.json()
+    assert d["term"] == "2025-26 Term 2" and d["sample"] is True and list(d["courses"]) == ["MAT2040"]
+    secs = {s["sec"]: s for s in d["courses"]["MAT2040"]["sections"]}
+    assert secs["L01-LEC"]["m"] == [[0, 510, 620, "A101"], [2, 510, 620, "A101"]]
+    assert secs["LAB1-LAB"]["m"] == [[4, 900, 1070, "B518 / B519"]]  # one lab in two rooms is one meeting
+    assert secs["T01-TUT"]["m"] == [] and secs["T01-TUT"]["comp"] == "TUT"
+    assert "TUTOR" not in r.text and "enrolled" not in r.text
+    assert c.get("/api/timetable", headers={"If-None-Match": r.headers["etag"]}).status_code == 304
+
+
+def test_timetable_missing_is_404(root):
+    c, logs = make(root)
+    login(c, logs)
+    assert c.get("/api/timetable").status_code == 404
