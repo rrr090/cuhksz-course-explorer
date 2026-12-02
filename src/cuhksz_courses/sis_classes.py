@@ -1,6 +1,6 @@
 """SIS Class Search: which classes run in a term (sections, times, rooms, instructors).
 
-Three commands, all resumable, all keep the raw HTML (parser fixes never need VPN):
+Three commands, all resumable, all keep the raw HTML (parser fixes never need SIS again):
 
 * ``record``  You click through one search by hand; every page state is saved to
               raw/sis/classes/_record/. This shows the real page structure.
@@ -8,17 +8,34 @@ Three commands, all resumable, all keep the raw HTML (parser fixes never need VP
               off and save the result pages to raw/sis/classes/<term>/.
 * ``parse``   Offline: result pages -> data/sis/<snapshot>/classes.json.
 
+How the real CUHK-SZ form behaves (learned from pages saved on 2026-11-29):
+
+* "Select at least 2 search criteria". "Show open classes only" counts as one, so with
+  it unticked a subject alone is refused. The crawler adds "course number <= 5" (see
+  NBR_VALUE), which matches every undergraduate class; if SIS still refuses, it searches
+  career by career.
+* Changing the term or the subject posts the form back to SIS (an AJAX round trip).
+  Touching the next field before that answer arrives loses the change, so every step
+  waits until SIS is idle and the state number has moved.
+* Results show at most 3 sections per course ("First 1-3 of 6"); each course's
+  "View All Sections" link has to be pressed before the page is saved.
+* Messages can come as a browser alert, so the crawler listens for dialogs.
+
 Elements are found by PeopleSoft id *prefix* (the numeric suffixes differ between
-installations). Standard Campus Solutions ids used:
+installations). Ids used:
     CLASS_SRCH_WRK2_STRM$...              term dropdown
-    SSR_CLSRCH_WRK_SUBJECT_SRCH$...       subject dropdown
+    SSR_CLSRCH_WRK_SUBJECT$...            subject dropdown (a text box on some sites)
     SSR_CLSRCH_WRK_ACAD_CAREER$...        career dropdown
     SSR_CLSRCH_WRK_SSR_OPEN_ONLY$...      "show open classes only" checkbox
     SSR_CLSRCH_WRK_CATALOG_NBR$... / SSR_CLSRCH_WRK_SSR_EXACT_MATCH1$...  course number + operator
     CLASS_SRCH_WRK2_SSR_PB_CLASS_SRCH     Search
     CLASS_SRCH_WRK2_SSR_PB_MODIFY         Modify Search (back to the form)
+    DERIVED_CLSRCH_SSS_PAGE_KEYDESCR      "CUHK(SZ) | 2026-27 Term 2" above the results
     DERIVED_CLSRCH_DESCR200$i             course header in the results ("AIE 1001 - ...")
-    MTG_CLASS_NBR$j MTG_CLASSNAME$j MTG_DAYTIME$j MTG_ROOM$j MTG_INSTR$j MTG_TOPIC$j  section rows
+    DERIVED_CLSRCH_SSR_CLASSNAME_LONG$j   section "L01-LEC(4236)" (class number in brackets)
+    MTG_DAYTIME$j MTG_ROOM$j MTG_INSTR$j MTG_TOPIC$j  meetings, one line each
+    SSR_CLS_DTL_WRK_ENRL_TOT$j SSR_CLS_DTL_WRK_ENRL_CAP$j  enrolled / capacity
+    $ICFieldN$hviewall$i                  "View All Sections" of course i
 """
 from __future__ import annotations
 
@@ -42,7 +59,7 @@ SEARCH_URLS = [
     f"{BASE}/psp/csprd/EMPLOYEE/SA/c/SA_LEARNER_SERVICES.CLASS_SEARCH.GBL",
 ]
 P_TERM = "CLASS_SRCH_WRK2_STRM"
-P_SUBJECT = "SSR_CLSRCH_WRK_SUBJECT"  # a dropdown (..._SUBJECT_SRCH$n) on most sites, a text box with a lookup on others
+P_SUBJECT = "SSR_CLSRCH_WRK_SUBJECT"  # a dropdown on CUHK-SZ, a text box with a lookup on some other sites
 P_CAREER = "SSR_CLSRCH_WRK_ACAD_CAREER"
 P_OPEN = "SSR_CLSRCH_WRK_SSR_OPEN_ONLY"
 P_NBR = "SSR_CLSRCH_WRK_CATALOG_NBR"
@@ -50,8 +67,15 @@ P_NBR_OP = "SSR_CLSRCH_WRK_SSR_EXACT_MATCH1"
 SEARCH = "CLASS_SRCH_WRK2_SSR_PB_CLASS_SRCH"
 MODIFY = "CLASS_SRCH_WRK2_SSR_PB_MODIFY"
 TOO_MANY = re.compile(r"exceed(s)? the maximum|maximum limit|too many", re.I)
-NO_RESULTS = re.compile(r"no results|returns no|no classes found", re.I)
+NO_RESULTS = re.compile(r"no results|returns no|no classes found|no class sections", re.I)
 INVALID = re.compile(r"invalid value|not valid|does not exist", re.I)  # a typed subject SIS does not know
+CRITERIA = re.compile(r"at least \d+ search criteria|additional (search )?criteria|more criteria", re.I)
+# The second search criterion. SIS compares course numbers as text: ">= 0" (2026-12-02 run) returned
+# only postgraduate courses (5000+), no 1000-4000 ones. "<= 5" takes every number from 1000 to 4999
+# ("5001" > "5" as text). The postgraduate pages of the ">= 0" run are kept as ge0-*.html.
+NBR_OP_LABEL = r"less than or equal|at most|<="
+NBR_VALUE = "5000"
+MAX_EXPAND = 400  # "View All Sections" clicks per results page, a guard against a link that never goes away
 
 
 def safe(text: str) -> str:
@@ -67,6 +91,15 @@ def _clean(text: str) -> str:
 
 def _cell(el) -> str:
     return _clean(el.get_text(" ")) if el is not None else ""
+
+
+def _lines(el) -> list[str]:
+    """A cell's lines (PeopleSoft puts one meeting per <br>)."""
+    if el is None:
+        return []
+    for br in el.find_all("br"):
+        br.replace_with("\n")
+    return [x for x in (_clean(t) for t in el.get_text("").split("\n")) if x]
 
 
 def page_kind(html: str) -> str:
@@ -87,14 +120,23 @@ def form_options(html: str, prefix: str) -> list[dict]:
             for o in sel.find_all("option") if o.get("value", "").strip()]
 
 
-def catalog_subjects(root: Path = ROOT) -> list[str]:
-    """Subject codes from the newest SIS catalogue snapshot (for a form whose subject field is a text box)."""
+def _catalog(root: Path = ROOT) -> list[str]:
     snaps = sorted((root / "data" / "sis").glob("*/catalog.json"))
     if not snaps:
         return []
     courses = json.loads(snaps[-1].read_text(encoding="utf-8")).get("courses", {})
-    codes = courses.keys() if isinstance(courses, dict) else [c.get("code", "") for c in courses]
-    return sorted({m.group(0) for c in codes if (m := re.match(r"[A-Z]{2,5}", c))})
+    return list(courses.keys() if isinstance(courses, dict) else [c.get("code", "") for c in courses])
+
+
+def catalog_subjects(root: Path = ROOT) -> list[str]:
+    """Subject codes from the newest SIS catalogue snapshot (for a form whose subject field is a text box)."""
+    return sorted({m.group(0) for c in _catalog(root) if (m := re.match(r"[A-Z]{2,8}", c))})
+
+
+def catalog_numbers(subject: str, codes: list[str] | None = None) -> list[str]:
+    """Course numbers the catalogue knows for one subject ("AIE" -> ["1001", "1101", ...])."""
+    codes = _catalog() if codes is None else codes
+    return sorted({m.group(1) for c in codes if (m := re.fullmatch(re.escape(subject) + r"(\d{4}[A-Z]{0,2})", c))})
 
 
 def form_subjects(html: str, fallback: list[str]) -> tuple[str, list[dict]]:
@@ -126,35 +168,95 @@ def pick_terms(options: list[dict], wanted: list[str] | None) -> tuple[list[dict
     return chosen, ""
 
 
-HEADER_RE = re.compile(r"^\s*([A-Z]{2,5})\s+(\d{4}[A-Z]{0,2})\s*-\s*(.*)$")
+HEADER_RE = re.compile(r"^\s*([A-Z]{2,8})\s+(\d{4}[A-Z]{0,2})\s*-\s*(.*)$")
+SECTION_RE = re.compile(r"^(.*?)\s*\((\d+)\)\s*$")  # "L01-LEC(4236)" -> "L01-LEC", "4236"
+
+
+def results_term(html: str) -> str:
+    """The term the results are for: "CUHK(SZ) | 2026-27 Term 1" -> "2026-27 Term 1" ("" if not shown)."""
+    el = BeautifulSoup(html, "html.parser").find(id="DERIVED_CLSRCH_SSS_PAGE_KEYDESCR")
+    return _cell(el).split("|")[-1].strip() if el else ""
+
+
+def results_subjects(html: str) -> set[str]:
+    soup = BeautifulSoup(html, "html.parser")
+    return {m.group(1) for el in soup.find_all(id=re.compile(r"^DERIVED_CLSRCH_DESCR200\$\d+$"))
+            if (m := HEADER_RE.match(_cell(el)))}
+
+
+def collapsed_groups(html: str) -> list[str]:
+    """Ids of the "View All Sections" links still on the page (courses showing only some sections).
+    Once pressed, SIS keeps the link under the same id but renames it "View 3": that one is done."""
+    soup = BeautifulSoup(html, "html.parser")
+    return [a["id"] for a in soup.find_all("a", id=re.compile(r"^\$ICField\d+\$hviewall\$\d+$"))
+            if re.match(r"view all", _cell(a), re.I)]
+
+
+def check_results(html: str, term_label: str, subject: str) -> str:
+    """Why this results page is not the search we asked for ("" when it is)."""
+    shown = results_term(html)
+    if shown and shown.lower() != term_label.lower():
+        return f"SIS showed results for {shown}, not {term_label}"
+    subs = results_subjects(html)
+    if subs and subs != {subject}:
+        return f"SIS showed subject(s) {', '.join(sorted(subs))}, not {subject}"
+    return ""
 
 
 def parse_results(html: str) -> list[dict]:
-    """One row per class section, each tagged with the course header above it."""
+    """One row per class section, each tagged with the course header above it.
+
+    Two layouts: CUHK-SZ's (section and class number together in
+    DERIVED_CLSRCH_SSR_CLASSNAME_LONG) and stock Campus Solutions (MTG_CLASS_NBR + MTG_CLASSNAME)."""
     soup = BeautifulSoup(html, "html.parser")
-    rows, course = [], {}
-    pat = re.compile(r"^(DERIVED_CLSRCH_DESCR200|MTG_CLASS_NBR)\$(\d+)$")
+    rows, course, used = [], {}, set()
+    pat = re.compile(r"^(DERIVED_CLSRCH_DESCR200|MTG_CLASS_NBR|DERIVED_CLSRCH_SSR_CLASSNAME_LONG)\$(\d+)$")
     for el in soup.find_all(id=pat):
         kind, n = pat.match(el["id"]).groups()
         if kind == "DERIVED_CLSRCH_DESCR200":
             m = HEADER_RE.match(_cell(el))
             course = {"subject": m.group(1), "nbr": m.group(2), "title": m.group(3).strip()} if m else {"raw_header": _cell(el)}
             continue
-        get = lambda name: _cell(soup.find(id=f"{name}${n}"))  # noqa: E731
+        if n in used:  # both layouts' ids on one row
+            continue
+        used.add(n)
+        get = lambda name: soup.find(id=f"{name}${n}")  # noqa: E731
+        if kind == "MTG_CLASS_NBR":
+            class_nbr, section = _cell(el), (_lines(get("MTG_CLASSNAME")) or [""])[0]
+        else:
+            long = _cell(el)
+            m = SECTION_RE.match(long)
+            section, class_nbr = (m.group(1), m.group(2)) if m else (long, "")
         status_el = soup.find(id=f"win0divDERIVED_CLSRCH_SSR_STATUS_LONG${n}")
         img = status_el.find("img") if status_el else None
-        section = get("MTG_CLASSNAME")
+        # On CUHK-SZ the meeting cells have their own running number (MTG_DAYTIME$m), not the section's;
+        # they sit in the section's meeting rows trSSR_CLSRCH_MTG1$<n>_row<k>, one row per meeting.
+        mtg_rows = soup.find_all(id=re.compile(rf"^trSSR_CLSRCH_MTG\d*\${n}_row\d+$"))
+        if mtg_rows:
+            cells = lambda name: [x for r in mtg_rows for x in _lines(r.find(id=re.compile(rf"^{name}\$\d+$")))]  # noqa: E731
+        else:  # stock layout and old mock pages: one set of cells per section, same number
+            cells = lambda name: _lines(get(name))  # noqa: E731
+        times, rooms, instr, dates = (cells(x) for x in ("MTG_DAYTIME", "MTG_ROOM", "MTG_INSTR", "MTG_TOPIC"))
+        slots = [{"days_times": t,
+                  "room": rooms[i] if i < len(rooms) else (rooms[-1] if rooms else ""),
+                  "instructor": instr[i] if i < len(instr) else (instr[-1] if instr else ""),
+                  "dates": dates[i] if i < len(dates) else (dates[-1] if dates else "")} for i, t in enumerate(times)]
+        num = lambda name: (int(x) if (x := _cell(get(name))).isdigit() else None)  # noqa: E731
         rows.append({
             **course,
             "code": f"{course.get('subject', '')}{course.get('nbr', '')}",
-            "class_nbr": _cell(el),
+            "class_nbr": class_nbr,
             "section": section,
             "component": (re.search(r"-([A-Z]{3})\b", section) or [None, ""])[1],
-            "days_times": get("MTG_DAYTIME"),
-            "room": get("MTG_ROOM"),
-            "instructor": get("MTG_INSTR"),
-            "dates": get("MTG_TOPIC") or get("MTG_DATES"),
+            "days_times": " / ".join(times),
+            "room": " / ".join(dict.fromkeys(rooms)),
+            "instructor": ", ".join(dict.fromkeys(instr)),
+            "dates": " / ".join(dict.fromkeys(dates)),
+            "slots": slots,
             "status": (img.get("alt") or img.get("title") or "") if img else _cell(status_el),
+            "enrolled": num("SSR_CLS_DTL_WRK_ENRL_TOT"),
+            "capacity": num("SSR_CLS_DTL_WRK_ENRL_CAP"),
+            "session": _cell(get("PSXLATITEM_XLATSHORTNAME")),
         })
     return rows
 
@@ -183,19 +285,35 @@ def meetings(days_times: str) -> list[dict]:
     return out
 
 
+def _slot_meetings(slots: list[dict]) -> list[dict]:
+    """Meetings of all a section's lines, each carrying its own room."""
+    return [{**m, "room": s["room"]} for s in slots for m in meetings(s["days_times"])]
+
+
+SECTION_KEYS = ("class_nbr", "section", "component", "days_times", "room", "instructor", "dates", "status",
+                "enrolled", "capacity", "session")
+
+
 def parse_term(term_dir: Path) -> dict:
-    """All result pages of one term -> {code: {title, sections: [...]}}."""
+    """All result pages of one term -> {code: {title, sections: [...]}}. A page whose results are for
+    another term (checked against term.json) is skipped."""
+    meta_file = term_dir / "term.json"
+    label = json.loads(meta_file.read_text(encoding="utf-8")).get("label", "") if meta_file.exists() else ""
     courses: dict[str, dict] = {}
     seen = set()
     for f in sorted(term_dir.glob("*.html")):
-        for r in parse_results(f.read_text(encoding="utf-8")):
+        html = f.read_text(encoding="utf-8")
+        shown = results_term(html)
+        if label and shown and shown.lower() != label.lower():
+            continue
+        for r in parse_results(html):
             key = (r["code"], r["class_nbr"], r["section"])
             if not r["code"] or key in seen:
                 continue
             seen.add(key)
             c = courses.setdefault(r["code"], {"title": r.get("title", ""), "sections": []})
-            c["sections"].append({k: r[k] for k in ("class_nbr", "section", "component", "days_times", "room",
-                                                     "instructor", "dates", "status")} | {"meetings": meetings(r["days_times"])})
+            c["sections"].append({k: r.get(k) for k in SECTION_KEYS}
+                                 | {"meetings": _slot_meetings(r["slots"]) or meetings(r["days_times"])})
     return courses
 
 
@@ -214,6 +332,12 @@ def parse_all(classes_dir: Path = CLASSES_DIR, out_dir: Path | None = None) -> d
     return {"out": str(out), "terms": {k: {"label": v.get("label"), "courses": len(v["courses"]),
                                            "sections": sum(len(c["sections"]) for c in v["courses"].values())}
                                        for k, v in terms.items()}}
+
+
+def redact_classes(html: str) -> str:
+    """redact() plus the student's name in the page banner."""
+    html = redact(html)
+    return re.sub(r'(<span[^>]*id="DERIVED_SSTSNAV_PERSON_NAME"[^>]*>)[^<]*', r"\1", html)
 
 
 # ---------------------------------------------------------------- browser helpers
@@ -249,67 +373,111 @@ def _state(fr) -> str:
         return ""
 
 
-def _message(fr) -> str:
-    """PeopleSoft message text on the page (modal alert or inline), dismissed if it has an OK button."""
-    for sel in ("#alertmsg", "[id^='DERIVED_CLSSRCH_ERROR_TEXT']", "[id^='DERIVED_SSE_DSP_SSR_MSG_TEXT']", ".PSERRORTEXT"):
+BUSY_JS = """() => {
+  try { if (typeof isLoaderInProcess === 'function' && isLoaderInProcess()) return true; } catch (e) {}
+  const w = document.getElementById('WAIT_win0');
+  if (!w) return false;
+  const s = getComputedStyle(w);
+  return s.display !== 'none' && s.visibility !== 'hidden';
+}"""
+
+
+def _busy(fr) -> bool:
+    try:
+        return bool(fr.evaluate(BUSY_JS))
+    except Exception:
+        return True  # the frame is being replaced
+
+
+class Dialogs:
+    """Browser alerts/confirms (PeopleSoft may show its messages this way): remembered, then accepted."""
+
+    def __init__(self, page):
+        self.messages: list[str] = []
+        page.on("dialog", self._on)
+
+    def _on(self, dialog) -> None:
+        self.messages.append(_clean(dialog.message))
         try:
-            box = fr.locator(sel)
-            if box.count() and box.first.is_visible():
+            dialog.accept()
+        except Exception:
+            pass
+
+    def pop(self) -> str:
+        return self.messages.pop() if self.messages else ""
+
+
+def _message(page, fr) -> str:
+    """PeopleSoft message text on the page (modal or inline), dismissed if it has an OK button."""
+    sels = ("#alertmsg", "#pt_modals .PSMODALCONTENT", "[id^='DERIVED_CLSMSG_ERROR_TEXT']",  # CUHK-SZ's yellow box
+            "[id^='DERIVED_CLSSRCH_ERROR_TEXT']",
+            "[id^='DERIVED_SSE_DSP_SSR_MSG_TEXT']", ".PSERRORTEXT", ".PSMSGTEXT")
+    for f in [fr, *[x for x in page.frames if x != fr]]:
+        for sel in sels:
+            try:
+                box = f.locator(sel)
+                if not (box.count() and box.first.is_visible()):
+                    continue
                 text = _clean(box.first.inner_text())
-                if sel == "#alertmsg":
-                    for ok in ('[id="#ICOK"]', "input[value='OK']"):
-                        if fr.locator(ok).count():
-                            fr.locator(ok).first.click(timeout=3000)
+                if sel in ("#alertmsg", "#pt_modals .PSMODALCONTENT"):
+                    for ok in ('[id="#ICOK"]', "input[value='OK']", "#ptModOK_0"):
+                        if f.locator(ok).count():
+                            f.locator(ok).first.click(timeout=3000)
                             break
                 if text:
                     return text
-        except Exception:
-            continue
+            except Exception:
+                continue
     return ""
 
 
-def act(page, action: str, until, timeout: float = 60, delay: float = 0.4) -> str:
-    fr = search_frame(page)
-    before = _state(fr)
-    try:
-        fr.evaluate("a => submitAction_win0(document.win0, a)", action)
-    except Exception:
-        pass
-    return wait_change(page, before, until, timeout, delay)
-
-
-def wait_change(page, before: str, until, timeout: float = 60, delay: float = 0.4) -> str:
+def wait_idle(page, before: str | None = None, timeout: float = 60, until=None, dialogs: Dialogs | None = None) -> str:
+    """Wait until SIS has answered: not processing, and (if ``before`` is given) a new state number.
+    Returns the frame's HTML. A browser dialog that appears meanwhile is raised as PSMessage."""
     deadline = time.time() + timeout
     while time.time() < deadline:
         time.sleep(0.3)
+        if dialogs and dialogs.messages:
+            raise PSMessage(dialogs.pop())
         try:
             fr = search_frame(page, 5)
         except PSMessage:
             continue
-        try:
-            if fr.locator("#WAIT_win0").first.is_visible():
-                continue
-        except Exception:
-            pass
-        if _state(fr) == before:
+        if _busy(fr):
+            continue
+        if before is not None and _state(fr) == before:
             continue
         html = fr.content()
-        if until(html):
-            time.sleep(delay)
-            return html
+        if until is None or until(html):
+            time.sleep(0.3)
+            return search_frame(page, 5).content()
     raise PSMessage("timeout waiting for SIS")
 
 
-def set_select(page, prefix: str, value: str) -> str:
-    """Pick an option; PeopleSoft may refresh the page on change, so wait if the state number moves."""
+def submit(page, action: str, until=None, timeout: float = 90, dialogs: Dialogs | None = None) -> str:
+    """Press a PeopleSoft button/link by its id and wait for the answer."""
+    wait_idle(page, timeout=30, dialogs=dialogs)
     fr = search_frame(page)
     before = _state(fr)
-    fr.locator(f"select[id^='{prefix}']").first.select_option(value)
-    time.sleep(0.6)
+    fr.evaluate("a => submitAction_win0(document.win0, a)", action)
+    return wait_idle(page, before, timeout, until, dialogs)
+
+
+def set_select(page, prefix: str, value: str, dialogs: Dialogs | None = None) -> str:
+    """Pick an option. If the dropdown posts back to SIS on change (term, subject), wait for that
+    answer before anything else touches the form."""
+    wait_idle(page, timeout=30, dialogs=dialogs)
     fr = search_frame(page)
-    if _state(fr) != before:
-        return wait_change(page, before, lambda h: page_kind(h) == "form", timeout=30)
-    return fr.content()
+    sel = fr.locator(f"select[id^='{prefix}']").first
+    if (sel.input_value() or "") == value:
+        return fr.content()
+    posts = "submitAction" in (sel.get_attribute("onchange") or "")
+    before = _state(fr)
+    sel.select_option(value)
+    if posts:
+        return wait_idle(page, before, 45, dialogs=dialogs)
+    time.sleep(0.3)
+    return wait_idle(page, timeout=30, dialogs=dialogs)
 
 
 def set_checkbox(page, prefix: str, checked: bool) -> None:
@@ -317,13 +485,13 @@ def set_checkbox(page, prefix: str, checked: bool) -> None:
     box = fr.locator(f"input[type=checkbox][id^='{prefix}']")
     if box.count() and box.first.is_checked() != checked:
         box.first.click()
-        time.sleep(0.6)
+        time.sleep(0.3)
 
 
 def set_text(page, prefix: str, text: str) -> None:
     fr = search_frame(page)
     box = fr.locator(f"input[type=text][id^='{prefix}'], input:not([type])[id^='{prefix}']")
-    if box.count():
+    if box.count() and box.first.input_value() != text:
         box.first.fill(text)
 
 
@@ -334,7 +502,7 @@ def open_search(page) -> str:
             fr = search_frame(page, 25)
             html = fr.content()
             if page_kind(html) == "results":
-                html = act(page, MODIFY, lambda h: page_kind(h) == "form")
+                html = submit(page, MODIFY, lambda h: page_kind(h) == "form")
             if page_kind(html) == "form":
                 return html
         except Exception:
@@ -378,7 +546,7 @@ def record(out: Path = RECORD_DIR) -> int:
                         seen[f"f{i}"] = key
                         n += 1
                         name = f"{n:03d}-{page_kind(html)}-{safe(fr.url.split('/c/')[-1].split('?')[0])[:60]}.html"
-                        (out / name).write_text(redact(html), encoding="utf-8")
+                        (out / name).write_text(redact_classes(html), encoding="utf-8")
                         (out / "index.jsonl").open("a", encoding="utf-8").write(
                             json.dumps({"n": n, "file": name, "url": fr.url.split("?")[0], "state": _state(fr),
                                         "kind": page_kind(html), "at": datetime.now().isoformat(timespec="seconds")}) + "\n")
@@ -399,8 +567,14 @@ def record(out: Path = RECORD_DIR) -> int:
 
 
 class ClassCrawler:
-    def __init__(self, page, out: Path = CLASSES_DIR, log=print, subject_mode: str = "select"):
+    def __init__(self, page, out: Path = CLASSES_DIR, log=print, subject_mode: str = "select",
+                 careers: list[dict] | None = None, catalog: list[str] | None = None):
         self.page, self.out, self.log, self.subject_mode = page, out, log, subject_mode
+        self.careers = careers or []
+        self.catalog = catalog
+        self.dialogs = Dialogs(page)
+        self.term: dict = {}
+        self.career_first = False  # set once SIS refuses "subject + course number <= 5" as 2 criteria
 
     def _done(self, term_dir: Path) -> set[str]:
         f = term_dir / "index.jsonl"
@@ -414,97 +588,164 @@ class ClassCrawler:
         with (term_dir / "index.jsonl").open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
-    def search_once(self, term_dir: Path, key: str, subject: str, career: str | None, nbr_prefix: str = "") -> str:
-        """Run one search from the form; save the results page. Returns 'ok' | 'empty' | 'too_many'."""
-        if career is not None:
-            set_select(self.page, P_CAREER, career)
+    def _back_to_form(self) -> None:
+        html = search_frame(self.page).content()
+        if page_kind(html) != "form":
+            submit(self.page, MODIFY, lambda h: page_kind(h) == "form", dialogs=self.dialogs)
+        if self.term:
+            set_select(self.page, P_TERM, self.term["value"], self.dialogs)
+
+    def _fill(self, subject: str, career: str, nbr: str, exact: bool) -> None:
+        """Fill the form for one search. Course number "<= 5" is the second criterion (NBR_OP_LABEL)."""
+        set_select(self.page, P_TERM, self.term["value"], self.dialogs)
         if self.subject_mode == "text":
             set_text(self.page, P_SUBJECT, subject)
         else:
-            set_select(self.page, P_SUBJECT, subject)
+            set_select(self.page, P_SUBJECT, subject, self.dialogs)
+        if form_options(search_frame(self.page).content(), P_CAREER):
+            set_select(self.page, P_CAREER, career, self.dialogs)
+        ops = form_options(search_frame(self.page).content(), P_NBR_OP)
+        want = r"exactly" if exact else NBR_OP_LABEL
+        op = next((o["value"] for o in ops if re.search(want, o["label"], re.I)), None)
+        if op:
+            set_select(self.page, P_NBR_OP, op, self.dialogs)
+            set_text(self.page, P_NBR, nbr if exact else NBR_VALUE)
+        else:
+            set_text(self.page, P_NBR, nbr if exact else "")
         set_checkbox(self.page, P_OPEN, False)
-        set_text(self.page, P_NBR, nbr_prefix)
-        if nbr_prefix:
-            ops = form_options(search_frame(self.page).content(), P_NBR_OP)
-            begins = next((o["value"] for o in ops if re.search(r"begin|start", o["label"], re.I)), None)
-            if begins:
-                set_select(self.page, P_NBR_OP, begins)
+        wait_idle(self.page, timeout=30, dialogs=self.dialogs)
+
+    def _expand_all(self, html: str) -> str:
+        """Press every course's "View All Sections" so the page lists all sections."""
+        tried: set[str] = set()
+        for _ in range(MAX_EXPAND):
+            links = [x for x in collapsed_groups(html) if x not in tried]
+            if not links:
+                return html
+            tried.add(links[0])
+            html = submit(self.page, links[0], lambda h: page_kind(h) == "results", dialogs=self.dialogs)
+        return html
+
+    def search_once(self, term_dir: Path, key: str, subject: str, career: str = "", nbr: str = "",
+                    exact: bool = False) -> str:
+        """One search from the form; saves the expanded results page as <key>.html.
+        Returns 'ok' | 'empty' | 'too_many' | 'criteria'."""
+        self._fill(subject, career, nbr, exact)
         fr = search_frame(self.page)
         before = _state(fr)
+        self.dialogs.messages.clear()
         fr.evaluate("a => submitAction_win0(document.win0, a)", SEARCH)
-        deadline = time.time() + 90
+        deadline = time.time() + 120
         while time.time() < deadline:
             time.sleep(0.4)
-            try:
-                fr = search_frame(self.page, 10)
-            except PSMessage:
-                continue
-            if _state(fr) == before:  # old page still showing (and maybe an old message)
-                continue
-            try:
-                if fr.locator("#WAIT_win0").first.is_visible():
+            msg = self.dialogs.pop()
+            if not msg:
+                try:
+                    fr = search_frame(self.page, 10)
+                except PSMessage:
                     continue
-            except Exception:
-                pass
-            html = fr.content()
-            if page_kind(html) == "results":
-                (term_dir / f"{key}.html").write_text(redact(html), encoding="utf-8")
-                act(self.page, MODIFY, lambda h: page_kind(h) == "form")
-                return "ok"
-            if fr.locator("[id='#ICSave']").count():  # "more than 50 classes, continue?"
-                before = _state(fr)
-                fr.evaluate("a => submitAction_win0(document.win0, a)", "#ICSave")
-                continue
-            msg = _message(fr)
-            if msg:
-                if TOO_MANY.search(msg):
-                    return "too_many"
-                if NO_RESULTS.search(msg) or (self.subject_mode == "text" and INVALID.search(msg)):
-                    return "empty"
-                if "not authorized" in msg.lower():
-                    raise AuthError(msg)
-                if "criteria" in msg.lower():
-                    raise PSMessage(f"{msg} (try again with --by-career)")
-                raise PSMessage(msg)
+                if _busy(fr) or _state(fr) == before:  # old page still showing (and maybe an old message)
+                    continue
+                html = fr.content()
+                if page_kind(html) == "results":
+                    problem = check_results(html, self.term["label"], subject)
+                    if problem:
+                        raise PSMessage(problem + " (was the browser window used during the crawl?)")
+                    html = self._expand_all(html)
+                    (term_dir / f"{key}.html").write_text(redact_classes(html), encoding="utf-8")
+                    left = collapsed_groups(html)
+                    if left:
+                        self.log(f"   ! {key}: {len(left)} course(s) still show only some sections")
+                    submit(self.page, MODIFY, lambda h: page_kind(h) == "form", dialogs=self.dialogs)
+                    return "ok"
+                if fr.locator("[id='#ICSave']").count():  # "more than 50 classes, continue?"
+                    before = _state(fr)
+                    fr.evaluate("a => submitAction_win0(document.win0, a)", "#ICSave")
+                    continue
+                msg = _message(self.page, fr)
+                if not msg:
+                    if page_kind(html) == "form":
+                        before = _state(fr)  # the form came back: give a late message a moment, then give up
+                        time.sleep(1.5)
+                        msg = self.dialogs.pop() or _message(self.page, search_frame(self.page))
+                        if not msg:
+                            raise PSMessage("SIS returned the search form without results or a message")
+                    else:
+                        continue
+            if TOO_MANY.search(msg):
+                return "too_many"
+            if NO_RESULTS.search(msg) or (self.subject_mode == "text" and INVALID.search(msg)):
+                return "empty"
+            if CRITERIA.search(msg):
+                return "criteria"
+            if "not authorized" in msg.lower():
+                raise AuthError(msg)
+            raise PSMessage(msg)
         raise PSMessage(f"no results page for {key}")
 
-    def crawl_term(self, term: dict, subjects: list[dict], careers: list[dict | None]) -> dict:
+    def search_tree(self, term_dir: Path, done: set[str], key: str, subject: str, career: str = "") -> str:
+        """Search a subject; if SIS says too many results (or wants more criteria), split it by career,
+        then by single course number from the catalogue. Every saved page is noted in index.jsonl."""
+        if key in done:
+            return "skipped"
+        if not career and self.careers and self.career_first:
+            status = "criteria"
+        else:
+            status = self.search_once(term_dir, key, subject, career)
+            if status in ("ok", "empty"):
+                self._note(term_dir, {"key": key, "status": status})
+                return status
+            self._back_to_form()
+            if status == "criteria" and not career:
+                self.career_first = True
+        if not career and self.careers:
+            self.log(f"   {key}: {'searching career by career' if status == 'criteria' else 'too many, splitting by career'}")
+            for car in self.careers:
+                self.search_tree(term_dir, done, f"{key}-{safe(car['value'])}", subject, car["value"])
+        else:
+            nbrs = catalog_numbers(subject, self.catalog)
+            if not nbrs:
+                raise PSMessage(f"{status} and no course numbers to split {subject} by")
+            self.log(f"   {key}: {status}, searching {len(nbrs)} course numbers one by one")
+            for nbr in nbrs:
+                sub = f"{key}-{nbr}"
+                if sub in done:
+                    continue
+                st = self.search_once(term_dir, sub, subject, career, nbr, exact=True)
+                if st not in ("ok", "empty"):
+                    self._back_to_form()
+                    st = "failed"
+                self._note(term_dir, {"key": sub, "status": st})
+        self._note(term_dir, {"key": key, "status": "ok", "split": True})
+        return "ok"
+
+    def crawl_term(self, term: dict, subjects: list[dict]) -> dict:
+        self.term = term
         term_dir = self.out / safe(term["label"])
         term_dir.mkdir(parents=True, exist_ok=True)
         (term_dir / "term.json").write_text(json.dumps(term, ensure_ascii=False), encoding="utf-8")
         done = self._done(term_dir)
-        stats = {"ok": 0, "empty": 0, "split": 0, "failed": 0, "skipped": 0}
+        stats = {"ok": 0, "empty": 0, "failed": 0, "skipped": 0}
         for s in subjects:
-            for car in careers:
-                key = safe(s["value"] + (f"-{car['value']}" if car else ""))
-                if key in done:
-                    stats["skipped"] += 1
-                    continue
-                t0 = time.time()
-                try:
-                    status = self.search_once(term_dir, key, s["value"], car["value"] if car else None)
-                    if status == "too_many":  # split by the first digit of the course number
-                        stats["split"] += 1
-                        for d in "123456789":
-                            sub = f"{key}-{d}"
-                            if sub in done:
-                                continue
-                            st = self.search_once(term_dir, sub, s["value"], car["value"] if car else None, d)
-                            self._note(term_dir, {"key": sub, "status": st})
-                        set_text(self.page, P_NBR, "")
-                        status = "ok"
-                    self._note(term_dir, {"key": key, "status": status})
-                    stats[status] += 1
+            key = safe(s["value"])
+            t0 = time.time()
+            try:
+                status = self.search_tree(term_dir, done, key, s["value"])
+                stats[status] += 1
+                if status != "skipped":
                     self.log(f"   {key}: {status}  {time.time() - t0:.1f}s")
-                except AuthError:
-                    raise
-                except PSMessage as e:
-                    stats["failed"] += 1
-                    self._note(term_dir, {"key": key, "status": "failed", "error": str(e)})
-                    self.log(f"   ! {key}: {e}")
-                    self._debug(term_dir, key)
+            except AuthError:
+                raise
+            except PSMessage as e:
+                stats["failed"] += 1
+                self._note(term_dir, {"key": key, "status": "failed", "error": str(e)})
+                self.log(f"   ! {key}: {e}")
+                self._debug(term_dir, key)
+                try:
+                    self._back_to_form()
+                except PSMessage:
                     open_search(self.page)
-                    set_select(self.page, P_TERM, term["value"])
+                    set_select(self.page, P_TERM, term["value"], self.dialogs)
         return stats
 
     def _debug(self, term_dir: Path, key: str) -> None:
@@ -512,7 +753,7 @@ class ClassCrawler:
         d.mkdir(exist_ok=True)
         try:
             self.page.screenshot(path=str(d / f"{key}.png"))
-            (d / f"{key}.html").write_text(redact(search_frame(self.page, 5).content()), encoding="utf-8")
+            (d / f"{key}.html").write_text(redact_classes(search_frame(self.page, 5).content()), encoding="utf-8")
         except Exception:
             pass
 
@@ -521,14 +762,15 @@ def keep_form(html: str, name: str, out: Path = RECORD_DIR) -> Path:
     """Save the Class Search form as SIS showed it (redacted), so a failed run still shows the real page."""
     out.mkdir(parents=True, exist_ok=True)
     f = out / f"{datetime.now():%Y%m%d-%H%M%S}-{safe(name)}.html"
-    f.write_text(redact(html), encoding="utf-8")
+    f.write_text(redact_classes(html), encoding="utf-8")
     return f
 
 
 def run_crawl(page, html: str, terms: list[str] | None, subjects: set[str] | None = None, by_career: bool = False,
               list_only: bool = False, limit: int | None = None, out: Path = CLASSES_DIR, log=print,
-              fallback_subjects: list[str] | None = None) -> int:
-    """Everything after login, starting on the Class Search form ``html``."""
+              fallback_subjects: list[str] | None = None, catalog: list[str] | None = None) -> int:
+    """Everything after login, starting on the Class Search form ``html``.
+    ``by_career`` is kept for the CLI; careers are now used automatically when a subject needs splitting."""
     kept = keep_form(html, "form", out / "_record")
     term_opts = form_options(html, P_TERM)
     log("Terms SIS offers: " + "; ".join(f"{o['label']} [{o['value']}]" for o in term_opts))
@@ -542,9 +784,11 @@ def run_crawl(page, html: str, terms: list[str] | None, subjects: set[str] | Non
         log(f"Which term? {problem}.")
         return 1
     fallback = catalog_subjects() if fallback_subjects is None else fallback_subjects
+    crawler = None
     for term in chosen:
         log(f"\n== {term['label']}")
-        html = set_select(page, P_TERM, term["value"])
+        crawler = crawler or ClassCrawler(page, out, log, catalog=catalog)
+        html = set_select(page, P_TERM, term["value"], crawler.dialogs)
         kept = keep_form(html, f"form-{term['value']}", out / "_record")
         mode, subs = form_subjects(html, fallback)
         if mode == "none" or not subs:
@@ -557,18 +801,19 @@ def run_crawl(page, html: str, terms: list[str] | None, subjects: set[str] | Non
             subs = [x for x in subs if x["value"] in subjects]
         if limit:
             subs = subs[:limit]
-        careers = form_options(html, P_CAREER) if by_career else [None]
-        log(f"   {len(subs)} subjects" + (f" x {len(careers)} careers" if by_career else ""))
+        crawler.subject_mode = mode
+        crawler.careers = form_options(html, P_CAREER)
+        log(f"   {len(subs)} subjects. Leave the browser window alone until the crawl ends.")
         try:
-            stats = ClassCrawler(page, out, log, mode).crawl_term(term, subs, careers)
+            stats = crawler.crawl_term(term, subs)
         except AuthError as e:
             log(f"\nSTOP: {e}. Log in again and rerun: it resumes.")
             return 1
         log(f"   done: {stats}")
-        if not stats["ok"] and not stats["skipped"]:
+        if not stats["ok"] and not stats["skipped"] and not stats["empty"]:
             log("   No result page was saved for this term. Screenshots of the failures are in " + str(out / safe(term["label"]) / "_debug"))
             return 1
-    log("\nNow disconnect the VPN and run:  uv run cuhksz-courses sis classes parse")
+    log("\nNow run:  uv run cuhksz-courses sis classes parse")
     return 0
 
 
@@ -577,7 +822,7 @@ def crawl(terms: list[str] | None = None, subjects: set[str] | None = None, by_c
     try:
         from playwright.sync_api import sync_playwright
     except ImportError:
-        print("Playwright is missing. Run once (off VPN):  uv sync --extra sis")
+        print("Playwright is missing. Run once:  uv sync --extra sis")
         return 2
     with sync_playwright() as p:
         ctx = launch(p, profile=PROFILE_DIR)

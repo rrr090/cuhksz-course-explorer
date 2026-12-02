@@ -213,7 +213,7 @@ def main(argv: list[str] | None = None) -> int:
     r = cls.add_parser("crawl", help="search every subject of a term and save the result pages (on VPN)")
     r.add_argument("--terms", help='terms to crawl, comma separated full labels or codes, e.g. "2026-27 Term 2" (see --list)')
     r.add_argument("--subjects", help="only these subjects, e.g. AIE,CSC (default: all)")
-    r.add_argument("--by-career", action="store_true", help="search each career separately (if SIS wants 2 criteria)")
+    r.add_argument("--by-career", action="store_true", help="no longer needed: careers are used automatically when SIS wants it")
     r.add_argument("--list", action="store_true", help="only print the terms SIS offers")
     r.add_argument("--limit", type=int, help="only the first N subjects (test run)")
     r.set_defaults(func=cmd_classes_crawl)

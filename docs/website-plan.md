@@ -155,7 +155,27 @@ the subject in a text box, not a dropdown. Now the crawler:
 - stops with a message instead of creating empty term folders when it cannot find the subject field.
 Tested end to end against the mock in both modes (`tests/mock_class_search.py 8765 text`).
 
-On campus VPN, in the project folder:
+**Fixed 2026-12-02** (why the 2026-11-29 run stalled on the search form). The pages saved that day show:
+- The form says "Select at least 2 search criteria". "Show open classes only" counts as one, so after the
+  crawler unticked it, a subject alone was refused. The refusal can come as a browser alert, which
+  Playwright closed silently, so the crawler waited on the form until a search was done by hand in the window.
+  That page (AIE, Term 1, open classes only) was then saved as GGE / Term 2, and the parser read 0 rows from it.
+- The subject dropdown posts back to SIS on change (like the term). The crawler moved on after 0.6 s, so
+  its next steps could land while SIS was still answering and get lost.
+- Results show at most 3 sections per course ("First 1-3 of 6") until "View All Sections" is pressed.
+- CUHK-SZ result rows use `DERIVED_CLSRCH_SSR_CLASSNAME_LONG$j` ("L01-LEC(4236)"), not `MTG_CLASS_NBR$j`.
+
+The crawler now waits for SIS to go idle and for a new state number after every change; adds
+"course number >= 0" as a second criterion that matches everything (if SIS does not count it, it
+searches career by career, and remembers that for the rest of the run); listens for browser dialogs;
+presses every "View All Sections" before saving; refuses a results page whose term or subject is not
+the one it asked for; splits a too-big subject by career, then by single course number from the
+catalogue. The parser reads the CUHK-SZ layout (plus enrolled/capacity, session, one room per meeting)
+and skips pages for another term. The mock copies all of this (`tests/mock_class_search.py 8765
+[text] [nbr-ignored]`); all three modes pass end to end in headless Edge. The bad 2026-11-29 page
+moved to `raw/sis/classes/_record/bad-2026-11-29/`. **Leave the browser window alone during a crawl.**
+
+In the project folder:
 
     uv run --extra sis cuhksz-courses sis classes crawl --list
         # logs in, opens Class Search, prints the terms SIS offers, stops
@@ -169,7 +189,12 @@ If Class Search does not open or the crawl fails on the first subject:
     uv run --extra sis cuhksz-courses sis classes record
         # click through one search by hand; every page state is saved to raw/sis/classes/_record/
 
-Then off VPN: `uv run cuhksz-courses sis classes parse` writes `classes.json`
+Then: `uv run cuhksz-courses sis classes parse` writes `classes.json`
 into the newest `data/sis/<date>/` snapshot. Raw pages stay in
 `raw/sis/classes/<term>/` (git-ignored); failures leave a screenshot and the
 page in `raw/sis/classes/<term>/_debug/`.
+
+**2026-12-02, full Term 2 run:** 117 subjects, 344 courses, all of them postgraduate (5000+): with
+"course number >= 0" SIS returned no 1000-4000 course (course numbers are compared as text). On the
+user's call the second criterion is now "course number <= 5" (`NBR_VALUE`), which covers 1000-4999.
+The ">= 0" pages are kept as `ge0-*.html` (index `_ge0-index.jsonl`) and merged by `parse`.
