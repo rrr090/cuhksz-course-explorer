@@ -27,7 +27,7 @@ This is a student project, not an official CUHK-Shenzhen service. 本项目为�
 | **Who is it for?** | CUHK-Shenzhen undergraduates, especially first-year and international students planning four years from a study-scheme PDF. | 港中深本科生，尤其是需要对着修读方案 PDF 规划四年的新生和国际学生。 |
 | **What problem does it solve?** | The study scheme is a PDF, prerequisites are in SIS, and nothing checks a plan, so mistakes show up only in course selection. | 修读方案是 PDF，先修要求在 SIS 里，也没有工具检查规划，错误往往到选课时才暴露。 |
 | **How is it used?** | Sign in with a campus email, pick a major, press *Fill recommended plan*, adjust it, then ask the *Advisor* what to take next term. | 用校园邮箱登录，选择专业，点 *填入推荐规划* 并调整，再让 *选课建议* 推荐下学期的课程。 |
-| **What changed after feedback?** | Official SIS prerequisites instead of guesses, fewer controls on each page, and a short course picker instead of long dropdowns. After other students' feedback: grouped navigation and a simpler Filters panel. Details: [User feedback and improvements](#user-feedback-and-improvements). | 先修要求改用 SIS 官方数据；每页控件更少；长下拉菜单换成简短的选课框。根据其他同学的反馈：导航分组，筛选面板更简洁。详见 [用户反馈与改进](#用户反馈与改进)。 |
+| **What changed after feedback?** | Official SIS prerequisites instead of guesses, fewer controls on each page, and a short course picker instead of long dropdowns. After other students' feedback: a calmer dark design, summer sessions and English exemption, a timetable, grouped navigation and a simpler Filters panel. Details: [User feedback and improvements](#user-feedback-and-improvements). | 先修要求改用 SIS 官方数据；每页控件更少；长下拉菜单换成简短的选课框。根据其他同学的反馈：更沉稳的深色设计、暑期学期和英语免修、课表、导航分组、更简洁的筛选面板。详见 [用户反馈与改进](#用户反馈与改进)。 |
 
 ---
 
@@ -130,20 +130,23 @@ created. The full history is in this repository's commits.
 | What was wrong | What changed |
 |---|---|
 | Prerequisites were guessed from course titles and could be wrong | The SIS catalogue is now crawled and its enrolment rules parsed, so the planner checks the official rules |
-| Pages had too many buttons and options | Fewer controls per page; the plan setup folds into one summary line (`060d8fb`) |
-| The one-screen "workspace" redesign was harder to use than the classic layout | Classic layout kept as the main page, with the new dark colours; the workspace link was later taken out of the menu, so there is one interface |
 | The advisor showed "no programme chosen yet" after a major was picked in My plan | The advisor now takes the major, term and finished courses from the plan when it opens |
 | On a phone the advisor's suggestion cards ran off the right edge | The card headers now wrap on small screens |
 | The elective slots in My plan opened a dropdown of every possible course (up to 74), which looked cluttered | Each slot now opens a short picker: the 6 best fits first (prerequisites met, runs that term), a search box for the rest |
 | On a phone the Filters panel did not open at all: the sideways-scrolling filter row cut it off | On a phone the Filters panel now opens as a sheet from the bottom of the screen |
 | The free host put the site to sleep when the outside keep-alive ping failed, so the first visit took about 20 seconds | The server now keeps itself awake by requesting its own health check every 10 minutes, with no outside service |
 
-**From other students** (first round, December 2026; names are not given):
+**From other students** (names are not given; each round is in the [AI collaboration log](AI_COLLABORATION_LOG.md)):
 
 | Users | Feedback | What we changed |
 |---|---|---|
-| Group 1 | Navigation was too hard | The sidebar is split into three labelled groups: *Plan* (My plan, Timetable), *Explore* (Courses, Saved, Insights) and *Help* (Advisor, Home). On a phone the bottom bar has 4 tabs (Courses, My plan, Timetable, Advisor) and a *More* sheet for the rest, instead of 7 squeezed tabs |
-| Group 2 | The course filters menu was too cluttered | The Filters panel now has labelled groups with tap-to-pick buttons for level, "show only" and undergraduate / postgraduate, a *Reset* link and a *Show N courses* button. Sorting moved out of the panel to the top of the course list |
+| International students (28 Nov) | The interface looked too complicated and cluttered | Left sidebar, a Home dashboard, course cards with a full course page, a colour for each subject and a hover preview |
+| International students (29 Nov) | Pages had too many buttons and options | Fewer controls per page; the plan setup folds into one summary line (`060d8fb`) |
+| International students (29 Nov) | They did not like the colour palette and overall look of the white interface | Two rebuilds were tried; the classic layout was kept with new dark colours, and the extra workspace view was later taken out, so there is one interface |
+| International students (30 Nov) | No summer sessions; students exempted from English were told they still needed ENG1001; "+ Add course" opened a long, old-looking list | Optional summer sessions (6 free units over the whole degree); an ENG1001 / ENG1002 exemption counts as passed and moves its units to free electives; a short course picker |
+| International students (2 Dec) | They wanted to plan a weekly timetable without clashes | A Timetable page with clash warnings and "Arrange without clashes", on 2025-26 Term 2 test data that is clearly marked |
+| Testers, group 1 (6 Dec) | Navigation was too hard | The sidebar is split into three labelled groups: *Plan* (My plan, Timetable), *Explore* (Courses, Saved, Insights) and *Help* (Advisor, Home). On a phone the bottom bar has 4 tabs (Courses, My plan, Timetable, Advisor) and a *More* sheet for the rest, instead of 7 squeezed tabs |
+| Testers, group 2 (6 Dec) | The course filters menu was too cluttered | The Filters panel now has labelled groups with tap-to-pick buttons for level, "show only" and undergraduate / postgraduate, a *Reset* link and a *Show N courses* button. Sorting moved out of the panel to the top of the course list |
 
 ### Data and privacy
 
@@ -283,20 +286,23 @@ No licence: the code may be read, but all rights are reserved.
 | 问题 | 改进 |
 |---|---|
 | 先修要求是根据课程名称推测的，可能不准确 | 现在会爬取 SIS 课程目录并解析选课要求，规划器检查的是官方规则 |
-| 页面上的按钮和选项太多 | 每页减少控件；规划设置收进一行摘要（`060d8fb`） |
-| 一屏式"工作台"新布局比经典布局难用 | 主页面保留经典布局并使用新的深色配色；之后又从菜单中移除了工作台入口，只保留一个界面 |
 | 在"我的规划"中选好专业后，选课建议仍显示"还没有选择专业" | 打开选课建议时，会从规划中读取专业、学期和已修课程 |
 | 在手机上，推荐课程卡片超出屏幕右侧 | 小屏幕上卡片标题会自动换行 |
 | "我的规划"中的选修位置会打开一个列出所有可选课程（最多 74 门）的下拉框，显得很乱 | 现在每个位置打开一个简短的选课框：先显示最合适的 6 门（已满足先修、该学期开课），其余可以搜索 |
 | 在手机上，筛选面板完全打不开：可横向滚动的筛选栏把它遮住了 | 手机上的筛选面板现在从屏幕底部弹出 |
 | 外部的保活请求失败后，免费主机让网站进入休眠，第一次打开要等大约 20 秒 | 服务器现在每 10 分钟请求一次自己的健康检查接口，自己保持在线，不再依赖外部服务 |
 
-**来自其他同学**（第一轮，2026 年 12 月；不公开姓名）：
+**来自其他同学**（不公开姓名；每一轮的详情见 [AI 协作记录](AI_COLLABORATION_LOG.md)）：
 
 | 用户 | 反馈 | 改进 |
 |---|---|---|
-| 第一组 | 导航太难用 | 侧边栏分成三个带标题的组：*规划*（我的规划、课表）、*浏览*（课程、已收藏、全局洞察）和 *帮助*（选课建议、首页）。手机底部栏从挤在一起的 7 个标签改为 4 个（课程、我的规划、课表、选课建议），其余页面放进 *更多* |
-| 第二组 | 课程筛选菜单太乱 | 筛选面板分成带标题的几组，级别、"只显示"和本科 / 研究生都改成点选按钮，并加了 *重置* 和 *查看 N 门课程* 按钮。排序移出面板，放到课程列表上方 |
+| 国际学生（11 月 28 日） | 界面太复杂、太乱 | 左侧边栏、首页面板、课程卡片和课程详情页、按学科配色、悬停预览 |
+| 国际学生（11 月 29 日） | 页面上的按钮和选项太多 | 每页减少控件；规划设置收进一行摘要（`060d8fb`） |
+| 国际学生（11 月 29 日） | 不喜欢白色界面的配色和整体观感 | 尝试了两次重做；保留经典布局并换成新的深色配色，之后移除了额外的工作台界面，只保留一个界面 |
+| 国际学生（11 月 30 日） | 不能加暑期学期；英语免修的同学仍被提示需要先修 ENG1001；"添加课程"弹出又长又旧的列表 | 可选的暑期学期（全程最多 6 个免费学分）；ENG1001 / ENG1002 免修计为已修，学分转到自由选修；简短的选课框 |
+| 国际学生（12 月 2 日） | 希望能排出不冲突的每周课表 | 新增课表页面，有冲突提示和"自动排课"，使用明确标注的 2025-26 第二学期测试数据 |
+| 测试者第一组（12 月 6 日） | 导航太难用 | 侧边栏分成三个带标题的组：*规划*（我的规划、课表）、*浏览*（课程、已收藏、全局洞察）和 *帮助*（选课建议、首页）。手机底部栏从挤在一起的 7 个标签改为 4 个（课程、我的规划、课表、选课建议），其余页面放进 *更多* |
+| 测试者第二组（12 月 6 日） | 课程筛选菜单太乱 | 筛选面板分成带标题的几组，级别、"只显示"和本科 / 研究生都改成点选按钮，并加了 *重置* 和 *查看 N 门课程* 按钮。排序移出面板，放到课程列表上方 |
 
 ### 数据与隐私
 
