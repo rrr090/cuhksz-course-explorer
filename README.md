@@ -189,9 +189,11 @@ On Render's free plan the server keeps itself awake: it requests its own `/api/h
 
 ### Known gaps
 
-- Next term's class timetable is not loaded yet. The SIS Class Search crawler (`sis classes`) has been
-  fixed and tested against a mock, but not yet re-run on the real SIS. Until then the advisor cannot know
-  which courses run next term: it warns when the scheme or past offerings place a course in the other term.
+- The **Timetable** page uses last year's 2025-26 Term 2 classes (496 courses, 2,014 sections, crawled
+  from the real SIS) as test data, and says so on the page. Next term's undergraduate classes are not in
+  SIS yet; the crawl (`sis classes`) will be rerun when course selection opens. Until then the class times
+  are only examples, and the advisor cannot know which courses run next term: it warns when the scheme or
+  past offerings place a course in the other term.
 - The study schemes were converted from the PDFs with the help of an LLM, then checked by `schemes check`
   (codes against SIS, unit totals) and by tests that complete each recommended pattern. Each file's
   `review` list names what could not be expressed. The registry PDF is the authority.
@@ -315,7 +317,7 @@ No licence: the code may be read, but all rights are reserved.
 
 ### 已知不足
 
-- 下学期的课表尚未导入。SIS 课表爬虫（`sis classes`）已修复并通过模拟测试，但还没有在真实的 SIS 上重新运行。在此之前，选课建议无法确定哪些课下学期开课；如果培养方案或往年开课记录显示某门课在另一个学期开，它会提醒你。
+- **课表** 页面用的是从真实 SIS 爬取的上一学年 2025-26 第二学期课程（496 门课、2,014 个班）作为测试数据，页面上也有说明。下学期的本科课程还没有出现在 SIS 中，选课开放时会重新运行爬虫（`sis classes`）。在此之前，上课时间仅供参考，选课建议也无法确定哪些课下学期开课；如果培养方案或往年开课记录显示某门课在另一个学期开，它会提醒你。
 - 培养方案是在大语言模型的帮助下从 PDF 转换的，并经过 `schemes check`（对照 SIS 检查课程代码和学分总数）和测试（逐一完成每个推荐方案）检查。每个文件的 `review` 列表写明了无法表达的规则。以教务处的 PDF 为准。
 
 ### 许可
