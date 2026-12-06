@@ -242,8 +242,10 @@ export function initAdvisor(X) {
   let started = false;
   const asked = new Set();
 
+  // The AI writes a little Markdown: show **bold** as bold and drop heading marks, instead of printing the symbols.
+  const rich = (text) => text.replace(/^#{1,4}\s+/gm, "").split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? h("b", {}, part) : part));
   function say(role, text, ...extra) {
-    log.append(h("li", { class: role === "user" ? "me" : "" }, text, ...extra));
+    log.append(h("li", { class: role === "user" ? "me" : "" }, ...(role !== "user" && typeof text === "string" ? rich(text) : [text]), ...extra));
     log.scrollTop = log.scrollHeight;
     if (typeof text === "string") chat.push({ role: role === "user" ? "user" : "assistant", content: text });
   }
