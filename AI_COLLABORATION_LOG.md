@@ -121,7 +121,7 @@ The change was live on the website within a minute, and the owner asked for more
 
 ## Feedback from other students: navigation, filters, keep-alive · 其他同学的反馈：导航、筛选、保活
 
-**Date:** 6 December 2026 · **Commit:** *(added when the change is published)*
+**Date:** 6 December 2026 · **Commit:** [`2f14617`](https://github.com/rrr090/cuhksz-course-explorer/commit/2f14617) "Act on testers' feedback: grouped navigation, simpler Filters, self keep-alive"
 
 ### Key prompts (the owner)
 
@@ -197,11 +197,14 @@ tables (English and Chinese) and to the welcome page's "What testing changed" ca
 ### The owner's decision
 
 The owner chose the navigation fix and named the screen to clean up (see the prompts above).
-Publishing: *to be added when the owner approves the push.*
+Claude Code then listed the changes and asked whether to publish them. The owner approved:
+
+> Push
+> *(6 Dec, 15:53)*
 
 ### 中文摘要
 
 - **作者的反馈：** 第一组测试者觉得"导航太难用"，另一组觉得课程（筛选）菜单"有点乱"；另外，保活定时任务失败了。作者选择"给侧边栏分组"，并让 Claude Code 自己修好保活任务（"you fix the cron job"）。
 - **发现的问题：** 侧边栏 7 个页面排成一列，没有分组，手机底部栏挤着 7 个标签；筛选弹窗里有 5 个宽度不一的下拉框和 2 个复选框，排序也混在里面；在手机上筛选弹窗完全打不开；网站已经休眠（第一次请求 23.4 秒）。
 - **修改：** 侧边栏分成 **规划**、**浏览**、**帮助** 三组；手机底部栏改为 4 个标签加 **更多**；筛选面板改用点选按钮，加了 **重置** 和 **查看 N 门课程**，排序移到列表上方；手机上的筛选从底部弹出；服务器每 10 分钟请求一次自己的健康检查接口，自己保持在线。README 和欢迎页也补充了这些反馈。
-- **作者的决定：** 选择了导航方案并指明要整理的界面；是否发布待作者确认。
+- **作者的决定：** 选择了导航方案并指明要整理的界面；随后同意发布（"Push"）。
