@@ -79,7 +79,7 @@ university-internal: keep the repository / image **private**.
 | `BREVO_API_KEY` | with brevo | Brevo API key |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD` | with smtp | SMTP login |
 | `DEEPSEEK_API_KEY` | optional | turns on the AI review and AI chat; without it the rule-based advisor still works |
-| `DEEPSEEK_MODEL`, `DEEPSEEK_BASE_URL` | optional | default `deepseek-chat`, `https://api.deepseek.com` |
+| `DEEPSEEK_MODEL`, `DEEPSEEK_BASE_URL` | optional | default `deepseek-flash`, `https://api.deepseek.com` |
 | `COURSES_ADVISOR_PER_USER_DAY`, `COURSES_ADVISOR_GLOBAL_DAY` | optional | AI call caps (30 / 2000) |
 | `COURSES_ALLOWED_DOMAINS` | optional | default `link.cuhk.edu.cn,cuhk.edu.cn` |
 

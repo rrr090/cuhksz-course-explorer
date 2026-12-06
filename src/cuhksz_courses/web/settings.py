@@ -36,7 +36,7 @@ class Settings:
     smtp: dict = field(default_factory=dict)
     brevo_key: str = ""
     deepseek_key: str = ""
-    deepseek_model: str = "deepseek-chat"
+    deepseek_model: str = "deepseek-flash"
     deepseek_url: str = "https://api.deepseek.com"
     advisor_per_user_day: int = 30
     advisor_global_day: int = 2000
@@ -70,7 +70,7 @@ class Settings:
                   "user": env("SMTP_USER", ""), "password": env("SMTP_PASSWORD", "")},
             brevo_key=env("BREVO_API_KEY", ""),
             deepseek_key=env("DEEPSEEK_API_KEY", ""),
-            deepseek_model=env("DEEPSEEK_MODEL", "deepseek-chat"),
+            deepseek_model=env("DEEPSEEK_MODEL", "deepseek-flash"),
             deepseek_url=env("DEEPSEEK_BASE_URL", "https://api.deepseek.com"),
             advisor_per_user_day=int(env("COURSES_ADVISOR_PER_USER_DAY", "30")),
             advisor_global_day=int(env("COURSES_ADVISOR_GLOBAL_DAY", "2000")),

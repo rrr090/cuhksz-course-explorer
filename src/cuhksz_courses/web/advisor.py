@@ -107,7 +107,7 @@ class LLMError(RuntimeError):
 
 
 class DeepSeek:
-    def __init__(self, key: str, model: str = "deepseek-chat", client: httpx.Client | None = None, timeout: float = 60,
+    def __init__(self, key: str, model: str = "deepseek-flash", client: httpx.Client | None = None, timeout: float = 60,
                  base_url: str = "https://api.deepseek.com"):
         self.key, self.model = key, model
         self.url = base_url.rstrip("/") + "/chat/completions"

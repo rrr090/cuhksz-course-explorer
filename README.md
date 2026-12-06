@@ -11,14 +11,13 @@
 **[English](#english) · [中文](#中文)**
 
 **Live site:** https://cuhksz-course-explorer.onrender.com (a public welcome page; the app itself needs a campus email login)
-**Demo account:** *to be added before submission*
 **Category:** Campus Life (course planning), with Language and Intercultural Communication (English / 中文 interface)
 
 This is a student project, not an official CUHK-Shenzhen service. 本项目为学生个人作品，并非香港中文大学（深圳）官方服务。
 
-![27-second demo: fill a plan, search a course, ask the advisor, switch to Chinese](docs/screenshots/demo.gif)
+![31-second demo: fill a plan, filter and search courses, ask the advisor, switch to Chinese](docs/screenshots/demo.gif)
 
-*The demo above: pick a major and fill the recommended plan, search for a course, ask the advisor for next term, switch the interface to 中文. (SIS description text is blurred.)*
+*The demo above: pick a major and fill the recommended plan, filter and search the courses, ask the advisor for next term, switch the interface to 中文. (SIS description text is blurred.)*
 
 ### At a glance · 一览
 
@@ -26,7 +25,7 @@ This is a student project, not an official CUHK-Shenzhen service. 本项目为�
 |---|---|---|
 | **Who is it for?** | CUHK-Shenzhen undergraduates, especially first-year and international students planning four years from a study-scheme PDF. | 港中深本科生，尤其是需要对着修读方案 PDF 规划四年的新生和国际学生。 |
 | **What problem does it solve?** | The study scheme is a PDF, prerequisites are in SIS, and nothing checks a plan, so mistakes show up only in course selection. | 修读方案是 PDF，先修要求在 SIS 里，也没有工具检查规划，错误往往到选课时才暴露。 |
-| **How is it used?** | Sign in with a campus email, pick a major, press *Fill recommended plan*, adjust it, then ask the *Advisor* what to take next term. | 用校园邮箱登录，选择专业，点 *填入推荐规划* 并调整，再让 *选课建议* 推荐下学期的课程。 |
+| **How is it used?** | Sign in with a campus email, pick a major, press *Fill recommended plan*, adjust it, try next term's week in *Timetable*, then ask the *Advisor* what to take. | 用校园邮箱登录，选择专业，点 *填入推荐规划* 并调整，在 *课表* 里试排下学期的一周，再让 *选课建议* 推荐课程。 |
 | **What changed after feedback?** | Official SIS prerequisites instead of guesses, fewer controls on each page, and a short course picker instead of long dropdowns. After other students' feedback: a calmer dark design, summer sessions and English exemption, a timetable, grouped navigation and a simpler Filters panel. Details: [User feedback and improvements](#user-feedback-and-improvements). | 先修要求改用 SIS 官方数据；每页控件更少；长下拉菜单换成简短的选课框。根据其他同学的反馈：更沉稳的深色设计、暑期学期和英语免修、课表、导航分组、更简洁的筛选面板。详见 [用户反馈与改进](#用户反馈与改进)。 |
 
 ---
@@ -59,10 +58,12 @@ Students end up keeping their plan in a spreadsheet and checking rules by hand.
 
 | | |
 |---|---|
-| **Courses** | Search all 1,733 SIS courses (1,658 undergraduate) by code, title or topic. Each course page shows the SIS record, the official prerequisites, corequisites and exclusions, when it usually runs, and a link to the library course guide. |
-| **My plan** | An 8-term board (12 for Clinical Medicine). Pick your major and press *Fill recommended plan*. It checks the study scheme (all 40 schemes on the registry site, with streams, concentrations and double majors), University Core, prerequisite order, exclusions and units per term, and says in plain words what is missing. |
+| **Courses** | Search all 1,733 SIS courses (1,658 undergraduate) by code, title or topic, or describe what you want in any language (*smart search*), and narrow the list with the Filters panel. Each course page shows the SIS record, the official prerequisites, corequisites and exclusions, when it usually runs, and a link to the library course guide. |
+| **My plan** | An 8-term board (12 for Clinical Medicine). Pick your major and press *Fill recommended plan*. It checks the study scheme (all 40 schemes on the registry site, with streams, concentrations and double majors), University Core, prerequisite order, exclusions and units per term, and says in plain words what is missing. Optional summer sessions, the ENG1001 / ENG1002 exemption, and a load meter that marks a heavy term (contact hours and final exams). |
 | **Advisor** | Suggests next term's courses, either from a short form or in a chat. Required courses due this term come first, then the ones that unlock the most later courses, then electives matching your interests (type them in any language). Every suggestion meets the official SIS prerequisites. |
+| **Timetable** | Bring in next term's courses from My plan, pick a section for each lecture and tutorial, see the week, and let *Arrange without clashes* fix overlaps. It uses 2025-26 Term 2 classes as clearly marked test data (see Known gaps). |
 | **Compare / Saved** | Up to 4 courses side by side; a heart keeps a course for later. |
+| **Insights** | The whole catalogue at once: what each course unlocks (a prerequisite map), how courses are assessed and how heavy they are by school, and which courses teach the same topics. |
 | **English / 中文** | The whole interface switches language with one click. Course titles show both names where SIS has them. |
 | **Phone** | A phone layout with a bottom tab bar: Courses, My plan, Timetable, Advisor, and More for the other pages. |
 | **Welcome page** | A public page before sign-in: who the site is for, the problem, how it works (with screenshots), what happens to your data, and the competition attribution. Shared links show a preview card. |
@@ -74,6 +75,8 @@ Students end up keeping their plan in a spreadsheet and checking rules by hand.
 | ![Course search cards](docs/screenshots/courses.png) | ![Course page with prerequisites and facts](docs/screenshots/course.png) |
 | **中文界面** | **Home** |
 | ![The plan in Chinese](docs/screenshots/plan-zh.png) | ![Home: progress to graduation and next term](docs/screenshots/home.png) |
+| **Timetable** | **Insights** |
+| ![Week grid with next term's courses from the plan](docs/screenshots/timetable.png) | ![Prerequisite map: what MAT1001 unlocks](docs/screenshots/insights.png) |
 | **Welcome page (public, before sign-in)** | |
 | ![Public welcome page with the four questions](docs/screenshots/welcome.png) | |
 
@@ -88,10 +91,11 @@ record. Course descriptions copied from SIS are blurred, because SIS text is not
 
 1. Open the site. The welcome page explains what it does; press **Sign in** and enter your `@link.cuhk.edu.cn` email. A 6-digit code is sent to that address.
 2. Go to **My plan**, choose your major (and stream, if you have one), and press **Fill recommended plan**.
-3. Set **Next term**, so that earlier terms count as done. Move courses by dragging them, or with **+ Add course**.
-4. Read the bar at the top: *No problems*, or a list of what is wrong (a missing prerequisite, too many units, an unfilled elective).
-5. Open **Advisor**, type what you are interested in if you like, and press **Suggest courses**. *Add to planner* puts the picks into next term.
-6. Before you enrol, check SIS: it is the authority.
+3. Set **Next term**, so that earlier terms count as done. Move courses by dragging them, or type in a term's **Add a course…** box.
+4. Read **To fix** on the right: *No problems with order or units*, or a list of what is wrong (a missing prerequisite, too many units, an unfilled elective).
+5. Open **Timetable** and press **Add next term from My plan** to see the week; change sections or press **Arrange without clashes**.
+6. Open **Advisor**, type what you are interested in if you like, and press **Suggest courses**, or switch to **Chat** and ask a question. *Add to planner* puts the picks into next term.
+7. Before you enrol, check SIS: it is the authority.
 
 Your plan is saved only in your browser. Nothing about your plan is sent to or stored on the server.
 
@@ -102,7 +106,7 @@ Your plan is saved only in your browser. Nothing about your plan is sent to or s
 | Tool | Used for |
 |---|---|
 | **Claude Code** (Anthropic's AI coding agent, Claude Opus models) | Writing all of the code, the crawlers and parsers, the tests, the study-scheme conversions and this README, from natural-language instructions |
-| **DeepSeek API** (`deepseek-chat`) | Inside the app: reviews the advisor's picks and holds the advisor chat (optional; the advisor works without it) |
+| **DeepSeek API** (`deepseek-flash`) | Inside the app: reviews the advisor's picks, holds the advisor chat and turns smart-search questions into keywords (optional; the advisor and normal search work without it) |
 | GitHub | Code hosting (this public repository; the deployed version, which contains SIS data, is in a separate private repository) |
 | Render | Hosting the website |
 | Brevo | Sending the login-code emails |
@@ -121,7 +125,7 @@ Your plan is saved only in your browser. Nothing about your plan is sent to or s
 **Project start.** The project was started on 28 November 2026, when this repository was
 created. The full history is in this repository's commits.
 
-**AI collaboration log:** [AI_COLLABORATION_LOG.md](AI_COLLABORATION_LOG.md): the owner's prompts word for word, the problem, the change and the owner's decision for each round, with before/after screenshots. Round 1 is written; more rounds are being added.
+**AI collaboration log:** [AI_COLLABORATION_LOG.md](AI_COLLABORATION_LOG.md): the owner's prompts word for word, the problem, the change and the owner's decision for each round, with before/after screenshots. All 15 rounds, from 28 November to 6 December 2026, each saying whose feedback it was based on.
 
 ### User feedback and improvements
 
@@ -233,10 +237,12 @@ No licence: the code may be read, but all rights are reserved.
 
 | | |
 |---|---|
-| **课程** | 按课程代码、名称或主题搜索 SIS 的全部 1,733 门课程（本科 1,658 门）。每门课的页面显示 SIS 信息、官方的先修 / 同修 / 互斥要求、通常开课的学期，以及图书馆课程指南的链接。 |
-| **我的规划** | 8 个学期的规划板（临床医学为 12 个）。选择专业后点 *填入推荐规划*。系统会检查培养方案（教务处网站上全部 40 份，含方向、细分方向和双主修）、大学通识核心课程、先修顺序、互斥课程和每学期学分，并用简单的话说明还缺什么。 |
+| **课程** | 按课程代码、名称或主题搜索 SIS 的全部 1,733 门课程（本科 1,658 门），也可以用任何语言描述想找的课（*智能搜索*），并用筛选面板缩小范围。每门课的页面显示 SIS 信息、官方的先修 / 同修 / 互斥要求、通常开课的学期，以及图书馆课程指南的链接。 |
+| **我的规划** | 8 个学期的规划板（临床医学为 12 个）。选择专业后点 *填入推荐规划*。系统会检查培养方案（教务处网站上全部 40 份，含方向、细分方向和双主修）、大学通识核心课程、先修顺序、互斥课程和每学期学分，并用简单的话说明还缺什么。还支持可选的暑期学期、ENG1001 / ENG1002 免修，以及标出繁重学期的负担提示（上课学时和期末考试数）。 |
 | **选课建议** | 通过简短表单或对话推荐下学期的课程：先排本学期应修的必修课，再排能解锁最多后续课程的课，最后是符合你兴趣的选修课（兴趣可以用任何语言填写）。每条建议都满足 SIS 的官方先修要求。 |
+| **课表** | 从"我的规划"导入下学期的课程，为每个讲座和辅导课选班，查看一周课表，*自动排课避免冲突* 会调整时间冲突。使用的是明确标注的 2025-26 第二学期测试数据（见"已知不足"）。 |
 | **比较 / 收藏** | 最多 4 门课并排比较；点爱心可以收藏课程。 |
+| **全局洞察** | 一次看全整个课程目录：每门课通向哪些后续课程（先修关系图）、各学院课程的考核方式和负担，以及哪些课程内容重叠。 |
 | **English / 中文** | 一键切换整个界面的语言。SIS 有中文课名时，同时显示中英文课名。 |
 | **手机** | 手机版布局，底部标签栏有课程、我的规划、课表、选课建议，其余页面在"更多"里。 |
 | **欢迎页** | 登录前即可打开的公开页面：介绍面向谁、解决什么问题、怎么用（附截图）、数据如何处理，以及大赛署名。分享链接时会显示预览卡片。 |
@@ -247,10 +253,11 @@ No licence: the code may be read, but all rights are reserved.
 
 1. 打开网站，欢迎页会介绍网站的用途；点 **登录**，输入 `@link.cuhk.edu.cn` 邮箱，系统会向该邮箱发送 6 位验证码。
 2. 进入 **我的规划**，选择专业（如有方向也一并选择），点 **填入推荐规划**。
-3. 设置 **下学期**，之前的学期会算作已修。可以拖动课程，或用 **+ 添加课程** 调整。
-4. 看顶部的提示：显示 *没有问题*，或列出问题（缺少先修课、学分过多、选修课未选等）。
-5. 打开 **选课建议**，可以填写你的兴趣，然后点 **推荐课程**。*加入规划* 会把推荐的课程放进下学期。
-6. 正式选课前请以 SIS 为准。
+3. 设置 **下学期**，之前的学期会算作已修。可以拖动课程，或在学期里的 **添加课程…** 搜索框中输入。
+4. 看右侧的 **需要处理**：显示 *修读顺序和学分都没有问题*，或列出问题（缺少先修课、学分过多、选修课未选等）。
+5. 打开 **课表**，点 **从我的规划添加下学期课程**，查看一周课表；可以换班，或点 **自动排课避免冲突**。
+6. 打开 **选课建议**，可以填写你的兴趣，然后点 **推荐课程**，也可以切换到 **对话** 直接提问。*加入规划* 会把推荐的课程放进下学期。
+7. 正式选课前请以 SIS 为准。
 
 你的计划只保存在你自己的浏览器里，不会发送到服务器，也不会被保存在服务器上。
 
@@ -261,7 +268,7 @@ No licence: the code may be read, but all rights are reserved.
 | 工具 | 用途 |
 |---|---|
 | **Claude Code**（Anthropic 的 AI 编程助手，Claude Opus 模型） | 根据自然语言指令编写全部代码、爬虫和解析器、测试、培养方案转换以及本 README |
-| **DeepSeek API**（`deepseek-chat`） | 在应用内复核选课建议、进行选课对话（可选；没有它选课建议也能使用） |
+| **DeepSeek API**（`deepseek-flash`） | 在应用内复核选课建议、进行选课对话，并把智能搜索的问题转成关键词（可选；没有它选课建议和普通搜索也能使用） |
 | GitHub | 托管代码（本公开仓库；包含 SIS 数据的部署版本放在另一个私有仓库） |
 | Render | 托管网站 |
 | Brevo | 发送登录验证码邮件 |
@@ -277,7 +284,7 @@ No licence: the code may be read, but all rights are reserved.
 
 **项目开始时间。** 本项目于 2026 年 11 月 28 日开始，即本仓库创建的日期。完整的修改历史见本仓库的提交记录。
 
-**AI 协作记录：** 见 [AI_COLLABORATION_LOG.md](AI_COLLABORATION_LOG.md)：每一轮都原文记录作者的指令、发现的问题、所做的修改和作者的决定，并附修改前后的截图。第一轮已完成，其余几轮正在补充。
+**AI 协作记录：** 见 [AI_COLLABORATION_LOG.md](AI_COLLABORATION_LOG.md)：每一轮都原文记录作者的指令、发现的问题、所做的修改和作者的决定，并附修改前后的截图。共 15 轮（2026 年 11 月 28 日至 12 月 6 日），每一轮都写明依据的是谁的反馈。
 
 ### 用户反馈与改进
 
