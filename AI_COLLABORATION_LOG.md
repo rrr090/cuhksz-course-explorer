@@ -115,4 +115,93 @@ The change was live on the website within a minute, and the owner asked for more
 
 ---
 
-*Rounds 2 and later: to be added from the transcripts.*
+*Rounds between 29 November and 6 December: to be added from the transcripts.*
+
+---
+
+## Feedback from other students: navigation, filters, keep-alive · 其他同学的反馈：导航、筛选、保活
+
+**Date:** 6 December 2026 · **Commit:** *(added when the change is published)*
+
+### Key prompts (the owner)
+
+The owner passed on what two groups of testers said, and reported that the keep-alive job had
+failed (the message was sent twice):
+
+> cuhksz course explorer, i received feedback from people, first group of people said that navigation was too hard, others said that course menu was a bit too cluttered. cron job failed btw
+> *(6 Dec, 14:52)*
+
+Claude Code asked three questions with options. The owner chose **"Group the sidebar"** for the
+navigation, said the "course menu" meant the **Filters popup**, and, instead of picking a
+keep-alive option, wrote:
+
+> you fix the cron job
+> *(6 Dec, 15:01)*
+
+Later, checking on the work:
+
+> Have you fixed cron?
+> *(6 Dec, 15:23)*
+
+> What about adding info about changes to readme?
+> *(6 Dec, 15:24)*
+
+> What about collaboration log
+> *(6 Dec, 15:28)*
+
+### Problem found
+
+Claude Code ran the app, took screenshots at desktop, tablet and phone sizes, and checked the live site:
+
+- **Navigation:** the sidebar listed 7 pages in one flat column (Home, Courses, My plan, Timetable, Advisor, Saved, Insights) with nothing to show which belong together. On a phone all 7 were squeezed into the bottom bar.
+- **Filters popup:** five dropdowns of different widths (school, subject, level, career, sort) and two checkboxes in one block. Sorting, which is not a filter, was mixed in with the filters, and nothing said how many courses were left.
+- **A real bug:** on a phone the Filters popup **did not appear at all**. The filter row scrolls sideways on small screens, and that cut the popup off.
+- **Keep-alive:** the site had gone to sleep. The first request took **23.4 s** and the next one 0.85 s, so the outside cron-job.org ping was no longer keeping it awake. The cron-job.org dashboard could not be reached from the session, so the cause there stayed unknown.
+
+### What changed
+
+| Part | Before | After |
+|---|---|---|
+| Sidebar | 7 pages in one list | Three labelled groups: **Plan** (My plan, Timetable), **Explore** (Courses, Saved, Insights), **Help** (Advisor, Home); thin dividers on the narrow icon rail |
+| Phone bar | 7 tabs | 4 tabs (Courses, My plan, Timetable, Advisor) and **More**, which opens a sheet with Home, Saved, Insights, About, Quick tour, language and Sign out |
+| Filters | 5 dropdowns + 2 checkboxes | School and subject dropdowns, then tap-to-pick buttons for **Level**, **Show only** and **Courses for**; a **Reset** link and a **Show N courses** button with the live count. **Sort** moved to the top of the course list |
+| Filters on a phone | Did not open | Opens as a sheet from the bottom of the screen |
+| Keep-alive | Outside cron-job.org ping, which had failed | The server requests its own `/api/health` every 10 minutes on Render (`keepalive.py`), so no outside service is needed |
+
+Claude Code also added the testers' feedback to the README's "User feedback and improvements"
+tables (English and Chinese) and to the welcome page's "What testing changed" card.
+
+**Filters (desktop)**
+
+| Before | After |
+|---|---|
+| ![Filters before](docs/log/round-feedback/before-desk-filters.png) | ![Filters after](docs/log/round-feedback/after-desk-filters.png) |
+
+**Phone: Filters**
+
+| Before | After |
+|---|---|
+| <img src="docs/log/round-feedback/before-phone-filters.png" alt="Phone filters before: the popup does not appear" width="260"> | <img src="docs/log/round-feedback/after-phone-filters.png" alt="Phone filters after: bottom sheet" width="260"> |
+
+**Phone: navigation**
+
+| Before | After | After: More |
+|---|---|---|
+| <img src="docs/log/round-feedback/before-phone-courses.png" alt="Phone bar with 7 tabs" width="220"> | <img src="docs/log/round-feedback/after-phone-courses.png" alt="Phone bar with 4 tabs and More" width="220"> | <img src="docs/log/round-feedback/after-phone-more.png" alt="More sheet" width="220"> |
+
+### Checks
+
+- All tests passed: 84 front-end and 115 Python, including 2 new tests for the keep-alive.
+- Automated browser checks found no page errors. With *2000-level* and *No prerequisites* picked, the list showed 308 courses, the Filters button showed 2, and the button read "Show 308 courses". *Reset* brought back all 1,658 courses and kept the chosen sort. On a phone, **More → Insights** opened Insights and closed the sheet. The Chinese interface showed the new labels.
+
+### The owner's decision
+
+The owner chose the navigation fix and named the screen to clean up (see the prompts above).
+Publishing: *to be added when the owner approves the push.*
+
+### 中文摘要
+
+- **作者的反馈：** 第一组测试者觉得"导航太难用"，另一组觉得课程（筛选）菜单"有点乱"；另外，保活定时任务失败了。作者选择"给侧边栏分组"，并让 Claude Code 自己修好保活任务（"you fix the cron job"）。
+- **发现的问题：** 侧边栏 7 个页面排成一列，没有分组，手机底部栏挤着 7 个标签；筛选弹窗里有 5 个宽度不一的下拉框和 2 个复选框，排序也混在里面；在手机上筛选弹窗完全打不开；网站已经休眠（第一次请求 23.4 秒）。
+- **修改：** 侧边栏分成 **规划**、**浏览**、**帮助** 三组；手机底部栏改为 4 个标签加 **更多**；筛选面板改用点选按钮，加了 **重置** 和 **查看 N 门课程**，排序移到列表上方；手机上的筛选从底部弹出；服务器每 10 分钟请求一次自己的健康检查接口，自己保持在线。README 和欢迎页也补充了这些反馈。
+- **作者的决定：** 选择了导航方案并指明要整理的界面；是否发布待作者确认。

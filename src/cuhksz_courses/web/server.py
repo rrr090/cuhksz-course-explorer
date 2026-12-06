@@ -19,7 +19,7 @@ from pydantic import BaseModel
 from cuhksz_courses import insights
 from cuhksz_courses.schemes import load_all, summary
 from cuhksz_courses.web import advisor as adv
-from cuhksz_courses.web import auth, timetable
+from cuhksz_courses.web import auth, keepalive, timetable
 from cuhksz_courses.web.catalog import Catalog
 from cuhksz_courses.web.mail import send_code
 from cuhksz_courses.web.settings import Settings
@@ -354,6 +354,8 @@ def run(root: Path, host: str = "127.0.0.1", port: int = 8000) -> int:
     if not local and settings.mail == "console":
         print("warning: COURSES_MAIL=console on a public host: codes only appear in the server log")
     app = create_app(settings)
+    if not local:
+        keepalive.start(log=_log)
     print(f"Serving http://{host}:{port}/  (login {'on, mail=' + settings.mail if settings.auth else 'off'})", flush=True)
     uvicorn.run(app, host=host, port=port, log_level="warning")
     return 0

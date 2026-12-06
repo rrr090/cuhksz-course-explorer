@@ -49,13 +49,17 @@
         <span class="brand-text"><b>Course Explorer</b><small>CUHK-SZ</small></span>
       </a>
       <div class="nav-list">
-        <a class="nav" href="#/home" data-route="home"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a>
-        <a class="nav" href="#/courses" data-route="courses"><svg class="ic"><use href="#i-search"/></svg><span>Courses</span></a>
+        <div class="nav-sep">Plan</div>
         <a class="nav" href="#/plan" data-route="plan"><svg class="ic"><use href="#i-plan"/></svg><span>My plan</span></a>
         <a class="nav" href="#/timetable" data-route="timetable"><svg class="ic"><use href="#i-clock"/></svg><span>Timetable</span></a>
+        <div class="nav-sep">Explore</div>
+        <a class="nav" href="#/courses" data-route="courses"><svg class="ic"><use href="#i-search"/></svg><span>Courses</span></a>
+        <a class="nav nav-more" href="#/saved" data-route="saved"><svg class="ic"><use href="#i-heart"/></svg><span>Saved</span><em class="count" id="saved-count" hidden></em></a>
+        <a class="nav nav-more" href="#/insights" data-route="insights"><svg class="ic"><use href="#i-graph"/></svg><span>Insights</span></a>
+        <div class="nav-sep">Help</div>
         <a class="nav" href="#/advisor" data-route="advisor"><svg class="ic"><use href="#i-chat"/></svg><span>Advisor</span></a>
-        <a class="nav" href="#/saved" data-route="saved"><svg class="ic"><use href="#i-heart"/></svg><span>Saved</span><em class="count" id="saved-count" hidden></em></a>
-        <a class="nav" href="#/insights" data-route="insights"><svg class="ic"><use href="#i-graph"/></svg><span>Insights</span></a>
+        <a class="nav nav-more" href="#/home" data-route="home"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a>
+        <button class="nav" type="button" id="nav-more-btn" aria-haspopup="dialog" aria-expanded="false"><svg class="ic"><use href="#i-dots"/></svg><span>More</span><em class="count saved-n" hidden></em></button>
       </div>
       <div class="side-foot">
         <a class="nav" href="#/about" data-route="about"><svg class="ic"><use href="#i-book"/></svg><span>About</span></a>
@@ -91,34 +95,43 @@
             <label class="toggle" id="cat-smart-wrap" title="AI turns your words into topic keywords in English and Chinese, then the normal search ranks the courses" hidden><input type="checkbox" id="cat-smart"><svg class="ic"><use href="#i-sparkle"/></svg><span>Smart search</span></label>
             <details class="pop more" id="cat-filters">
               <summary class="pill"><svg class="ic"><use href="#i-filter"/></svg><span>Filters</span><em class="count" id="cat-filter-n" hidden></em></summary>
-              <div class="pop-body">
-                <label class="field-row"><span>School</span><select id="cat-school" aria-label="School"><option value="">All schools</option></select></label>
-                <label class="field-row"><span>Subject</span><select id="cat-subject" aria-label="Subject"><option value="">All subjects</option></select></label>
-                <label class="field-row"><span>Level</span>
-                  <select id="cat-level" aria-label="Level">
-                    <option value="">Any level</option>
-                    <option value="1000">1000-level</option><option value="2000">2000-level</option>
-                    <option value="3000">3000-level</option><option value="4000">4000-level</option>
-                    <option value="5000">5000+</option>
-                  </select>
-                </label>
-                <label class="field-row"><span>Career</span>
-                  <select id="cat-career">
-                    <option value="Undergraduate">Undergraduate</option>
-                    <option value="">All</option>
-                    <option value="Postgraduate Taught">Postgraduate</option>
-                  </select>
-                </label>
-                <label class="field-row"><span>Sort by</span>
-                  <select id="cat-sort"><option value="relevance">Best match</option><option value="code">Code</option><option value="units">Units</option></select>
-                </label>
-                <label class="check-row"><input type="checkbox" id="cat-noprereq"> <span>No prerequisites</span></label>
-                <label class="check-row"><input type="checkbox" id="cat-outline"> <span>Has a course outline</span></label>
+              <div class="pop-body fp" role="dialog" aria-label="Filters">
+                <div class="fp-head"><b>Filters</b><button class="link" type="button" id="fp-reset">Reset</button></div>
+                <label class="fp-field"><span>School</span><select id="cat-school"><option value="">All schools</option></select></label>
+                <label class="fp-field"><span>Subject</span><select id="cat-subject"><option value="">All subjects</option></select></label>
+                <fieldset class="fp-group">
+                  <legend>Level</legend>
+                  <div class="fp-chips">
+                    <label><input type="radio" name="cat-level" value="" checked><span>Any</span></label>
+                    <label><input type="radio" name="cat-level" value="1000"><span>1000</span></label>
+                    <label><input type="radio" name="cat-level" value="2000"><span>2000</span></label>
+                    <label><input type="radio" name="cat-level" value="3000"><span>3000</span></label>
+                    <label><input type="radio" name="cat-level" value="4000"><span>4000</span></label>
+                    <label><input type="radio" name="cat-level" value="5000"><span>5000+</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="fp-group">
+                  <legend>Show only</legend>
+                  <div class="fp-chips">
+                    <label><input type="checkbox" id="cat-noprereq"><span>No prerequisites</span></label>
+                    <label><input type="checkbox" id="cat-outline"><span>Has an outline</span></label>
+                  </div>
+                </fieldset>
+                <fieldset class="fp-group">
+                  <legend>Courses for</legend>
+                  <div class="fp-chips">
+                    <label><input type="radio" name="cat-career" value="Undergraduate" checked><span>Undergraduates</span></label>
+                    <label><input type="radio" name="cat-career" value="Postgraduate Taught"><span>Postgraduates</span></label>
+                    <label><input type="radio" name="cat-career" value=""><span>Both</span></label>
+                  </div>
+                </fieldset>
+                <button class="primary fp-done" type="button" id="fp-done">Show courses</button>
               </div>
             </details>
           </div>
           <p class="muted small smart-note" id="cat-smart-note" hidden></p>
-          <div class="list-head"><span id="cat-count" class="muted"></span><button class="link" type="button" id="cat-reset" hidden>Clear filters</button></div>
+          <div class="list-head"><span id="cat-count" class="muted"></span><button class="link" type="button" id="cat-reset" hidden>Clear filters</button>
+            <label class="sort-by"><span class="muted">Sort</span><select id="cat-sort"><option value="relevance">Best match</option><option value="code">Code</option><option value="units">Units</option></select></label></div>
           <div class="card-grid" id="cat-list"></div>
           <button class="ghost wide-btn" type="button" id="cat-more" hidden>Show more</button>
           <p class="muted small foot" id="generated"></p>
@@ -274,6 +287,16 @@
     <div class="tour-tip" id="tour-tip" role="dialog" aria-modal="true" aria-labelledby="tour-title"></div>
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="peek-backdrop" id="more-backdrop" hidden></div>
+  <div class="more-sheet" id="more-sheet" role="dialog" aria-label="More" hidden>
+    <a class="nav" href="#/home" data-route="home"><svg class="ic"><use href="#i-home"/></svg><span>Home</span></a>
+    <a class="nav" href="#/saved" data-route="saved"><svg class="ic"><use href="#i-heart"/></svg><span>Saved</span><em class="count saved-n" hidden></em></a>
+    <a class="nav" href="#/insights" data-route="insights"><svg class="ic"><use href="#i-graph"/></svg><span>Insights</span></a>
+    <a class="nav" href="#/about" data-route="about"><svg class="ic"><use href="#i-book"/></svg><span>About</span></a>
+    <button class="nav" type="button" data-click="#tour-start"><svg class="ic"><use href="#i-help"/></svg><span>Quick tour</span></button>
+    <button class="nav" type="button" data-click="#lang-toggle"><svg class="ic"><use href="#i-globe"/></svg><span class="lang-label-copy">中文</span></button>
+    <button class="nav" type="button" data-click="#logout" data-signed-in hidden><svg class="ic"><use href="#i-logout"/></svg><span>Sign out</span></button>
+  </div>
 
   <datalist id="course-options"></datalist>
   <script type="module" src="app.js"></script>

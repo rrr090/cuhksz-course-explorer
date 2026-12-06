@@ -27,7 +27,7 @@ This is a student project, not an official CUHK-Shenzhen service. 本项目为�
 | **Who is it for?** | CUHK-Shenzhen undergraduates, especially first-year and international students planning four years from a study-scheme PDF. | 港中深本科生，尤其是需要对着修读方案 PDF 规划四年的新生和国际学生。 |
 | **What problem does it solve?** | The study scheme is a PDF, prerequisites are in SIS, and nothing checks a plan, so mistakes show up only in course selection. | 修读方案是 PDF，先修要求在 SIS 里，也没有工具检查规划，错误往往到选课时才暴露。 |
 | **How is it used?** | Sign in with a campus email, pick a major, press *Fill recommended plan*, adjust it, then ask the *Advisor* what to take next term. | 用校园邮箱登录，选择专业，点 *填入推荐规划* 并调整，再让 *选课建议* 推荐下学期的课程。 |
-| **What changed after feedback?** | Official SIS prerequisites instead of guesses, fewer controls on each page, and a short course picker instead of long dropdowns. Details: [User feedback and improvements](#user-feedback-and-improvements). | 先修要求改用 SIS 官方数据；每页控件更少；长下拉菜单换成简短的选课框。详见 [用户反馈与改进](#用户反馈与改进)。 |
+| **What changed after feedback?** | Official SIS prerequisites instead of guesses, fewer controls on each page, and a short course picker instead of long dropdowns. After other students' feedback: grouped navigation and a simpler Filters panel. Details: [User feedback and improvements](#user-feedback-and-improvements). | 先修要求改用 SIS 官方数据；每页控件更少；长下拉菜单换成简短的选课框。根据其他同学的反馈：导航分组，筛选面板更简洁。详见 [用户反馈与改进](#用户反馈与改进)。 |
 
 ---
 
@@ -64,7 +64,7 @@ Students end up keeping their plan in a spreadsheet and checking rules by hand.
 | **Advisor** | Suggests next term's courses, either from a short form or in a chat. Required courses due this term come first, then the ones that unlock the most later courses, then electives matching your interests (type them in any language). Every suggestion meets the official SIS prerequisites. |
 | **Compare / Saved** | Up to 4 courses side by side; a heart keeps a course for later. |
 | **English / 中文** | The whole interface switches language with one click. Course titles show both names where SIS has them. |
-| **Phone** | A phone layout with a bottom tab bar. |
+| **Phone** | A phone layout with a bottom tab bar: Courses, My plan, Timetable, Advisor, and More for the other pages. |
 | **Welcome page** | A public page before sign-in: who the site is for, the problem, how it works (with screenshots), what happens to your data, and the competition attribution. Shared links show a preview card. |
 
 | My plan | Advisor |
@@ -135,14 +135,15 @@ created. The full history is in this repository's commits.
 | The advisor showed "no programme chosen yet" after a major was picked in My plan | The advisor now takes the major, term and finished courses from the plan when it opens |
 | On a phone the advisor's suggestion cards ran off the right edge | The card headers now wrap on small screens |
 | The elective slots in My plan opened a dropdown of every possible course (up to 74), which looked cluttered | Each slot now opens a short picker: the 6 best fits first (prerequisites met, runs that term), a search box for the rest |
+| On a phone the Filters panel did not open at all: the sideways-scrolling filter row cut it off | On a phone the Filters panel now opens as a sheet from the bottom of the screen |
+| The free host put the site to sleep when the outside keep-alive ping failed, so the first visit took about 20 seconds | The server now keeps itself awake by requesting its own health check every 10 minutes, with no outside service |
 
-**From other students:** *to be collected, with their consent, before submission (at least two
-users; names are not needed).*
+**From other students** (first round, December 2026; names are not given):
 
-| User | Feedback | What we changed |
+| Users | Feedback | What we changed |
 |---|---|---|
-| User A | — | — |
-| User B | — | — |
+| Group 1 | Navigation was too hard | The sidebar is split into three labelled groups: *Plan* (My plan, Timetable), *Explore* (Courses, Saved, Insights) and *Help* (Advisor, Home). On a phone the bottom bar has 4 tabs (Courses, My plan, Timetable, Advisor) and a *More* sheet for the rest, instead of 7 squeezed tabs |
+| Group 2 | The course filters menu was too cluttered | The Filters panel now has labelled groups with tap-to-pick buttons for level, "show only" and undergraduate / postgraduate, a *Reset* link and a *Show N courses* button. Sorting moved out of the panel to the top of the course list |
 
 ### Data and privacy
 
@@ -183,6 +184,8 @@ A fresh clone has no course data (it comes from SIS). To get it, a CUHK-SZ stude
 
 Tests: `uv run pytest` and `node --test app/*.test.js`.
 Deploy: `uv run cuhksz-courses bundle` writes `deploy/` (Dockerfile, `DEPLOY.md`). It contains SIS data: push it to a **private** repository only.
+On Render's free plan the server keeps itself awake: it requests its own `/api/health` every 10 minutes
+(Render sets `RENDER_EXTERNAL_URL`; `COURSES_KEEPALIVE=off` turns this off).
 
 ### Known gaps
 
@@ -230,7 +233,7 @@ No licence: the code may be read, but all rights are reserved.
 | **选课建议** | 通过简短表单或对话推荐下学期的课程：先排本学期应修的必修课，再排能解锁最多后续课程的课，最后是符合你兴趣的选修课（兴趣可以用任何语言填写）。每条建议都满足 SIS 的官方先修要求。 |
 | **比较 / 收藏** | 最多 4 门课并排比较；点爱心可以收藏课程。 |
 | **English / 中文** | 一键切换整个界面的语言。SIS 有中文课名时，同时显示中英文课名。 |
-| **手机** | 手机版布局，底部有标签栏。 |
+| **手机** | 手机版布局，底部标签栏有课程、我的规划、课表、选课建议，其余页面在"更多"里。 |
 | **欢迎页** | 登录前即可打开的公开页面：介绍面向谁、解决什么问题、怎么用（附截图）、数据如何处理，以及大赛署名。分享链接时会显示预览卡片。 |
 
 截图见上方 [English](#english) 部分。截图中的计划是用官方推荐方案填写的，并非真实学生的记录；从 SIS 复制的课程介绍已模糊处理，因为本仓库不公开 SIS 文本。
@@ -283,13 +286,15 @@ No licence: the code may be read, but all rights are reserved.
 | 在"我的规划"中选好专业后，选课建议仍显示"还没有选择专业" | 打开选课建议时，会从规划中读取专业、学期和已修课程 |
 | 在手机上，推荐课程卡片超出屏幕右侧 | 小屏幕上卡片标题会自动换行 |
 | "我的规划"中的选修位置会打开一个列出所有可选课程（最多 74 门）的下拉框，显得很乱 | 现在每个位置打开一个简短的选课框：先显示最合适的 6 门（已满足先修、该学期开课），其余可以搜索 |
+| 在手机上，筛选面板完全打不开：可横向滚动的筛选栏把它遮住了 | 手机上的筛选面板现在从屏幕底部弹出 |
+| 外部的保活请求失败后，免费主机让网站进入休眠，第一次打开要等大约 20 秒 | 服务器现在每 10 分钟请求一次自己的健康检查接口，自己保持在线，不再依赖外部服务 |
 
-**来自其他同学：** *提交前，在征得同意后收集（至少两位用户；不需要真实姓名）。*
+**来自其他同学**（第一轮，2026 年 12 月；不公开姓名）：
 
 | 用户 | 反馈 | 改进 |
 |---|---|---|
-| 用户 A | — | — |
-| 用户 B | — | — |
+| 第一组 | 导航太难用 | 侧边栏分成三个带标题的组：*规划*（我的规划、课表）、*浏览*（课程、已收藏、全局洞察）和 *帮助*（选课建议、首页）。手机底部栏从挤在一起的 7 个标签改为 4 个（课程、我的规划、课表、选课建议），其余页面放进 *更多* |
+| 第二组 | 课程筛选菜单太乱 | 筛选面板分成带标题的几组，级别、"只显示"和本科 / 研究生都改成点选按钮，并加了 *重置* 和 *查看 N 门课程* 按钮。排序移出面板，放到课程列表上方 |
 
 ### 数据与隐私
 
@@ -306,7 +311,7 @@ No licence: the code may be read, but all rights are reserved.
     uv sync --extra dev
     uv run cuhksz-courses serve --open          # 127.0.0.1:8000，不需要登录
 
-新克隆的仓库没有课程数据（数据来自 SIS）。港中深学生可在校园 VPN 上运行 English 部分列出的 `sis crawl`、`sis parse`、`sis reqs` 和 `schemes fetch` 命令获取数据。测试：`uv run pytest` 和 `node --test app/*.test.js`。
+新克隆的仓库没有课程数据（数据来自 SIS）。港中深学生可在校园 VPN 上运行 English 部分列出的 `sis crawl`、`sis parse`、`sis reqs` 和 `schemes fetch` 命令获取数据。测试：`uv run pytest` 和 `node --test app/*.test.js`。部署在 Render 免费套餐上时，服务器每 10 分钟请求一次自己的 `/api/health`，保持在线（`COURSES_KEEPALIVE=off` 可关闭）。
 
 ### 已知不足
 

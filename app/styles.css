@@ -974,3 +974,60 @@ body.login-page { background: radial-gradient(1000px 520px at 12% -10%, var(--ti
 .ai-foot { font-size: 12.5px; color: var(--muted); margin: 18px 0 0; }
 .ai-foot .ai-mark { vertical-align: baseline; font-size: 1em; }
 table.compare caption { caption-side: bottom; text-align: left; }
+
+/* ---------- Grouped navigation (Plan / Explore / Help) and the phone "More" sheet ---------- */
+.nav-list .nav-sep { padding: 14px 12px 4px; font-size: 11px; }
+.nav-list .nav-sep:first-child { padding-top: 4px; }
+#nav-more-btn { display: none; }
+.more-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 70; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); background: var(--panel); border: 1px solid var(--line); border-bottom: 0;
+  border-radius: 20px 20px 0 0; box-shadow: var(--shadow-lg); animation: sheet-in .2s ease-out; }
+.more-sheet[hidden] { display: none; }
+.more-sheet::before { content: ""; grid-column: 1 / -1; justify-self: center; width: 36px; height: 4px; border-radius: 2px; background: var(--line-2); margin-bottom: 4px; }
+.more-sheet .nav { flex-direction: column; gap: 6px; padding: 12px 4px; font-size: 12.5px; text-align: center; position: relative; border: 0; background: transparent; }
+.more-sheet .nav .count { position: absolute; top: 6px; right: 14px; margin: 0; }
+#more-backdrop { z-index: 69; }
+@media (max-width: 1060px) {
+  .nav-list .nav-sep { display: block; height: 1px; padding: 0; margin: 6px 10px; background: var(--line); font-size: 0; overflow: hidden; }
+  .nav-list .nav-sep:first-child { display: none; }
+}
+@media (max-width: 760px) {
+  .nav-list .nav-sep, .nav-list .nav-more { display: none !important; }
+  #nav-more-btn { display: flex; position: relative; }
+  #nav-more-btn .count { position: absolute; top: 2px; right: calc(50% - 22px); min-width: 16px; line-height: 16px; font-size: 10px; padding: 0 4px; }
+  #nav-more-btn.on { background: var(--accent-soft); color: var(--accent); }
+  #nav-more-btn.on .ic { color: var(--accent); }
+  .nav-list .nav[data-route="courses"] { order: 1; }
+  .nav-list .nav[data-route="plan"] { order: 2; }
+  .nav-list .nav[data-route="timetable"] { order: 3; }
+  .nav-list .nav[data-route="advisor"] { order: 4; }
+  #nav-more-btn { order: 5; }
+}
+
+/* ---------- Filters popup: labelled groups, chip choices, one "Show N courses" button ---------- */
+.pop.more .pop-body.fp { width: 392px; min-width: 0; padding: 16px; gap: 14px; }
+.fp-head { display: flex; align-items: center; justify-content: space-between; }
+.fp-head b { font-size: 15px; }
+.fp-field { display: flex; flex-direction: column; gap: 5px; }
+.fp-field > span, .fp-group legend { font-size: 11.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.fp-field select { width: 100%; }
+.fp-group { border: 0; margin: 0; padding: 0; min-width: 0; }
+.fp-group legend { padding: 0; margin-bottom: 6px; }
+.fp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fp-chips label { position: relative; cursor: pointer; }
+.fp-chips input { position: absolute; opacity: 0; pointer-events: none; }
+.fp-chips span { display: inline-block; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line-2); font-size: 13px; color: var(--ink-2); transition: background .12s, border-color .12s, color .12s; }
+.fp-chips label:hover span { border-color: var(--muted); color: var(--ink); }
+.fp-chips input:checked + span { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.fp-chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fp-done { width: 100%; justify-content: center; margin-top: 2px; }
+.list-head { display: flex; align-items: center; gap: 12px; }
+.sort-by { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; }
+.sort-by select { padding: 5px 28px 5px 10px; font-size: 13.5px; }
+@media (max-width: 760px) {
+  details.pop.more[open] > summary::before { content: ""; position: fixed; inset: 0; z-index: 69; background: rgb(0 0 0 / .45); cursor: default; }
+  .pop.more .pop-body.fp { position: fixed; left: 0 !important; right: 0 !important; top: auto; bottom: 0; z-index: 70; width: auto; max-height: 85dvh; overflow-y: auto;
+    border-radius: 20px 20px 0 0; border-bottom: 0; padding: 18px 16px calc(16px + env(safe-area-inset-bottom)); animation: sheet-in .2s ease-out; }
+  .fp-chips span { padding: 7px 14px; font-size: 14px; }
+  body:has(#cat-filters[open]) .side { display: none; }
+}

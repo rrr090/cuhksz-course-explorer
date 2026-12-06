@@ -36,7 +36,23 @@ const store = {
 // ---------- language ----------
 document.documentElement.lang = LANG === "zh" ? "zh-CN" : "en";
 translateTree(document.body);
-$("#lang-label").textContent = LANG === "zh" ? "English" : "中文";
+for (const el of [$("#lang-label"), ...$$(".lang-label-copy")]) el.textContent = LANG === "zh" ? "English" : "中文";
+
+// ---------- phone "More" sheet (the bottom bar keeps 4 tabs; the rest live here) ----------
+function setMore(open) {
+  $("#more-sheet").hidden = $("#more-backdrop").hidden = !open;
+  $("#nav-more-btn").setAttribute("aria-expanded", String(open));
+}
+$("#nav-more-btn").addEventListener("click", () => setMore($("#more-sheet").hidden));
+$("#more-backdrop").addEventListener("click", () => setMore(false));
+$("#more-sheet").addEventListener("click", (e) => {
+  const item = e.target.closest(".nav");
+  if (!item) return;
+  setMore(false);
+  if (item.dataset.click) $(item.dataset.click).click();
+});
+addEventListener("hashchange", () => setMore(false));
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#more-sheet").hidden) setMore(false); });
 $("#lang-toggle").addEventListener("click", () => setLang(LANG === "zh" ? "en" : "zh"));
 
 async function api(url) {
@@ -68,6 +84,7 @@ if (ME.auth) {
   $("#who").textContent = ME.email;
   $("#who-wrap").hidden = false;
   $("#logout").addEventListener("click", logout);
+  for (const el of $$("[data-signed-in]")) el.hidden = false;
 }
 async function logout() { await fetch("/api/auth/logout", { method: "POST" }); location.replace("/login.html"); }
 const STREAMS = { none: tr("No stream"), theory: "AI Theory and Technology", embodied: "Embodied AI", science: "AI for Science", business: "AI for Business" };
@@ -188,6 +205,7 @@ function activate(view, arg) {
     if (a.dataset.route === navRoute) a.setAttribute("aria-current", "page");
     else a.removeAttribute("aria-current");
   }
+  $("#nav-more-btn").classList.toggle("on", !!$(`#more-sheet .nav[data-route="${navRoute}"]`));
   for (const v of $$(".view")) v.classList.toggle("active", v.id === `view-${view}`);
   if (changed) { $(`#view-${view}`).scrollTop = 0; if (innerWidth <= 760) window.scrollTo(0, 0); }
   rerender();
@@ -468,10 +486,12 @@ function fillSubjects() {
 fillSubjects();
 
 let catShown = 48;
+const radioVal = (name) => $(`input[name="${name}"]:checked`)?.value ?? "";
+const setRadio = (name, v) => { for (const r of $$(`input[name="${name}"]`)) r.checked = r.value === v; };
 function renderCatalogue() {
   const words = searchWords($("#cat-search").value);
-  const school = $("#cat-school").value, subject = $("#cat-subject").value, career = $("#cat-career").value;
-  const level = Number($("#cat-level").value) || 0;
+  const school = $("#cat-school").value, subject = $("#cat-subject").value, career = radioVal("cat-career");
+  const level = Number(radioVal("cat-level")) || 0;
   const eligible = $("#cat-eligible").checked, noPrereq = $("#cat-noprereq").checked, withOutline = $("#cat-outline").checked;
   const have = planCodes();
   const smartOn = $("#cat-smart").checked && words.length > 0;
@@ -497,9 +517,11 @@ function renderCatalogue() {
     : (a, b) => b[1] - a[1] || a[0].code.localeCompare(b[0].code));
   $("#cat-count").textContent = rows.length === 1 ? tr("1 course") : tr("{n} courses", { n: rows.length });
   $("#cat-reset").hidden = !(words.length || school || subject || level || career !== "Undergraduate" || eligible || noPrereq || withOutline);
-  const nFilters = [school, subject, level, career !== "Undergraduate", noPrereq, withOutline, sort !== "relevance"].filter(Boolean).length;
+  const nFilters = [school, subject, level, career !== "Undergraduate", noPrereq, withOutline].filter(Boolean).length;
   $("#cat-filter-n").textContent = nFilters;
   $("#cat-filter-n").hidden = !nFilters;
+  $("#fp-reset").hidden = !nFilters;
+  $("#fp-done").textContent = rows.length === 1 ? tr("Show 1 course") : tr("Show {n} courses", { n: rows.length });
   const list = $("#cat-list");
   list.innerHTML = "";
   for (const [c] of rows.slice(0, catShown)) list.append(courseCard(c.code, have, blockOf));
@@ -509,12 +531,19 @@ function renderCatalogue() {
 const catReset = () => { catShown = 48; renderCatalogue(); };
 $("#cat-search").addEventListener("input", catReset);
 $("#cat-school").addEventListener("change", () => { fillSubjects(); catReset(); });
-for (const id of ["#cat-subject", "#cat-career", "#cat-sort", "#cat-eligible", "#cat-noprereq", "#cat-outline", "#cat-level"]) $(id).addEventListener("change", catReset);
+for (const id of ["#cat-subject", "#cat-sort", "#cat-eligible", "#cat-noprereq", "#cat-outline"]) $(id).addEventListener("change", catReset);
+for (const el of $$('input[name="cat-level"], input[name="cat-career"]')) el.addEventListener("change", catReset);
+// Filters only: search, "I can take it now" and sort stay as they are.
+function resetFilters() {
+  $("#cat-school").value = ""; fillSubjects(); $("#cat-subject").value = "";
+  setRadio("cat-level", ""); setRadio("cat-career", "Undergraduate");
+  for (const id of ["#cat-noprereq", "#cat-outline"]) $(id).checked = false;
+}
+$("#fp-reset").addEventListener("click", () => { resetFilters(); catReset(); });
+$("#fp-done").addEventListener("click", () => $("#cat-filters").removeAttribute("open"));
 $("#cat-smart").addEventListener("change", (e) => { store.set("cx-smart", e.target.checked); catReset(); });
 $("#cat-reset").addEventListener("click", () => {
-  $("#cat-search").value = ""; $("#cat-school").value = ""; fillSubjects(); $("#cat-subject").value = ""; $("#cat-level").value = "";
-  $("#cat-career").value = "Undergraduate"; $("#cat-sort").value = "relevance";
-  for (const id of ["#cat-eligible", "#cat-noprereq", "#cat-outline"]) $(id).checked = false;
+  $("#cat-search").value = ""; resetFilters(); $("#cat-sort").value = "relevance"; $("#cat-eligible").checked = false;
   catReset();
 });
 $("#cat-more").addEventListener("click", () => { catShown += 48; renderCatalogue(); });
